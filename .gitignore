@@ -27,3 +27,4 @@ forge*changelog.txt
 #lib
 libs
 *.jar
+scr/main/java/com/example/agtmod/temp/
