@@ -1,0 +1,7 @@
+{
+  "parent": "agtmod:block/math_metical",
+  "loader": "agtmod:cosmic",
+  "cosmic": {
+    "mask": "agtmod:item/math_metical_cover_mask"
+  }
+}

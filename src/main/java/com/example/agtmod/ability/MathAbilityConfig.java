@@ -1,0 +1,167 @@
+package com.example.agtmod.ability;
+
+import com.example.agtmod.ExampleMod;
+import com.example.agtmod.damage.TrueDamageService;
+import com.example.agtmod.event.listener.ForgeEventListener;
+import com.example.agtmod.network.ModNetwork;
+import com.example.agtmod.particle.ModParticles;
+import com.kurome.ageofmythology.model.Ability;
+import com.kurome.ageofmythology.model.MorphData;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import top.theillusivec4.curios.common.CuriosConfig;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Mod.EventBusSubscriber(modid = ExampleMod.MODID,bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class MathAbilityConfig {
+
+    static class SphereAbility {
+        int startTimeTick;
+        int remainTimeTick;
+        int TotalTimeTick;
+        Level level;
+
+        SphereAbility(int startTimeTick, int remainTimeTick, int TotalTimeTick,Level level) {
+            this.startTimeTick = startTimeTick;
+            this.remainTimeTick = remainTimeTick;
+            this.TotalTimeTick = TotalTimeTick;
+            this.level = level;
+        }
+
+        Level getLevel() {
+            return level;
+        }
+
+        void setLevel(Level level) {this.level = level;}
+
+        int getStartTimeTick(){
+            return startTimeTick;
+        }
+        int getRemainTimeTick(){
+            return remainTimeTick;
+        }
+        int getTotalTimeTick(){
+            return TotalTimeTick;
+        }
+
+        void setStartTimeTick(int startTimeTick){
+            this.startTimeTick = startTimeTick;
+        }
+
+        void setRemainTimeTick(int remainTimeTick){
+            this.remainTimeTick = remainTimeTick;
+        }
+
+        void setTotalTimeTick(int TotalTimeTick){
+            this.TotalTimeTick = TotalTimeTick;
+        }
+
+    }
+
+    public MathAbilityConfig() {}
+
+    public static Map<String,SphereAbility> SphereAbilities = new HashMap<>();
+
+    public static Ability activeBrainSpell(){
+        return new Ability(new MorphData(Component.translatable("agtmod.skill.active_brain_spell"),Component.translatable("agtmod.skill.active_brain_spell_desc"), Items.APPLE),(Level level, LivingEntity livingEntity, Player player) ->{
+            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                ModNetwork.sendCyberGlitch(serverPlayer, 1.0F);
+                ForgeEventListener.startActiveBrainSkillBoost(serverPlayer);
+            }
+        });
+    }
+
+    /** 全服可见：1 秒内半径展开至 64，再维持 15 秒；球心跟随施法者。 */
+    public static Ability expandingStarSphereSpell() {
+        return new Ability(new MorphData(
+                Component.translatable("agtmod.skill.expanding_star_sphere"),
+                Component.translatable("agtmod.skill.expanding_star_sphere_desc"),
+                Items.ENDER_PEARL
+        ), (Level level, LivingEntity livingEntity, Player player) -> {
+            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                if(!SphereAbilities.containsKey(player.getUUID().toString())) {
+                    double cx = player.getX();
+                    double cy = player.getY() + player.getBbHeight() * 0.5D;
+                    double cz = player.getZ();
+                    int expand = 20;
+                    int hold = 20 * 15;
+                    ModNetwork.broadcastExpandingStarSphere(serverPlayer, cx, cy, cz, 64.0F, expand, hold);
+                    SphereAbilities.put(player.getUUID().toString(), new SphereAbility(0, 320, 320,level));
+                }
+            }
+
+        });
+    }
+
+
+    @SubscribeEvent
+    public static void sphereProcess(TickEvent.PlayerTickEvent event) {
+        Player player = event.player;
+        if(SphereAbilities.containsKey(player.getUUID().toString()) && player.level() instanceof ServerLevel level) {
+            SphereAbility ability = SphereAbilities.get(player.getUUID().toString());
+            if(ability.getRemainTimeTick() <= 0) {
+                SphereAbilities.remove(player.getUUID().toString());
+                return;
+            } else if (ability.getRemainTimeTick() >= 1) {
+                int remainTime = ability.getRemainTimeTick();
+                ability.setRemainTimeTick(remainTime - 1);
+                double multiplier = (320 - remainTime) / 20.0D > 1 ? 1.0D : (320 - remainTime) / 20.0D;
+                AABB aabb = new AABB(player.getX() - 64 * multiplier,player.getY() - 64 * multiplier,player.getZ() - 64 * multiplier,player.getX() + 64 * multiplier,player.getY() + 64 * multiplier,player.getZ() + 64 * multiplier);
+                List<Entity> listEntities = ability.getLevel().getEntities(player,aabb);
+                for(Entity entity : listEntities) {
+                    if (entity instanceof LivingEntity living) {
+                        if(!living.isDeadOrDying() && living.isAlive()){
+                            float maxHealth = living.getMaxHealth();
+                            if(maxHealth <= 20){
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0015,player);
+                                modSendParticles(level,living);
+                            }else if(maxHealth > 20 && maxHealth<= 1000){
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0020,player);
+                                modSendParticles(level,living);
+                            }else if(maxHealth > 1000 && maxHealth <= 10000){
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0025,player);
+                                modSendParticles(level,living);
+                            }else if(maxHealth > 10000){
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0035,player);
+                                modSendParticles(level,living);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+
+    public static void modSendParticles(ServerLevel level,LivingEntity living){
+        for (int i = 0; i < 4; i++) {
+            double xSpeed = (level.random.nextDouble() - 0.5) * 0.5;
+            double ySpeed = level.random.nextDouble() * 0.5;
+            double zSpeed = (level.random.nextDouble() - 0.5) * 0.5;
+
+            level.sendParticles(
+                    ModParticles.HURT_PARTICLE.get(),
+                    living.getX(), living.getY() + living.getBbHeight() / 2, living.getZ(),
+                    0,
+                    xSpeed, ySpeed, zSpeed,
+                    1.0
+            );
+        }
+    }
+
+}

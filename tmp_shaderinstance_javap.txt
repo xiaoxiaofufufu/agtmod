@@ -1,0 +1,38 @@
+Compiled from "ShaderInstance.java"
+public class net.minecraft.client.renderer.ShaderInstance implements com.mojang.blaze3d.shaders.Shader,java.lang.AutoCloseable {
+  public static final java.lang.String f_173321_;
+  static final org.slf4j.Logger f_173323_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173308_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173309_;
+  public final com.mojang.blaze3d.shaders.Uniform f_200956_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173310_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173311_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173312_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173313_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173314_;
+  public final com.mojang.blaze3d.shaders.Uniform f_267422_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173315_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173316_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173317_;
+  public final com.mojang.blaze3d.shaders.Uniform f_202432_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173318_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173319_;
+  public final com.mojang.blaze3d.shaders.Uniform f_173320_;
+  public net.minecraft.client.renderer.ShaderInstance(net.minecraft.server.packs.resources.ResourceProvider, java.lang.String, com.mojang.blaze3d.vertex.VertexFormat) throws java.io.IOException;
+  public net.minecraft.client.renderer.ShaderInstance(net.minecraft.server.packs.resources.ResourceProvider, net.minecraft.resources.ResourceLocation, com.mojang.blaze3d.vertex.VertexFormat) throws java.io.IOException;
+  public static com.mojang.blaze3d.shaders.BlendMode m_173346_(com.google.gson.JsonObject);
+  public void close();
+  public void m_173362_();
+  public void m_173363_();
+  public void m_108957_();
+  public com.mojang.blaze3d.shaders.Uniform m_173348_(java.lang.String);
+  public com.mojang.blaze3d.shaders.AbstractUniform m_173356_(java.lang.String);
+  public void m_173350_(java.lang.String, java.lang.Object);
+  public com.mojang.blaze3d.shaders.Program m_108962_();
+  public com.mojang.blaze3d.shaders.Program m_108964_();
+  public void m_142662_();
+  public com.mojang.blaze3d.vertex.VertexFormat m_173364_();
+  public java.lang.String m_173365_();
+  public int m_108943_();
+  static {};
+}

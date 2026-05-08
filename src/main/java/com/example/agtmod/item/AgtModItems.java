@@ -1,0 +1,61 @@
+package com.example.agtmod.item;
+
+import com.example.agtmod.item.math.TestItem;
+import com.example.agtmod.item.weapon.Pen;
+import com.kurome.ageofmythology.item.AOMSkullProps;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import static com.example.agtmod.ExampleMod.MODID;
+
+public class AgtModItems {
+
+    public static DeferredRegister<Item> MODITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+
+    public static RegistryObject<Item> MATHMETICAL;
+    public static RegistryObject<Item> TESTITEM;
+    public static RegistryObject<Item> PEN;
+    public static RegistryObject<Item> InfinitySwordItem;
+    public static RegistryObject<Item> RULER;
+    public static RegistryObject<Item> MATHNOTE;
+
+    static{
+        MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
+        TESTITEM = MODITEMS.register("test_item",() -> new TestItem(new Item.Properties()));
+        PEN = MODITEMS.register("pen",() -> new Pen(new Tier() {
+            public int getUses() {
+                return 100001;
+            }
+
+            public float getSpeed() {
+                return 64.0F;
+            }
+
+            public float getAttackDamageBonus() {
+                return 20.0F;
+            }
+
+            public int getLevel() {
+                return 8;
+            }
+
+            public int getEnchantmentValue() {
+                return 50;
+            }
+
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemLike[]{Items.AIR});
+            }
+        }, new Item.Properties()));
+        InfinitySwordItem = MODITEMS.register("infinity_sword", com.example.agtmod.item.math.InfinitySwordItem::new);
+        RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
+        MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
+    }
+
+}

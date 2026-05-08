@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "agtmod:math_metical",
+    "agtmod:math_note",
+    "agtmod:ruler"
+  ]
+}

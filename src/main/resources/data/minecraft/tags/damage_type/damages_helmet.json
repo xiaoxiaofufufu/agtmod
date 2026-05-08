@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "agtmod:math_damage",
+    "agtmod:math_real_damage"
+  ]
+}
