@@ -1,6 +1,7 @@
 package com.example.agtmod.client.sphere;
 
 import com.example.agtmod.client.dimension.StarFlatDimensionRendering;
+import com.example.agtmod.client.ray.GeometricRayRenderer;
 import com.example.agtmod.ExampleMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -32,6 +33,7 @@ public final class StarSphereClientEvents {
         // 自建模型矩阵（仅 -camera）；每个星穹单独 endBatch 并设置球心 uniform（见 StarSphereWorldRenderer）
         StarSphereWorldRenderer.renderLevelEffects(buffer, event.getPartialTick(), event.getCamera(), level);
         StarFlatDimensionRendering.render(buffer, event.getPartialTick(), event.getCamera(), level);
+        GeometricRayRenderer.render(buffer, event.getPartialTick(), event.getCamera(), level);
     }
 
     @SubscribeEvent

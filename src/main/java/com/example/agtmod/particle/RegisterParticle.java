@@ -18,5 +18,10 @@ public class RegisterParticle {
             particle.pickSprite(spriteSet); // 从纹理集中随机选择
             return particle;
         });
+        event.registerSpriteSet(ModParticles.RAY_MATH_PARTICLE.get(), (spriteSet) -> (particleType, level, x, y, z, xSpeed, ySpeed, zSpeed) -> {
+            RayMathParticle particle = new RayMathParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
+            particle.pickSprite(spriteSet);
+            return particle;
+        });
     }
 }

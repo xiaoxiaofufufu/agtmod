@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -81,6 +82,24 @@ public class MathAbilityConfig {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 ModNetwork.sendCyberGlitch(serverPlayer, 1.0F);
                 ForgeEventListener.startActiveBrainSkillBoost(serverPlayer);
+            }
+        });
+    }
+
+    /** 沿视线射出黑白几何射线，长度至首个方块或实体；客户端以线段与数学粒子表现。 */
+    public static Ability geometricRaySpell() {
+        return new Ability(new MorphData(
+                Component.translatable("agtmod.skill.geometric_ray"),
+                Component.translatable("agtmod.skill.geometric_ray_desc"),
+                Items.END_ROD
+        ), (Level level, LivingEntity livingEntity, Player player) -> {
+            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                Vec3 start = serverPlayer.getEyePosition(1.0F);
+                MathRayTrace.BeamResult result = MathRayTrace.traceRefined(serverPlayer, 96.0D);
+                ModNetwork.broadcastMathRay(serverPlayer, start, result.end());
+                if (result.hitEntity() instanceof LivingEntity target && target.isAlive() && !target.isInvulnerable()) {
+                    TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
+                }
             }
         });
     }

@@ -20,6 +20,7 @@ public class PlayerAbilityMixin {
     private static void registerAbilityMixin(HashMap<String, List<Ability>> ABILITY_MAP, CallbackInfo ci) {
         List<Ability> abilityList = ABILITY_MAP.get(EntityType.PLAYER.getDescriptionId());
         MathNote.appendAbility(abilityList);
+        abilityList.add(MathAbilityConfig.geometricRaySpell());
         abilityList.add(MathAbilityConfig.expandingStarSphereSpell());
     }
 

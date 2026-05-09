@@ -23,6 +23,8 @@
   "agtmod.tooltip.math.constructofgeometry": "几何构想: 增加几何伤害",
   "agtmod.tooltip.math.mathonte.ability": "§7获得§r§4超频§r§7技能§r",
   "key.agtmod.cyber_glitch": "测试赛博花屏效果",
+  "agtmod.skill.geometric_ray": "几何射线",
+  "agtmod.skill.geometric_ray_desc": "向视线方向发射纯黑射线（带白边），长度至首个方块或实体；数学符号粒子沿路径出现，射线消失后滞留并缓慢旋转，再落向地面消散。",
   "agtmod.skill.expanding_star_sphere": "星穹展开",
   "agtmod.skill.expanding_star_sphere_desc": "1 秒内展开至半径 64 的星空球，随后 15 秒内球心随你移动",
   "dimension.agtmod.star_flat": "星空平原",

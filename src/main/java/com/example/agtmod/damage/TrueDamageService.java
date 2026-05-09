@@ -14,12 +14,15 @@ public final class TrueDamageService {
 
     /** 事件/物品等直接扣血（不经原版 hurt 链）。 */
     public static void applyDirectTrueDamage(LivingEntity victim, float damageAmount, @Nullable DamageSource deathSource) {
-        TrueHealthManager.applyTrueDamage(victim, damageAmount, deathSource);
+        DamageSource src = deathSource != null ? deathSource : pickDeathSource(victim, null);
+        if (TrueHealthManager.applyTrueDamage(victim, damageAmount, src)) {
+            TrueDamageFeedback.applyServer(victim, src);
+        }
     }
 
     /**
-     * {@link LivingEntity#hurt} 与 {@link LivingEntity#actuallyHurt} 共用：扣权威血池，绕过护甲/抗性/后续 ModifyArg。
-     * 受击音效由 Mixin 负责（{@code playHurtSound} 为 protected）。
+     * {@link LivingEntity#hurt} 与 {@link LivingEntity#actuallyHurt} 共用：扣权威血池，绕过护甲/抗性/后续 ModifyArg；
+     * 成功后补齐原版受击红闪/广播/音效。
      */
     public static boolean applyMathRealDamagePipeline(LivingEntity victim, float amount, DamageSource source) {
         if (victim == null || !victim.isAlive()) {
@@ -28,7 +31,11 @@ public final class TrueDamageService {
         if (amount <= 0.0F) {
             return false;
         }
-        TrueHealthManager.applyTrueDamage(victim, amount, source != null ? source : pickDeathSource(victim, null));
+        DamageSource src = source != null ? source : pickDeathSource(victim, null);
+        if (!TrueHealthManager.applyTrueDamage(victim, amount, src)) {
+            return false;
+        }
+        TrueDamageFeedback.applyServer(victim, src);
         return true;
     }
 

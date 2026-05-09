@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -25,9 +24,6 @@ public abstract class LivingEntityMixin extends Entity {
     public LivingEntityMixin(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
-
-    @Shadow
-    protected abstract void playHurtSound(DamageSource damageSource);
 
     @Inject(method = {"<clinit>"}, at = @At("TAIL"))
     private static void clinit(CallbackInfo ci) {
@@ -76,9 +72,6 @@ public abstract class LivingEntityMixin extends Entity {
             return;
         }
         boolean applied = TrueDamageService.applyMathRealDamagePipeline(self, amount, source);
-        if (applied) {
-            this.playHurtSound(source != null ? source : self.damageSources().generic());
-        }
         cir.setReturnValue(applied);
         cir.cancel();
     }
@@ -94,10 +87,7 @@ public abstract class LivingEntityMixin extends Entity {
             ci.cancel();
             return;
         }
-        boolean applied = TrueDamageService.applyMathRealDamagePipeline(self, damageAmount, source);
-        if (applied) {
-            this.playHurtSound(source != null ? source : self.damageSources().generic());
-        }
+        TrueDamageService.applyMathRealDamagePipeline(self, damageAmount, source);
         ci.cancel();
     }
 

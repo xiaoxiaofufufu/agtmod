@@ -14,4 +14,7 @@ public class ModParticles {
     // 注册自定义粒子类型
     public static final RegistryObject<SimpleParticleType> HURT_PARTICLE =
             PARTICLES.register("hurt_particle", () -> new SimpleParticleType(true));
+
+    public static final RegistryObject<SimpleParticleType> RAY_MATH_PARTICLE =
+            PARTICLES.register("ray_math_particle", () -> new SimpleParticleType(true));
 }

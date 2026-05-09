@@ -62,19 +62,21 @@ public class TrueHealthManager {
         }
     }
 
-    public static void applyTrueDamage(LivingEntity entity, float damage, @Nullable DamageSource damageSource) {
+    /** @return 是否实际扣除了生命值（用于触发受击动画/音效） */
+    public static boolean applyTrueDamage(LivingEntity entity, float damage, @Nullable DamageSource damageSource) {
         if (damage <= 0.0F || entity == null || !entity.isAlive()) {
-            return;
+            return false;
         }
         if (entity instanceof MathematicianMob mob) {
             damage = mob.applyNonRealDamageCap(damage, damageSource);
             if (damage <= 0.0F) {
-                return;
+                return false;
             }
         }
         ensureInitialized(entity);
         float cur = getStoredTrueHealth(entity);
         setTrueHealth(entity, cur - damage, damageSource);
+        return true;
     }
 
     /** 存档加载后同步真血池；不触发 {@link LivingEntity#die}，与原版 Health NBT 行为一致。 */
