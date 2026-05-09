@@ -73,7 +73,7 @@ public final class StarSphereDeferredPass {
         MultiBufferSource.BufferSource buffer = mc.renderBuffers().bufferSource();
         StarSphereWorldRenderer.renderLevelEffects(buffer, pt, cam, level);
         StarFlatDimensionRendering.render(buffer, pt, cam, level);
-        // 几何射线：lines 走原版着色器，用与 LevelRenderer 一致的视图矩阵（见 GeometricRayRenderer），勿用 event PoseStack 快照
+        // 几何射线（圆柱）：用与 LevelRenderer 一致的视图矩阵（见 GeometricRayRenderer），勿用 event PoseStack 快照
         GeometricRayRenderer.render(buffer, pt, cam, level);
     }
 }

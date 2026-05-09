@@ -1,0 +1,84 @@
+package com.example.agtmod.ability;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
+
+/**
+ * 从玩家眼睛沿视线命中第一个方块或实体，返回端点与可选命中实体。
+ */
+public final class MathRayTrace {
+    private MathRayTrace() {}
+
+    public record BeamResult(Vec3 end, @Nullable Entity hitEntity) {}
+
+    public static BeamResult trace(ServerPlayer player, double maxDistance) {
+        ServerLevel level = player.serverLevel();
+        Vec3 eye = player.getEyePosition(1.0F);
+        Vec3 look = player.getViewVector(1.0F);
+        Vec3 reachEnd = eye.add(look.scale(maxDistance));
+
+        BlockHitResult blockHit = level.clip(
+                new ClipContext(eye, reachEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)
+        );
+
+        double blockDistSq = blockHit.getType() == HitResult.Type.MISS
+                ? maxDistance * maxDistance
+                : eye.distanceToSqr(blockHit.getLocation());
+
+        AABB box = new AABB(eye, reachEnd).inflate(1.0D);
+        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(
+                player,
+                eye,
+                reachEnd,
+                box,
+                e -> e != player && e.isPickable() && !e.isSpectator(),
+                blockDistSq
+        );
+
+        if (entityHit != null) {
+            Vec3 ep = entityHit.getLocation();
+            return new BeamResult(ep, entityHit.getEntity());
+        }
+
+        if (blockHit.getType() != HitResult.Type.MISS) {
+            return new BeamResult(blockHit.getLocation(), null);
+        }
+
+        return new BeamResult(reachEnd, null);
+    }
+
+    /** 射线与实体包络相交（用于贴合命中实体表面）。 */
+    public static BeamResult traceRefined(ServerPlayer player, double maxDistance) {
+        BeamResult first = trace(player, maxDistance);
+        if (!(first.hitEntity() instanceof LivingEntity living)) {
+            return first;
+        }
+
+        Vec3 eye = player.getEyePosition(1.0F);
+        Vec3 toward = first.end().subtract(eye);
+        double len = toward.length();
+        if (len < 1.0e-4) {
+            return first;
+        }
+        Vec3 dir = toward.scale(1.0 / len);
+        Vec3 reachEnd = eye.add(dir.scale(maxDistance));
+
+        Optional<Vec3> clip = living.getBoundingBox().clip(eye, reachEnd);
+        if (clip.isPresent()) {
+            return new BeamResult(clip.get(), living);
+        }
+        return first;
+    }
+}
