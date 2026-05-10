@@ -17,6 +17,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.world.dimension.StarFlatDimensionEntry;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -29,7 +31,10 @@ public class ExampleMod {
     public static final RegistryObject<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("agt_tab", () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> AgtModItems.MATHMETICAL.get().getDefaultInstance())
-            .displayItems((parameters, output) -> output.accept(AgtModItems.MATHMETICAL.get()))
+            .displayItems((parameters, output) -> {
+                output.accept(AgtModItems.MATHMETICAL.get());
+                output.accept(AgtModItems.GEOMETRY_FOOT_CHARM.get());
+            })
             .build());
 
     public ExampleMod(FMLJavaModLoadingContext context) {
@@ -66,6 +71,7 @@ public class ExampleMod {
         event.enqueueWork(() -> {
             ModNetwork.register();
             StarFlatDimensionEntry.bootstrap();
+            CuriosApi.registerCurio(AgtModItems.GEOMETRY_FOOT_CHARM.get(), (ICurioItem) AgtModItems.GEOMETRY_FOOT_CHARM.get());
         });
     }
 }

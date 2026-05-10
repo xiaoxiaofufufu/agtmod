@@ -1,6 +1,8 @@
 package com.example.agtmod.client.sphere;
 
 import com.example.agtmod.client.dimension.StarFlatDimensionRendering;
+import com.example.agtmod.client.footcharm.FootCharmGeometryClient;
+import com.example.agtmod.client.footcharm.FootCharmRenderTypes;
 import com.example.agtmod.client.ray.GeometricRayRenderer;
 import com.example.agtmod.ExampleMod;
 import net.minecraft.client.Minecraft;
@@ -25,21 +27,24 @@ public final class StarSphereClientEvents {
             return;
         }
         ClientLevel level = (ClientLevel) mc.level;
-        // 光影包启用时：此处仅记录上下文，在 GameRenderer#renderLevel 返回后再画（见 StarSphereDeferredPass + GameRendererMixin）
-        if (StarSphereDeferredPass.captureForDeferredEnd(event)) {
-            return;
-        }
         var buffer = mc.renderBuffers().bufferSource();
-        // 自建模型矩阵（仅 -camera）；每个星穹单独 endBatch 并设置球心 uniform（见 StarSphereWorldRenderer）
-        StarSphereWorldRenderer.renderLevelEffects(buffer, event.getPartialTick(), event.getCamera(), level);
-        StarFlatDimensionRendering.render(buffer, event.getPartialTick(), event.getCamera(), level);
-        GeometricRayRenderer.render(buffer, event.getPartialTick(), event.getCamera(), level);
+        // 光影包启用时：星穹等延后到 GameRenderer#renderLevel 末尾（见 StarSphereDeferredPass）；足部饰品几何体每帧在此绘制
+        if (!StarSphereDeferredPass.captureForDeferredEnd(event)) {
+            // 自建模型矩阵（仅 -camera）；每个星穹单独 endBatch 并设置球心 uniform（见 StarSphereWorldRenderer）
+            StarSphereWorldRenderer.renderLevelEffects(buffer, event.getPartialTick(), event.getCamera(), level);
+            StarFlatDimensionRendering.render(buffer, event.getPartialTick(), event.getCamera(), level);
+            GeometricRayRenderer.render(buffer, event.getPartialTick(), event.getCamera(), level);
+        }
+        var footCharmBuffer = buffer.getBuffer(FootCharmRenderTypes.FOOT_CHARM_GEOMETRY);
+        FootCharmGeometryClient.render(event.getCamera(), event.getPartialTick(), footCharmBuffer);
+        buffer.endBatch(FootCharmRenderTypes.FOOT_CHARM_GEOMETRY);
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             StarSphereEffectManager.INSTANCE.tickCleanup();
+            FootCharmGeometryClient.tick();
         }
     }
 }

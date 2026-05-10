@@ -1,5 +1,6 @@
 package com.example.agtmod.item;
 
+import com.example.agtmod.item.curio.GeometryFootCharmItem;
 import com.example.agtmod.item.math.TestItem;
 import com.example.agtmod.item.weapon.Pen;
 import com.kurome.ageofmythology.item.AOMSkullProps;
@@ -24,6 +25,7 @@ public class AgtModItems {
     public static RegistryObject<Item> InfinitySwordItem;
     public static RegistryObject<Item> RULER;
     public static RegistryObject<Item> MATHNOTE;
+    public static RegistryObject<Item> GEOMETRY_FOOT_CHARM;
 
     static{
         MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
@@ -56,6 +58,7 @@ public class AgtModItems {
         InfinitySwordItem = MODITEMS.register("infinity_sword", com.example.agtmod.item.math.InfinitySwordItem::new);
         RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
+        GEOMETRY_FOOT_CHARM = MODITEMS.register("geometry_foot_charm", () -> new GeometryFootCharmItem(new Item.Properties()));
     }
 
 }

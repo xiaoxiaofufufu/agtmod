@@ -18,6 +18,7 @@
   "agtmod.tooltip.math.constructofgeometry.ruler": "几何构想: %s",
   "agtmod.tooltip.math.desc.ruler": "一把尺子",
   "item.agtmod.ruler": "尺",
+  "item.agtmod.geometry_foot_charm": "几何足饰",
   "agtmod.tooltip.math.knowledgepoint": "知识点: 增加生命值，护甲值",
   "agtmod.tooltip.math.knowledgecomprehension": "数理理解: 增加知识点",
   "agtmod.tooltip.math.constructofgeometry": "几何构想: 增加几何伤害",
