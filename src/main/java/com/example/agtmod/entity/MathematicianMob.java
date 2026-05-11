@@ -4,7 +4,7 @@ import com.example.agtmod.ExampleMod;
 import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.event.listener.ForgeEventListener;
-import com.example.agtmod.network.ModNetwork;
+import com.example.agtmod.mathgame.MathGameSessionManager;
 import com.example.agtmod.particle.ModParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -13,6 +13,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -263,5 +265,21 @@ public class MathematicianMob extends PathfinderMob {
     @Override
     protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dimensions) {
         return dimensions.height * 0.92F;
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (level().isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        return MathGameSessionManager.tryInteractTrade(player, this, hand);
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        if (!level().isClientSide()) {
+            MathGameSessionManager.clearSessionsForMob(getUUID());
+        }
+        super.remove(reason);
     }
 }

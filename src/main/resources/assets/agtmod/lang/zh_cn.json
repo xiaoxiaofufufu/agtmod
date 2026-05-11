@@ -34,6 +34,17 @@
   "entity.agtmod.mathematician.tier.1": "几何研习者",
   "entity.agtmod.mathematician.tier.2": "数理学家",
   "entity.agtmod.mathematician.tier.3": "桂冠数学家",
-  "entity.agtmod.mathematician.tier.4": "数学巨匠"
+  "entity.agtmod.mathematician.tier.4": "数学巨匠",
+  "agtmod.mathgame.title": "数学家思维交易",
+  "agtmod.mathgame.timer": "剩余：%s 秒",
+  "agtmod.mathgame.submit": "提交",
+  "agtmod.mathgame.mode.nurikabe": "数墙 Nurikabe",
+  "agtmod.mathgame.mode.akari": "明灯 Akari",
+  "agtmod.mathgame.mode.slitherlink": "数回 Slitherlink",
+  "agtmod.mathgame.mode.nonogram": "数织 Nonogram",
+  "agtmod.mathgame.mode.threshold": "阈阵平衡",
+  "agtmod.mathgame.trade_result": "比对得分：%s / %s（%s%%）",
+  "agtmod.mathgame.too_far": "离数学家太远，交易取消",
+  "agtmod.mathgame.busy": "已在一场思维交易中"
 
 }

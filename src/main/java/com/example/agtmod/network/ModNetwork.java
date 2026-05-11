@@ -44,13 +44,33 @@ public final class ModNetwork {
                 MathRayPacket::decode,
                 MathRayPacket::handle
         );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                OpenMathGamePacket.class,
+                OpenMathGamePacket::encode,
+                OpenMathGamePacket::decode,
+                OpenMathGamePacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                MathGameResultPacket.class,
+                MathGameResultPacket::encode,
+                MathGameResultPacket::decode,
+                MathGameResultPacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                MathTradeResultPacket.class,
+                MathTradeResultPacket::encode,
+                MathTradeResultPacket::decode,
+                MathTradeResultPacket::handle
+        );
     }
 
     public static void sendCyberGlitch(ServerPlayer player, float peakIntensity) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CyberGlitchPacket(peakIntensity));
     }
 
-    /** 广播给所有在线客户端；{@code expandTicks} 内半径长到 {@code maxRadius}，再维持 {@code holdTicks}，球心跟随 {@code caster}。 */
     /** 几何射线：同步施法者视线方向上的线段端点给附近客户端。 */
     public static void broadcastMathRay(ServerPlayer caster, Vec3 start, Vec3 end) {
         CHANNEL.send(
@@ -81,5 +101,18 @@ public final class ModNetwork {
                         holdTicks
                 )
         );
+    }
+
+    public static void sendOpenMathGame(ServerPlayer player, OpenMathGamePacket packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    public static void sendMathTradeResult(ServerPlayer player, MathTradeResultPacket packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    /** 客户端提交小游戏结果 */
+    public static void sendMathGameResultToServer(MathGameResultPacket packet) {
+        CHANNEL.sendToServer(packet);
     }
 }
