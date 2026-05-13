@@ -2,11 +2,13 @@ package com.example.agtmod.mathgame;
 
 import net.minecraft.nbt.CompoundTag;
 
-import java.util.Arrays;
-
 public final class MathGameGrading {
     private MathGameGrading() {}
 
+    /**
+     * @param achieved 结算分：每个格子（数回为每条边）与标准答案一致 +1，不一致 −1，再与 0 取较大值
+     * @param max      满分单元数（总格子数或总边数），用于折算比例与奖励
+     */
     public record Grade(int achieved, int max) {
         public int percent() {
             return max <= 0 ? 0 : (achieved * 100) / max;
@@ -30,13 +32,11 @@ public final class MathGameGrading {
         if (play == null || play.length != sol.length) {
             return new Grade(0, sol.length);
         }
-        int ok = 0;
+        int net = 0;
         for (int i = 0; i < sol.length; i++) {
-            if (sol[i] == play[i]) {
-                ok++;
-            }
+            net += (sol[i] == play[i]) ? 1 : -1;
         }
-        return new Grade(ok, sol.length);
+        return new Grade(Math.max(0, net), sol.length);
     }
 
     private static Grade gradeSlitherlink(CompoundTag solution, CompoundTag payload) {
@@ -48,20 +48,22 @@ public final class MathGameGrading {
         if (max == 0) {
             return new Grade(0, 1);
         }
-        int ok = countMatch(sh, ph) + countMatch(sv, pv);
-        return new Grade(ok, max);
+        int net = netSignedEdges(sh, ph) + netSignedEdges(sv, pv);
+        return new Grade(Math.max(0, net), max);
     }
 
-    private static int countMatch(byte[] a, byte[] b) {
-        if (a == null || b == null || a.length != b.length) {
+    /** 每条边：与答案一致 +1，否则 −1；提交数组长度不对时按全部错误计（强烈负向 net，再被 max(0,·) 截断为 0） */
+    private static int netSignedEdges(byte[] sol, byte[] play) {
+        if (sol == null) {
             return 0;
         }
-        int n = 0;
-        for (int i = 0; i < a.length; i++) {
-            if (a[i] == b[i]) {
-                n++;
-            }
+        if (play == null || play.length != sol.length) {
+            return -sol.length;
         }
-        return n;
+        int net = 0;
+        for (int i = 0; i < sol.length; i++) {
+            net += (sol[i] == play[i]) ? 1 : -1;
+        }
+        return net;
     }
 }

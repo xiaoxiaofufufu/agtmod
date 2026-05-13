@@ -97,7 +97,7 @@ public final class MathGameIntroScreen extends Screen {
         y = drawWrapped(g, modeLine, MARGIN, y, maxW, 0xAACCF0, clipTop, clipBottom) + 8;
 
         Component rulesHeader = Component.translatable("agtmod.mathgame.intro.section.rules");
-        y = drawSection(g, rulesHeader, Component.translatable(ruleKey(gameType())), MARGIN, y, maxW, clipTop, clipBottom);
+        y = drawRulesBlock(g, rulesHeader, MARGIN, y, maxW, clipTop, clipBottom);
 
         int sec = packet.durationTicks() / 20;
         Component timerBody = Component.translatable("agtmod.mathgame.intro.timer", sec, packet.durationTicks());
@@ -145,7 +145,7 @@ public final class MathGameIntroScreen extends Screen {
                 * this.font.lineHeight
                 + 8;
 
-        h += sectionLineCount(Component.translatable("agtmod.mathgame.intro.section.rules"), Component.translatable(ruleKey(gameType())), maxW);
+        h += rulesBlockHeight(maxW);
         h += sectionLineCount(
                 Component.translatable("agtmod.mathgame.intro.section.timer"),
                 Component.translatable(
@@ -161,6 +161,29 @@ public final class MathGameIntroScreen extends Screen {
     private int sectionLineCount(Component header, Component body, int maxW) {
         int lines = 1 + wrappedLineCount(body, maxW);
         return lines * this.font.lineHeight + 2 + 4;
+    }
+
+    private int rulesBlockHeight(int maxW) {
+        String base = ruleKey(gameType());
+        int lh = this.font.lineHeight;
+        int h = lh;
+        h += wrappedLineCount(Component.translatable(base), maxW) * lh + 2;
+        h += wrappedLineCount(Component.translatable(base + ".detail"), maxW) * lh + 2;
+        h += wrappedLineCount(Component.translatable(base + ".example"), maxW) * lh + 4;
+        return h;
+    }
+
+    private int drawRulesBlock(
+            GuiGraphics g, Component rulesHeader, int x, int y, int maxW, int clipTop, int clipBottom) {
+        String base = ruleKey(gameType());
+        if (y + this.font.lineHeight > clipTop && y < clipBottom) {
+            g.drawString(this.font, rulesHeader, x, y, 0xFFFFFF, false);
+        }
+        y += this.font.lineHeight + 2;
+        y = drawWrapped(g, Component.translatable(base), x, y, maxW, 0xD0D0D0, clipTop, clipBottom) + 2;
+        y = drawWrapped(g, Component.translatable(base + ".detail"), x, y, maxW, 0xC6C6C6, clipTop, clipBottom) + 2;
+        y = drawWrapped(g, Component.translatable(base + ".example"), x, y, maxW, 0xB8D4A8, clipTop, clipBottom);
+        return y + 4;
     }
 
     private int wrappedLineCount(Component text, int maxW) {
