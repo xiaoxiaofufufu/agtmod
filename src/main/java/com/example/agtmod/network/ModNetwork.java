@@ -53,6 +53,13 @@ public final class ModNetwork {
         );
         CHANNEL.registerMessage(
                 nextPacketId++,
+                MathGameBeginPacket.class,
+                MathGameBeginPacket::encode,
+                MathGameBeginPacket::decode,
+                MathGameBeginPacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
                 MathGameResultPacket.class,
                 MathGameResultPacket::encode,
                 MathGameResultPacket::decode,
@@ -64,6 +71,20 @@ public final class ModNetwork {
                 MathTradeResultPacket::encode,
                 MathTradeResultPacket::decode,
                 MathTradeResultPacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                OpenMathematicianHubPacket.class,
+                OpenMathematicianHubPacket::encode,
+                OpenMathematicianHubPacket::decode,
+                OpenMathematicianHubPacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                MathematicianHubActionPacket.class,
+                MathematicianHubActionPacket::encode,
+                MathematicianHubActionPacket::decode,
+                MathematicianHubActionPacket::handle
         );
     }
 
@@ -113,6 +134,19 @@ public final class ModNetwork {
 
     /** 客户端提交小游戏结果 */
     public static void sendMathGameResultToServer(MathGameResultPacket packet) {
+        CHANNEL.sendToServer(packet);
+    }
+
+    /** 客户端在准备界面点击「开始答题」 */
+    public static void sendMathGameBeginToServer(MathGameBeginPacket packet) {
+        CHANNEL.sendToServer(packet);
+    }
+
+    public static void sendOpenMathematicianHub(ServerPlayer player, OpenMathematicianHubPacket packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    public static void sendMathematicianHubActionToServer(MathematicianHubActionPacket packet) {
         CHANNEL.sendToServer(packet);
     }
 }

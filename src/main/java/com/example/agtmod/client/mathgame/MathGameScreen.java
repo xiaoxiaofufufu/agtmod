@@ -153,10 +153,21 @@ public final class MathGameScreen extends Screen {
             return;
         }
         submitted = true;
-        ModNetwork.sendMathGameResultToServer(new MathGameResultPacket(sessionId, reason, buildPayload()));
+        CompoundTag payload = reason == MathGameResultPacket.REASON_ABORT ? new CompoundTag() : buildPayload();
+        ModNetwork.sendMathGameResultToServer(new MathGameResultPacket(sessionId, reason, payload));
         if (this.minecraft != null) {
             this.minecraft.setScreen(null);
         }
+    }
+
+    @Override
+    public void onClose() {
+        if (!submitted) {
+            submitted = true;
+            ModNetwork.sendMathGameResultToServer(
+                    new MathGameResultPacket(sessionId, MathGameResultPacket.REASON_ABORT, new CompoundTag()));
+        }
+        super.onClose();
     }
 
     private CompoundTag buildPayload() {

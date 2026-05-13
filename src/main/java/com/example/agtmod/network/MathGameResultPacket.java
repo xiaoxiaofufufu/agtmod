@@ -15,6 +15,8 @@ import java.util.function.Supplier;
 public record MathGameResultPacket(UUID sessionId, byte reason, CompoundTag payload) {
     public static final byte REASON_SUBMIT = 0;
     public static final byte REASON_TIMEOUT = 1;
+    /** 玩家主动关闭界面（ESC 等），放弃本题并释放会话 */
+    public static final byte REASON_ABORT = 2;
 
     public static void encode(MathGameResultPacket msg, FriendlyByteBuf buf) {
         buf.writeUUID(msg.sessionId());

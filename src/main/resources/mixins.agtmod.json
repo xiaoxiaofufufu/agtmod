@@ -12,7 +12,8 @@
     "LivingEntityMixin",
     "LevelMixin",
     "PlayerMixin",
-    "PlayerAbilityMixin"
+    "PlayerAbilityMixin",
+    "MerchantMenuMixin"
   ],
   "client": [
     "ModelBlockRendererMixin",

@@ -53,6 +53,12 @@ public class MathematicianMob extends PathfinderMob {
     /** 当前窗口内已累计承受的「非 math_real」伤害 */
     private float nonRealDamageUsedInWindow;
 
+    /**
+     * 与玩家进行思维交易（准备界面 / 做题）时冻结位移，避免走远导致交互与结算失效。
+     * 支持多场会话叠加计数（极少见），{@link #pushMathTradeSession()} / {@link #popMathTradeSession()} 成对调用。
+     */
+    private int mathTradeSessionDepth;
+
     public MathematicianMob(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
     }
@@ -91,6 +97,37 @@ public class MathematicianMob extends PathfinderMob {
     public void setMathematicianTier(byte index) {
         this.entityData.set(DATA_TIER, index);
         refreshName();
+    }
+
+    /** 玩家开启一场与本数学家关联的思维交易会话时调用。 */
+    public void pushMathTradeSession() {
+        if (!this.level().isClientSide()) {
+            this.mathTradeSessionDepth++;
+            this.getNavigation().stop();
+            this.setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    /** 会话结束（提交、超时、放弃或强制清理）时调用，与 {@link #pushMathTradeSession()} 配对。 */
+    public void popMathTradeSession() {
+        if (!this.level().isClientSide() && this.mathTradeSessionDepth > 0) {
+            this.mathTradeSessionDepth--;
+            if (this.mathTradeSessionDepth == 0) {
+                this.getNavigation().stop();
+            }
+        }
+    }
+
+    /** 实体移除或清空所有与该数学家关联的会话时使用。 */
+    public void clearMathTradeSessions() {
+        if (!this.level().isClientSide()) {
+            this.mathTradeSessionDepth = 0;
+            this.getNavigation().stop();
+        }
+    }
+
+    public boolean isMathTradeMovementFrozen() {
+        return this.mathTradeSessionDepth > 0;
     }
 
     private void refreshName() {
@@ -156,6 +193,15 @@ public class MathematicianMob extends PathfinderMob {
             this.setLastHurtByMob(player);
         }
         return super.hurt(source, amount);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide() && isMathTradeMovementFrozen()) {
+            this.getNavigation().stop();
+            this.setDeltaMovement(Vec3.ZERO);
+        }
     }
 
     @Override
@@ -272,13 +318,13 @@ public class MathematicianMob extends PathfinderMob {
         if (level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        return MathGameSessionManager.tryInteractTrade(player, this, hand);
+        return MathGameSessionManager.tryOpenMathematicianHub(player, this, hand);
     }
 
     @Override
     public void remove(Entity.RemovalReason reason) {
-        if (!level().isClientSide()) {
-            MathGameSessionManager.clearSessionsForMob(getUUID());
+        if (!level().isClientSide() && level() instanceof ServerLevel serverLevel) {
+            MathGameSessionManager.clearSessionsForMob(serverLevel, getUUID());
         }
         super.remove(reason);
     }

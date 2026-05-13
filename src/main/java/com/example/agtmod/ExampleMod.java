@@ -34,6 +34,7 @@ public class ExampleMod {
             .displayItems((parameters, output) -> {
                 output.accept(AgtModItems.MATHMETICAL.get());
                 output.accept(AgtModItems.GEOMETRY_FOOT_CHARM.get());
+                output.accept(AgtModItems.DRAFT_PAPER.get());
             })
             .build());
 

@@ -26,6 +26,8 @@ public class AgtModItems {
     public static RegistryObject<Item> RULER;
     public static RegistryObject<Item> MATHNOTE;
     public static RegistryObject<Item> GEOMETRY_FOOT_CHARM;
+    /** 数学家答题奖励与商店货币 */
+    public static RegistryObject<Item> DRAFT_PAPER;
 
     static{
         MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
@@ -59,6 +61,7 @@ public class AgtModItems {
         RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
         GEOMETRY_FOOT_CHARM = MODITEMS.register("geometry_foot_charm", () -> new GeometryFootCharmItem(new Item.Properties()));
+        DRAFT_PAPER = MODITEMS.register("draft_paper", () -> new Item(new Item.Properties()));
     }
 
 }
