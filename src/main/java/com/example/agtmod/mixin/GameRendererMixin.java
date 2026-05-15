@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 在 {@link GameRenderer#renderLevel} 完成<strong>之后</strong>执行 PostChain，与关卡绘制同一帧、同一 partialTick，
- * 避免仅靠 {@link com.mojang.blaze3d.pipeline.RenderTarget#blitToScreen} 时出现的视角/画面不同步。
+ * 星穹延后绘制仍挂在 {@link GameRenderer#renderLevel}；花屏 PostChain 挂在 {@link GameRenderer#render} 末尾，
+ * 以便采样已含 HUD、背包、暂停菜单等全部 GUI 的 {@code minecraft:main} 画面。
  */
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -28,6 +28,10 @@ public abstract class GameRendererMixin {
             at = @At("RETURN"))
     private void agtmod$afterRenderLevel(float partialTick, long finishTimeNano, PoseStack poseStack, CallbackInfo ci) {
         StarSphereDeferredPass.flushAfterRenderLevel(partialTick);
+    }
+
+    @Inject(method = "render(FJZ)V", at = @At("RETURN"))
+    private void agtmod$afterFullFrame(float partialTick, long finishTimeNano, boolean renderLevel, CallbackInfo ci) {
         PostProcessingShaders.INSTANCE.dispatchPostEffects(partialTick);
     }
 }

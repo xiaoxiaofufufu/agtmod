@@ -43,7 +43,7 @@ public final class PostProcessingShaders implements ResourceManagerReloadListene
     }
 
     /**
-     * 由 {@link GameRendererMixin} 在 {@code GameRenderer#renderLevel} 返回时调用。
+     * 由 {@link GameRendererMixin} 在 {@code GameRenderer#render} 返回时调用（世界 + HUD + 当前 Screen 均已画入主帧缓冲）。
      */
     public void dispatchPostEffects(float partialTicks) {
         if (postDispatchedThisFrame) {
@@ -90,7 +90,7 @@ public final class PostProcessingShaders implements ResourceManagerReloadListene
 
     private void renderShadersInternal(float partialTicks) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
+        if (mc == null || mc.getMainRenderTarget() == null) {
             return;
         }
         mc.getProfiler().push("agtmod_post_effects");
