@@ -21,8 +21,8 @@
         { "name": "FogShape", "type": "int", "count": 1, "values": [ 0 ] },
         { "name": "StarTime", "type": "float", "count": 1, "values": [ 0.0 ] },
         { "name": "StarResolution", "type": "float", "count": 1, "values": [ 1080.0 ] },
-        { "name": "InvViewRot", "type": "matrix3x3", "count": 9, "values": [ 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 ] },
-        { "name": "InverseProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InvViewProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "CameraPos", "type": "vec3", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
         { "name": "ScreenSize", "type": "vec2", "count": 2, "values": [ 1920.0, 1080.0 ] }
     ]
 }

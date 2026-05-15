@@ -7,28 +7,32 @@ import com.example.agtmod.util.AccessUtils;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.RegisterShadersEvent;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /**
- * 球面星空：片段着色器按屏幕像素反投影得到世界视线（与 Shadertoy 全屏 ray 一致），水平/俯仰均与世界钉死。
+ * 球面星空：片段按 inverse(Proj×View) 反投影得到世界视线（左右/上下转头均钉在世界）。
  */
 public final class StarSphereShaders {
     public static CCShaderInstance starSphereShader;
     public static CCUniform starTimeUniform;
     public static CCUniform starResolutionUniform;
-    public static CCUniform invViewRotUniform;
-    public static CCUniform inverseProjUniform;
+    public static CCUniform invViewProjUniform;
+    public static CCUniform cameraPosUniform;
     public static CCUniform screenSizeUniform;
 
     private static float lastStarTime;
-    private static final Matrix3f invViewRot = new Matrix3f();
-    private static final Matrix4f inverseProjScratch = new Matrix4f();
+    private static final Matrix4f invViewProjScratch = new Matrix4f();
+    private static final Matrix4f viewScratch = new Matrix4f();
+    private static final Matrix4f projScratch = new Matrix4f();
+    private static final Vector3f cameraPosScratch = new Vector3f();
     private static final float STAR_RESOLUTION = 1080f;
 
     public static final RenderType STAR_SPHERE_RENDER_TYPE = RenderType.create(
@@ -60,28 +64,30 @@ public final class StarSphereShaders {
                         starSphereShader = (CCShaderInstance) shader;
                         starTimeUniform = starSphereShader.getUniform("StarTime");
                         starResolutionUniform = starSphereShader.getUniform("StarResolution");
-                        invViewRotUniform = starSphereShader.getUniform("InvViewRot");
-                        inverseProjUniform = starSphereShader.getUniform("InverseProjMat");
+                        invViewProjUniform = starSphereShader.getUniform("InvViewProjMat");
+                        cameraPosUniform = starSphereShader.getUniform("CameraPos");
                         screenSizeUniform = starSphereShader.getUniform("ScreenSize");
                         if (starResolutionUniform != null) {
                             starResolutionUniform.set(STAR_RESOLUTION);
                         }
                         starSphereShader.onApply(() -> {
+                            Minecraft mc = Minecraft.getInstance();
+                            if (mc != null && mc.gameRenderer != null) {
+                                setCameraState(mc.gameRenderer.getMainCamera());
+                            }
                             if (starTimeUniform != null) {
                                 starTimeUniform.set(lastStarTime);
                             }
                             if (starResolutionUniform != null) {
                                 starResolutionUniform.set(STAR_RESOLUTION);
                             }
-                            if (invViewRotUniform != null) {
-                                invViewRotUniform.set(invViewRot);
+                            if (invViewProjUniform != null) {
+                                invViewProjUniform.set(invViewProjScratch);
                             }
-                            if (inverseProjUniform != null) {
-                                inverseProjScratch.set(RenderSystem.getProjectionMatrix()).invert();
-                                inverseProjUniform.set(inverseProjScratch);
+                            if (cameraPosUniform != null) {
+                                cameraPosUniform.set(cameraPosScratch);
                             }
                             if (screenSizeUniform != null) {
-                                Minecraft mc = Minecraft.getInstance();
                                 if (mc != null && mc.getWindow() != null) {
                                     var win = mc.getWindow();
                                     screenSizeUniform.set((float) win.getWidth(), (float) win.getHeight());
@@ -94,8 +100,8 @@ public final class StarSphereShaders {
             starSphereShader = null;
             starTimeUniform = null;
             starResolutionUniform = null;
-            invViewRotUniform = null;
-            inverseProjUniform = null;
+            invViewProjUniform = null;
+            cameraPosUniform = null;
             screenSizeUniform = null;
         }
     }
@@ -106,9 +112,17 @@ public final class StarSphereShaders {
     }
 
     /**
-     * 相机定向矩阵（世界 ← 相机局部）：片段里把反投影得到的眼睛空间射线转到世界方向。
+     * 与当前帧相机、投影一致地更新 inverse(Proj×View) 与相机位置（含偏航与俯仰）。
      */
-    public static void setInvViewRot(Matrix3f worldFromCameraRotation) {
-        invViewRot.set(worldFromCameraRotation);
+    public static void setCameraState(Camera camera) {
+        var pos = camera.getPosition();
+        cameraPosScratch.set((float) pos.x, (float) pos.y, (float) pos.z);
+
+        projScratch.set(RenderSystem.getProjectionMatrix());
+        viewScratch.identity();
+        viewScratch.rotate(camera.rotation().conjugate(new Quaternionf()));
+        viewScratch.translate(-cameraPosScratch.x, -cameraPosScratch.y, -cameraPosScratch.z);
+
+        invViewProjScratch.set(projScratch).mul(viewScratch).invert();
     }
 }

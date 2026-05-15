@@ -7,11 +7,10 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * 星穹球面网格：仅负责深度/雾用的几何；星光颜色在片段着色器里按像素反投影（{@code InverseProjMat}+{@code InvViewRot}），俯仰与偏航均与世界钉死。
+ * 星穹球面网格：片段用 inverse(Proj×View) 世界视线采样（左右/上下均钉在世界）；几何仅提供深度与雾。
  */
 public final class StarSphereSurfaceRenderer {
     private static final int STACKS = 28;
@@ -33,8 +32,7 @@ public final class StarSphereSurfaceRenderer {
         }
 
         float drawRadius = (float) (radius * 0.996);
-        Matrix3f worldFromCamera = new Matrix3f().rotation(camera.rotation());
-        StarSphereShaders.setInvViewRot(worldFromCamera);
+        StarSphereShaders.setCameraState(camera);
 
         poseStack.pushPose();
         poseStack.translate(centerWorld.x, centerWorld.y, centerWorld.z);

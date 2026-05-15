@@ -5,8 +5,8 @@
 
 #moj_import <fog.glsl>
 
-uniform mat3 InvViewRot;
-uniform mat4 InverseProjMat;
+uniform mat4 InvViewProjMat;
+uniform vec3 CameraPos;
 uniform vec2 ScreenSize;
 
 uniform vec4 ColorModulator;
@@ -123,20 +123,15 @@ vec3 bg(in vec3 rd) {
     return col * 0.63;
 }
 
-// 与 Shadertoy 全屏 ray：每像素从 NDC 反投影到眼睛空间再转到世界，水平/垂直视角均与世界钉死
+/** 每像素世界视线：inverse(Proj*View) 反投影，偏航/俯仰均与原版相机一致并钉在世界 */
 vec3 worldRayDirFromFragCoord() {
     vec2 ndc;
     ndc.x = 2.0 * gl_FragCoord.x / max(ScreenSize.x, 1.0) - 1.0;
-    ndc.y = 2.0 * gl_FragCoord.y / max(ScreenSize.y, 1.0) - 1.0;
+    ndc.y = 1.0 - 2.0 * gl_FragCoord.y / max(ScreenSize.y, 1.0);
 
-    vec4 clipNear = vec4(ndc.xy, -1.0, 1.0);
-    vec4 clipFar = vec4(ndc.xy, 1.0, 1.0);
-    vec4 vNear = InverseProjMat * clipNear;
-    vec4 vFar = InverseProjMat * clipFar;
-    vec3 eyeNear = vNear.xyz / max(vNear.w, 1e-6);
-    vec3 eyeFar = vFar.xyz / max(vFar.w, 1e-6);
-    vec3 eyeDir = normalize(eyeFar - eyeNear);
-    return normalize(InvViewRot * eyeDir);
+    vec4 worldH = InvViewProjMat * vec4(ndc, 1.0, 1.0);
+    vec3 worldFar = worldH.xyz / max(worldH.w, 1e-6);
+    return normalize(worldFar - CameraPos);
 }
 
 void main() {
@@ -145,8 +140,10 @@ void main() {
 
     vec3 col = bg(rd);
 
+    // aurora() 假定视线 Y 与体积「天顶」一致；反投影与原版 Shadertoy 轴向相反时会把极光压到球底
+    vec3 rdAur = vec3(rd.x, -rd.y, rd.z);
     vec3 ro = vec3(0.0, 0.0, -6.7);
-    vec4 aurRaw = max(aurora(ro, rd, ditherSeed), vec4(0.0));
+    vec4 aurRaw = max(aurora(ro, rdAur, ditherSeed), vec4(0.0));
     vec4 aur = smoothstep(vec4(0.0), vec4(1.5), aurRaw);
 
     col += stars(rd);
@@ -156,7 +153,6 @@ void main() {
     float tw = 0.94 + 0.06 * sin(StarTime * 0.07 + dot(rd, vec3(12.9898, 78.233, 45.164)));
     col *= tw;
 
-    // vertexColor 不参与方向；方向来自世界空间球心差分（天空盒式）
     vec4 texel = vec4(col, 1.0);
     texel *= ColorModulator;
     vec4 fogged = linear_fog(texel, vertexDistance, FogStart, FogEnd, FogColor);
