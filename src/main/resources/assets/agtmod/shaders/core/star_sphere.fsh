@@ -24,6 +24,8 @@ in vec4 vertexColor;
 out vec4 fragColor;
 
 const int AURORA_STEPS_I = 50;
+/** triNoise2d 内 mm2(time*spd) 的 spd；低于原版 0.06 以减慢极光飘动 */
+const float AURORA_TRI_NOISE_SPD = 0.03;
 
 mat2 mm2(in float a) {
     float c = cos(a), s = sin(a);
@@ -76,20 +78,21 @@ vec3 hash33(vec3 p3) {
     ));
 }
 
-vec4 aurora(vec3 ro, vec3 rd, vec2 ditherSeed) {
+// 体积采样与抖动与 nimitz「Auroras」一致：of = 0.006*hash(fragCoord)*smoothstep(0,15,i)
+vec4 aurora(vec3 ro, vec3 rd) {
     vec4 col = vec4(0.0);
     vec4 avgCol = vec4(0.0);
-
-    float rdDenom = max(rd.y * 2.0 + 0.4, 0.18);
+    float pxHash = hash21(gl_FragCoord.xy);
 
     for (int ii = 0; ii < AURORA_STEPS_I; ii++) {
         float i = float(ii);
-        float of = 0.006 * hash21(ditherSeed + vec2(i * 0.37, i * 0.13)) * smoothstep(0.0, 15.0, i);
+        float of = 0.006 * pxHash * smoothstep(0.0, 15.0, i);
+        float rdDenom = max(rd.y * 2.0 + 0.4, 0.05);
         float pt = ((0.8 + pow(i, 1.4) * 0.002) - ro.y) / rdDenom;
         pt -= of;
         vec3 bpos = ro + pt * rd;
         vec2 p = bpos.zx;
-        float rzt = triNoise2d(p, 0.06);
+        float rzt = triNoise2d(p, AURORA_TRI_NOISE_SPD);
         vec4 col2 = vec4(0.0, 0.0, 0.0, rzt);
         col2.rgb = (sin(1.0 - vec3(2.15, -0.5, 1.2) + i * 0.043) * 0.5 + 0.5) * rzt;
         avgCol = mix(avgCol, col2, 0.5);
@@ -116,11 +119,9 @@ vec3 stars(in vec3 p) {
     return c * c * 0.8;
 }
 
-vec3 bg(in vec3 rd) {
-    float sd = dot(normalize(vec3(-0.5, -0.6, 0.9)), rd) * 0.5 + 0.5;
-    sd = pow(sd, 5.0);
-    vec3 col = mix(vec3(0.05, 0.1, 0.2), vec3(0.1, 0.05, 0.2), sd);
-    return col * 0.63;
+/** 纯色夜空底（无渐变，便于排除同心圆色带来源） */
+vec3 bg() {
+    return vec3(0.04, 0.055, 0.09);
 }
 
 /** 每像素世界视线：inverse(Proj*View) 反投影，偏航/俯仰均与原版相机一致并钉在世界 */
@@ -136,14 +137,13 @@ vec3 worldRayDirFromFragCoord() {
 
 void main() {
     vec3 rd = worldRayDirFromFragCoord();
-    vec2 ditherSeed = rd.xy * 1833.0 + rd.z * 577.0;
 
-    vec3 col = bg(rd);
+    vec3 col = bg();
 
     // aurora() 假定视线 Y 与体积「天顶」一致；反投影与原版 Shadertoy 轴向相反时会把极光压到球底
     vec3 rdAur = vec3(rd.x, -rd.y, rd.z);
     vec3 ro = vec3(0.0, 0.0, -6.7);
-    vec4 aurRaw = max(aurora(ro, rdAur, ditherSeed), vec4(0.0));
+    vec4 aurRaw = max(aurora(ro, rdAur), vec4(0.0));
     vec4 aur = smoothstep(vec4(0.0), vec4(1.5), aurRaw);
 
     col += stars(rd);
@@ -156,5 +156,5 @@ void main() {
     vec4 texel = vec4(col, 1.0);
     texel *= ColorModulator;
     vec4 fogged = linear_fog(texel, vertexDistance, FogStart, FogEnd, FogColor);
-    fragColor = vec4(fogged.rgb, 1.0);
+    fragColor = fogged;
 }
