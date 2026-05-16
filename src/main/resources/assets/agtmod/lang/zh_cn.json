@@ -30,6 +30,8 @@
   "agtmod.skill.expanding_star_sphere": "星穹展开",
   "agtmod.skill.expanding_star_sphere_desc": "1 秒内展开至半径 64 的星空球，随后 15 秒内球心随你移动",
   "dimension.agtmod.star_flat": "星空平原",
+  "item.agtmod.imaginary_core": "虚数原核",
+  "item.agtmod.imaginary_core.desc": "长按右键撕裂维度壁垒，进入星空平原；松开则蓄力失败并冷却 5 秒",
   "entity.agtmod.mathematician": "数学家",
   "entity.agtmod.mathematician.tier.0": "数学爱好者",
   "entity.agtmod.mathematician.tier.1": "几何研习者",

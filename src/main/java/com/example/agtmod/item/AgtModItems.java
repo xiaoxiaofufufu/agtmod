@@ -1,6 +1,7 @@
 package com.example.agtmod.item;
 
 import com.example.agtmod.item.curio.GeometryFootCharmItem;
+import com.example.agtmod.item.dimension.ImaginaryCoreItem;
 import com.example.agtmod.item.math.TestItem;
 import com.example.agtmod.item.weapon.Pen;
 import com.kurome.ageofmythology.item.AOMSkullProps;
@@ -28,6 +29,8 @@ public class AgtModItems {
     public static RegistryObject<Item> GEOMETRY_FOOT_CHARM;
     /** 数学家答题奖励与商店货币 */
     public static RegistryObject<Item> DRAFT_PAPER;
+    /** 长按进入星空平原维度 */
+    public static RegistryObject<Item> IMAGINARY_CORE;
 
     static{
         MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
@@ -62,6 +65,9 @@ public class AgtModItems {
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
         GEOMETRY_FOOT_CHARM = MODITEMS.register("geometry_foot_charm", () -> new GeometryFootCharmItem(new Item.Properties()));
         DRAFT_PAPER = MODITEMS.register("draft_paper", () -> new Item(new Item.Properties()));
+        IMAGINARY_CORE = MODITEMS.register(
+                "imaginary_core",
+                () -> new ImaginaryCoreItem(new Item.Properties().stacksTo(1)));
     }
 
 }

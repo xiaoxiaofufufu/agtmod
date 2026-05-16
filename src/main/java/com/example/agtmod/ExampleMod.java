@@ -35,6 +35,7 @@ public class ExampleMod {
                 output.accept(AgtModItems.MATHMETICAL.get());
                 output.accept(AgtModItems.GEOMETRY_FOOT_CHARM.get());
                 output.accept(AgtModItems.DRAFT_PAPER.get());
+                output.accept(AgtModItems.IMAGINARY_CORE.get());
             })
             .build());
 

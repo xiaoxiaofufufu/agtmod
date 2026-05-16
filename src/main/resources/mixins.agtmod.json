@@ -16,8 +16,6 @@
     "MerchantMenuMixin"
   ],
   "client": [
-    "ModelBlockRendererMixin",
-    "BlockRenderDispatcherMixin",
     "ItemRendererMixin",
     "GameRendererMixin",
     "PostChainAccessor"

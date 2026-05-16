@@ -23,6 +23,7 @@ public final class PostProcessingShaders implements ResourceManagerReloadListene
 
     static {
         PostEffectHandler.registerEffect(CyberGlitchPostEffect.INSTANCE);
+        PostEffectHandler.registerEffect(DimensionRiftPostEffect.INSTANCE);
     }
 
     private final Map<CustomScreenEffect, PostChain> postChains = new HashMap<>();
