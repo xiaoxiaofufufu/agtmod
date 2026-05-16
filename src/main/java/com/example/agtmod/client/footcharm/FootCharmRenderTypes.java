@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 
 /**
- * 足部饰品几何：用 {@link VertexFormat.Mode#TRIANGLES} 画「粗棱」条带（每段四边形拆成两枚三角，绕序与平台一致）。
+ * 足部饰品几何：{@link VertexFormat.Mode#QUADS} 直接绘制窄条带四边形，闭合折线在顶点斜接。
  */
 public final class FootCharmRenderTypes {
 
@@ -17,7 +17,7 @@ public final class FootCharmRenderTypes {
             RenderType.create(
                     ExampleMod.MODID + ":foot_charm_geometry",
                     DefaultVertexFormat.POSITION_COLOR,
-                    VertexFormat.Mode.TRIANGLES,
+                    VertexFormat.Mode.QUADS,
                     12288,
                     false,
                     true,

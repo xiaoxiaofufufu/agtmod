@@ -22,7 +22,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 /**
  * 装备几何足饰时：周围小线框几何体 + 脚底「校准盘」特效。
- * <p>棱边用 {@link com.mojang.blaze3d.vertex.VertexFormat.Mode#TRIANGLES} 绘制；闭合折线在顶点做斜接，使相邻段宽边共线贴紧。</p>
+ * <p>棱边用 {@link com.mojang.blaze3d.vertex.VertexFormat.Mode#QUADS} 绘制窄条带；闭合折线在顶点做斜接，使相邻段宽边共线贴紧。</p>
  */
 public final class FootCharmGeometryClient {
 
@@ -31,10 +31,10 @@ public final class FootCharmGeometryClient {
     private static final float GROUND_RING_OUTER = 0.56F;
     private static final float GROUND_RING_GHOST = 0.74F;
     private static final float GROUND_Y_EPS = 0.055F;
-    /** XZ 平面条带半宽（世界米），视觉上的「线粗」 */
-    private static final float RIBBON_HALF_WIDTH_GROUND = 0.014F;
+    /** XZ 平面条带半宽（世界米）；宜窄，斜接后相邻段宽边才能严丝合缝 */
+    private static final float RIBBON_HALF_WIDTH_GROUND = 0.0032F;
     /** 空间棱边条带半宽 */
-    private static final float RIBBON_HALF_WIDTH_3D = 0.0095F;
+    private static final float RIBBON_HALF_WIDTH_3D = 0.0024F;
 
     private static final int LIFE_TICKS = 34;
     private static final int CONCURRENT_SHAPES = 5;
@@ -183,8 +183,8 @@ public final class FootCharmGeometryClient {
         }
     }
 
-    /** 将平面四边形 v0→v1→v2→v3 拆成两枚三角形（与 MC 四边形默认三角化顺序一致：0-1-2、0-2-3）。 */
-    private static void emitQuadAsTriangles(
+    /** 单枚四边形 v0→v1→v2→v3（与原先三角化绕序一致，供 QUADS 图元使用）。 */
+    private static void emitQuad(
             com.mojang.blaze3d.vertex.VertexConsumer buffer,
             Matrix4f mat,
             float x0,
@@ -217,8 +217,6 @@ public final class FootCharmGeometryClient {
             int a3) {
         buffer.vertex(mat, x0, y0, z0).color(r0, g0, b0, a0).endVertex();
         buffer.vertex(mat, x1, y1, z1).color(r1, g1, b1, a1).endVertex();
-        buffer.vertex(mat, x2, y2, z2).color(r2, g2, b2, a2).endVertex();
-        buffer.vertex(mat, x0, y0, z0).color(r0, g0, b0, a0).endVertex();
         buffer.vertex(mat, x2, y2, z2).color(r2, g2, b2, a2).endVertex();
         buffer.vertex(mat, x3, y3, z3).color(r3, g3, b3, a3).endVertex();
     }
@@ -322,7 +320,7 @@ public final class FootCharmGeometryClient {
         }
         for (int j = 0; j < n; j++) {
             int jn = (j + 1) % n;
-            emitQuadAsTriangles(
+            emitQuad(
                     buffer,
                     mat,
                     (float) (cx + lx[j]),
@@ -395,7 +393,7 @@ public final class FootCharmGeometryClient {
         float wzc = (float) (cz + z1 + pz);
         float wxd = (float) (cx + x1 - px);
         float wzd = (float) (cz + z1 - pz);
-        emitQuadAsTriangles(buffer, mat, wxa, y, wza, r0, g0, b0, a0, wxb, y, wzb, r0, g0, b0, a0, wxc, y, wzc, r1, g1, b1, a1, wxd, y, wzd, r1, g1, b1, a1);
+        emitQuad(buffer, mat, wxa, y, wza, r0, g0, b0, a0, wxb, y, wzb, r0, g0, b0, a0, wxc, y, wzc, r1, g1, b1, a1, wxd, y, wzd, r1, g1, b1, a1);
     }
 
     private static void transformFootCharmVertex(
@@ -593,7 +591,7 @@ public final class FootCharmGeometryClient {
         int cg1 = Mth.clamp((int) (rgb[i1][1] * 255.0F), 0, 255);
         int cb1 = Mth.clamp((int) (rgb[i1][2] * 255.0F), 0, 255);
 
-        emitQuadAsTriangles(
+        emitQuad(
                 buffer,
                 mat,
                 w4.x,
