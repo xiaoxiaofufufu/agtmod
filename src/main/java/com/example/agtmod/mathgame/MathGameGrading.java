@@ -13,6 +13,11 @@ public final class MathGameGrading {
         public int percent() {
             return max <= 0 ? 0 : (achieved * 100) / max;
         }
+
+        /** 每个计分单元均与标准答案一致（{@code achieved == max} 且满分大于 0）。 */
+        public boolean isPerfect() {
+            return max > 0 && achieved == max;
+        }
     }
 
     public static Grade grade(MathGameType type, CompoundTag solution, CompoundTag payload) {

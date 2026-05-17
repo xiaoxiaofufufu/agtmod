@@ -193,14 +193,19 @@ public final class MathGameSessionManager {
             pay = new CompoundTag();
         }
         MathGameGrading.Grade grade = MathGameGrading.grade(session.gameType, session.serverSolution, pay.copy());
-        MathematicianTradeRewards.applyRewards(player, session.tier, grade);
+        int paperGranted = MathematicianTradeRewards.applyRewards(player, session.tier, grade);
 
-        Component msg = Component.translatable(
-                "agtmod.mathgame.trade_result",
-                grade.achieved(),
-                grade.max(),
-                grade.percent()
-        );
+        Component msg = paperGranted > 0
+                ? Component.translatable(
+                        "agtmod.mathgame.trade_result.perfect",
+                        grade.achieved(),
+                        grade.max(),
+                        paperGranted)
+                : Component.translatable(
+                        "agtmod.mathgame.trade_result.imperfect",
+                        grade.achieved(),
+                        grade.max(),
+                        grade.percent());
         sendTradeFeedback(player, msg);
     }
 
