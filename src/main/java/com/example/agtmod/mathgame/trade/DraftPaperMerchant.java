@@ -25,6 +25,9 @@ import java.util.UUID;
  */
 public final class DraftPaperMerchant implements Merchant {
 
+    /** 与村民类似：单笔报价可重复次数（勿用 6 参构造把该值误传成 merchantExperience） */
+    private static final int OFFER_MAX_USES = 9_999;
+
     private final UUID mathematicianId;
     private final MathematicianTier tier;
     private final MerchantOffers offers;
@@ -47,9 +50,14 @@ public final class DraftPaperMerchant implements Merchant {
                             buyB,
                             t.result().copy(),
                             0,
-                            Integer.MAX_VALUE,
+                            OFFER_MAX_USES,
+                            0,
                             0.05f));
         }
+    }
+
+    public UUID getMathematicianId() {
+        return mathematicianId;
     }
 
     public MathematicianTier getTier() {
