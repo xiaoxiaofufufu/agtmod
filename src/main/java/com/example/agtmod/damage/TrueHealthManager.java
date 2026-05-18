@@ -56,15 +56,14 @@ public class TrueHealthManager {
         entity.getEntityData().set(healthKey, clamped);
         ReflectiveSyncedHealthMirror.applyMirrors(entity, clamped, healthKey, MATH_REAL_HEALTH_DATA);
 
-        if (clamped <= 0.0F && !entity.level().isClientSide() && entity.isAlive()) {
-            DamageSource src = deathSource != null ? deathSource : entity.damageSources().generic();
-            entity.die(src);
+        if (clamped <= 0.0F) {
+            TrueDamageDeath.tryFinish(entity, deathSource);
         }
     }
 
     /** @return 是否实际扣除了生命值（用于触发受击动画/音效） */
     public static boolean applyTrueDamage(LivingEntity entity, float damage, @Nullable DamageSource damageSource) {
-        if (damage <= 0.0F || entity == null || !entity.isAlive()) {
+        if (damage <= 0.0F || entity == null || ((LivingEntityAccessor) entity).agtmod$getDead()) {
             return false;
         }
         if (entity instanceof MathematicianMob mob) {
@@ -73,9 +72,11 @@ public class TrueHealthManager {
                 return false;
             }
         }
+        DamageSource src = damageSource != null ? damageSource : entity.damageSources().generic();
+        TrueDamageKillCredit.recordIncomingDamage(entity, src, damage);
         ensureInitialized(entity);
         float cur = getStoredTrueHealth(entity);
-        setTrueHealth(entity, cur - damage, damageSource);
+        setTrueHealth(entity, cur - damage, src);
         return true;
     }
 

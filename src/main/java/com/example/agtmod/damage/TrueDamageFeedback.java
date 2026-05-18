@@ -33,6 +33,16 @@ public final class TrueDamageFeedback {
             double dx = ref.getX() - victim.getX();
             double dz = ref.getZ() - victim.getZ();
             damageYaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI) - (double) victim.getYRot());
+            if (victim.isAlive()) {
+                double kx = dx;
+                double kz = dz;
+                while (kx * kx + kz * kz < 1.0E-4) {
+                    kx = (victim.getRandom().nextDouble() - victim.getRandom().nextDouble()) * 0.01;
+                    kz = (victim.getRandom().nextDouble() - victim.getRandom().nextDouble()) * 0.01;
+                }
+                victim.knockback(0.4D, kx, kz);
+                victim.hurtMarked = true;
+            }
         } else {
             damageYaw = 0.0F;
         }

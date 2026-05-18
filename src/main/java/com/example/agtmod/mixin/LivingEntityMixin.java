@@ -1,6 +1,7 @@
 package com.example.agtmod.mixin;
 
 import com.example.agtmod.damage.MathDamageSources;
+import com.example.agtmod.damage.TrueDamageDeath;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.damage.TrueHealthManager;
 import com.example.agtmod.entity.MathematicianMob;
@@ -95,12 +96,10 @@ public abstract class LivingEntityMixin extends Entity {
     @Inject(method = "tick", at = @At("TAIL"))
     private void agtmod$authorityDeathGate(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (self.level().isClientSide() || !self.isAlive() || self.isDeadOrDying()) {
+        if (self.level().isClientSide()) {
             return;
         }
-        if (TrueHealthManager.getEffectiveHealth(self) <= 0.0F) {
-            self.die(self.damageSources().generic());
-        }
+        TrueDamageDeath.tryFinish(self, null);
     }
 
     @Inject(method = {"addAdditionalSaveData"}, at = @At("TAIL"))

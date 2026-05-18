@@ -1,6 +1,7 @@
 package com.example.agtmod.damage;
 
 import com.example.agtmod.damage.damagesource.ModDamageSource;
+import com.example.agtmod.mixin.LivingEntityAccessor;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
@@ -25,7 +26,10 @@ public final class TrueDamageService {
      * 成功后补齐原版受击红闪/广播/音效。
      */
     public static boolean applyMathRealDamagePipeline(LivingEntity victim, float amount, DamageSource source) {
-        if (victim == null || !victim.isAlive()) {
+        if (victim == null || ((LivingEntityAccessor) victim).agtmod$getDead()) {
+            return false;
+        }
+        if (TrueHealthManager.getEffectiveHealth(victim) <= 0.0F) {
             return false;
         }
         if (amount <= 0.0F) {
