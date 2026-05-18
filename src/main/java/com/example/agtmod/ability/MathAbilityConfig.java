@@ -104,7 +104,7 @@ public class MathAbilityConfig {
         });
     }
 
-    /** 全服可见：1 秒内半径展开至 64，再维持 15 秒；球心跟随施法者。 */
+    /** 全服可见：1 秒内半径展开至 64，再维持 15 秒；球心跟随施法者 */
     public static Ability expandingStarSphereSpell() {
         return new Ability(new MorphData(
                 Component.translatable("agtmod.skill.expanding_star_sphere"),
