@@ -3,22 +3,16 @@
 // 星空：stars + bg（Auroras / nimitz，CC BY-NC-SA 3.0）
 // 极光体积：triNoise2d + aurora（同上）
 
-#moj_import <fog.glsl>
-
 uniform mat4 InvViewProjMat;
 uniform vec3 CameraPos;
 uniform vec2 ScreenSize;
 
 uniform vec4 ColorModulator;
-uniform float FogStart;
-uniform float FogEnd;
-uniform vec4 FogColor;
 uniform float StarTime;
 uniform float StarResolution;
 
 #define time StarTime
 
-in float vertexDistance;
 in vec4 vertexColor;
 
 out vec4 fragColor;
@@ -153,8 +147,5 @@ void main() {
     float tw = 0.94 + 0.06 * sin(StarTime * 0.07 + dot(rd, vec3(12.9898, 78.233, 45.164)));
     col *= tw;
 
-    vec4 texel = vec4(col, 1.0);
-    texel *= ColorModulator;
-    vec4 fogged = linear_fog(texel, vertexDistance, FogStart, FogEnd, FogColor);
-    fragColor = fogged;
+    fragColor = vec4(col, 1.0) * ColorModulator;
 }
