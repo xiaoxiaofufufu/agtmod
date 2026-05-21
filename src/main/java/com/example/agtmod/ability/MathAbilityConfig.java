@@ -7,9 +7,11 @@ import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.particle.ModParticles;
 import com.kurome.ageofmythology.model.Ability;
 import com.kurome.ageofmythology.model.MorphData;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -86,22 +88,28 @@ public class MathAbilityConfig {
         });
     }
 
-    /** 沿视线射出黑白几何射线，长度至首个方块或实体；客户端以线段与数学粒子表现。 */
+    /** 沿视线射出黑白几何射线；动画在 {@link SkillCastPresentation#animationDelayTicks()} 后播放，射线在 {@link SkillCastPresentation#effectDelayTicks()} 后发射。 */
     public static Ability geometricRaySpell() {
-        return new Ability(new MorphData(
-                Component.translatable("agtmod.skill.geometric_ray"),
-                Component.translatable("agtmod.skill.geometric_ray_desc"),
-                Items.END_ROD
-        ), (Level level, LivingEntity livingEntity, Player player) -> {
-            if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-                Vec3 start = serverPlayer.getEyePosition(1.0F);
-                MathRayTrace.BeamResult result = MathRayTrace.traceRefined(serverPlayer, 96.0D);
-                ModNetwork.broadcastMathRay(serverPlayer, start, result.end());
-                if (result.hitEntity() instanceof LivingEntity target && target.isAlive() && !target.isInvulnerable()) {
-                    TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
+        SkillCastPresentation cast = SkillCastPresentation.geometricRay();
+        return AgtAbilityBuilder.create(
+                new MorphData(
+                        Component.translatable("agtmod.skill.geometric_ray"),
+                        Component.translatable("agtmod.skill.geometric_ray_desc"),
+                        Items.END_ROD
+                ),
+                cast,
+                (Level level, LivingEntity livingEntity, Player player) -> {
+                    if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
+                        Vec3 start = serverPlayer.getEyePosition(1.0F);
+                        MathRayTrace.BeamResult result = MathRayTrace.traceRefined(serverPlayer, 96.0D);
+                        ModNetwork.broadcastMathRay(serverPlayer, start, result.end());
+                        level.playSound((Entity) null,serverPlayer.blockPosition(), SoundRegistry.ELDRITCH_BLAST.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+                        if (result.hitEntity() instanceof LivingEntity target && target.isAlive() && !target.isInvulnerable()) {
+                            TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
+                        }
+                    }
                 }
-            }
-        });
+        );
     }
 
     /** 全服可见：1 秒内半径展开至 64，再维持 15 秒；球心跟随施法者 */

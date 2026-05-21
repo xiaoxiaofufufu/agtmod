@@ -17,9 +17,6 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-/**
- * 球面星空：片段按 inverse(Proj×View) 反投影得到世界视线（左右/上下转头均钉在世界）。
- */
 public final class StarSphereShaders {
     public static CCShaderInstance starSphereShader;
     public static CCUniform starTimeUniform;

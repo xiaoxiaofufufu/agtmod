@@ -4,6 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -11,6 +12,7 @@ import java.util.function.Supplier;
  * 服务端广播几何射线端点；客户端通过 {@link #bindClientHandler} 注入处理，避免服务端加载客户端类。
  */
 public record MathRayPacket(
+        UUID casterId,
         ResourceLocation dimension,
         double startX,
         double startY,
@@ -26,6 +28,7 @@ public record MathRayPacket(
     }
 
     public static void encode(MathRayPacket msg, FriendlyByteBuf buf) {
+        buf.writeUUID(msg.casterId());
         buf.writeResourceLocation(msg.dimension());
         buf.writeDouble(msg.startX());
         buf.writeDouble(msg.startY());
@@ -37,6 +40,7 @@ public record MathRayPacket(
 
     public static MathRayPacket decode(FriendlyByteBuf buf) {
         return new MathRayPacket(
+                buf.readUUID(),
                 buf.readResourceLocation(),
                 buf.readDouble(),
                 buf.readDouble(),

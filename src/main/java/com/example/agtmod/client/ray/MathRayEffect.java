@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class MathRayEffect {
     /** 射线线段仅闪现极短时间（tick） */
-    public static final int RAY_VISIBLE_TICKS = 4;
+    public static final int RAY_VISIBLE_TICKS = 20;
     /** 客户端渲染与粒子相对逻辑轨迹下移，避免与视线重合 */
     public static final double BEAM_DISPLAY_Y_OFFSET = 0.32D;
     /** 射线结束后粒子滞留并缓慢旋转的时长（tick）。 */

@@ -17,6 +17,7 @@
   ],
   "client": [
     "ItemRendererMixin",
+    "PlayerModelMixin",
     "GameRendererMixin",
     "PostChainAccessor"
   ],

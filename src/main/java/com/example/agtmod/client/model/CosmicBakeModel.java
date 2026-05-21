@@ -2,6 +2,8 @@ package com.example.agtmod.client.model;
 
 import com.example.agtmod.util.TransformUtils;
 import com.example.agtmod.ExampleMod;
+import com.example.agtmod.client.shader.CosmicShaderUniforms;
+import com.example.agtmod.client.shader.CosmicShaderUniforms;
 import com.example.agtmod.client.shader.CosmicShaders;
 import com.example.agtmod.util.PerspectiveModelState;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -87,38 +89,16 @@ public final class CosmicBakeModel implements BakedModel {
         }
 
         final Minecraft mc = Minecraft.getInstance();
-        float yaw = 0.0f;
-        float pitch = 0.0f;
-        float scale = 1f;
+        boolean applied;
         if (CosmicShaders.inventoryRender || transformType == ItemDisplayContext.GUI) {
-            scale = 100.0F;
+            applied = CosmicShaderUniforms.applyForGui();
         } else {
             Camera camera = mc.gameRenderer != null ? mc.gameRenderer.getMainCamera() : null;
-            if (camera != null) {
-                yaw = (float) (camera.getYRot() * 2.0f * Math.PI / 360.0);
-                pitch = -(float) (camera.getXRot() * 2.0f * Math.PI / 360.0);
-            }
+            applied = CosmicShaderUniforms.applyForWorld(camera, 1.0F);
         }
-
-        if (CosmicShaders.cosmicTime == null || CosmicShaders.cosmicYaw == null || CosmicShaders.cosmicPitch == null
-                || CosmicShaders.cosmicExternalScale == null || CosmicShaders.cosmicOpacity == null || CosmicShaders.cosmicUVs == null) {
+        if (!applied) {
             return;
         }
-        CosmicShaders.cosmicTime.set((System.currentTimeMillis() - CosmicShaders.renderTime) / 2000.0F);
-        CosmicShaders.cosmicYaw.set(yaw);
-        CosmicShaders.cosmicPitch.set(pitch);
-        CosmicShaders.cosmicExternalScale.set(scale);
-        CosmicShaders.cosmicOpacity.set(1.0F);
-
-        for (int i = 0; i < 10; ++i) {
-            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                    .apply(ResourceLocation.fromNamespaceAndPath(ExampleMod.MODID, "item/misc/cosmic_" + i));
-            CosmicShaders.COSMIC_UVS[i * 4] = sprite.getU0();
-            CosmicShaders.COSMIC_UVS[i * 4 + 1] = sprite.getV0();
-            CosmicShaders.COSMIC_UVS[i * 4 + 2] = sprite.getU1();
-            CosmicShaders.COSMIC_UVS[i * 4 + 3] = sprite.getV1();
-        }
-        CosmicShaders.cosmicUVs.set(CosmicShaders.COSMIC_UVS);
 
         final VertexConsumer cons = source.getBuffer(CosmicShaders.COSMIC_RENDER_TYPE);
         if (this.maskSprite.isEmpty()) {

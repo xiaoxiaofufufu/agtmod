@@ -3,6 +3,7 @@ package com.example.agtmod.event.listener;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.client.dimension.StarFlatDimensionEffects;
 import com.example.agtmod.client.model.CosmicModelLoader;
+import com.example.agtmod.client.shader.CosmicBeamShader;
 import com.example.agtmod.client.shader.CosmicShaders;
 import com.example.agtmod.client.shader.StarSphereShaders;
 import com.example.agtmod.world.dimension.ModDimensions;
@@ -21,6 +22,7 @@ public final class ModClientListener {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
         CosmicShaders.onRegisterShaders(event);
+        CosmicBeamShader.onRegisterShaders(event);
         StarSphereShaders.onRegisterShaders(event);
     }
 

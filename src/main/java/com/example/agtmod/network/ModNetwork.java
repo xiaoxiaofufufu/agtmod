@@ -1,6 +1,7 @@
 package com.example.agtmod.network;
 
 import com.example.agtmod.ExampleMod;
+import com.example.agtmod.ability.SkillCastPresentation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,6 +44,13 @@ public final class ModNetwork {
                 MathRayPacket::encode,
                 MathRayPacket::decode,
                 MathRayPacket::handle
+        );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                SkillCastAnimPacket.class,
+                SkillCastAnimPacket::encode,
+                SkillCastAnimPacket::decode,
+                SkillCastAnimPacket::handle
         );
         CHANNEL.registerMessage(
                 nextPacketId++,
@@ -92,11 +100,24 @@ public final class ModNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new CyberGlitchPacket(peakIntensity));
     }
 
-    /** 几何射线：同步施法者视线方向上的线段端点给附近客户端。 */
+    /** AoM animationConsumer 时机：向跟踪范围广播施法姿态（时长见 {@link SkillCastPresentation}）。 */
+    public static void broadcastSkillCastAnim(ServerPlayer caster, SkillCastPresentation presentation) {
+        CHANNEL.send(
+                PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> caster),
+                new SkillCastAnimPacket(
+                        caster.getUUID(),
+                        presentation.animId(),
+                        presentation.animationDurationTicks()
+                )
+        );
+    }
+
+    /** 几何射线：在 effectDelay 后同步线段端点（不含施法动画，动画走 {@link #broadcastSkillCastAnim}）。 */
     public static void broadcastMathRay(ServerPlayer caster, Vec3 start, Vec3 end) {
         CHANNEL.send(
                 PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> caster),
                 new MathRayPacket(
+                        caster.getUUID(),
                         caster.level().dimension().location(),
                         start.x,
                         start.y,
