@@ -1,5 +1,6 @@
 package com.example.agtmod;
 
+import com.example.agtmod.agent.AgentAttacher;
 import com.example.agtmod.attribute.ModAttributes;
 import com.example.agtmod.block.AgtModBlocks;
 import com.example.agtmod.entity.ModEntities;
@@ -74,6 +75,7 @@ public class ExampleMod {
             ModNetwork.register();
             StarFlatDimensionEntry.bootstrap();
             CuriosApi.registerCurio(AgtModItems.GEOMETRY_FOOT_CHARM.get(), (ICurioItem) AgtModItems.GEOMETRY_FOOT_CHARM.get());
+            AgentAttacher.attach();
         });
     }
 }

@@ -96,6 +96,9 @@ minecraft {
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
 
+            // Required for AgentAttacher.tryUnsafeForceAttach() - self-attach via VirtualMachine
+            jvmArgs '--add-exports', 'jdk.attach/sun.tools.attach=ALL-UNNAMED'
+
             mods {
                 "${mod_id}" {
                     source sourceSets.main
