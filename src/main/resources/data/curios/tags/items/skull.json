@@ -3,6 +3,18 @@
   "values": [
     "agtmod:math_metical",
     "agtmod:math_note",
-    "agtmod:ruler"
+    "agtmod:ruler",
+    "agtmod:elements_of_geometry",
+    "agtmod:nine_chapters",
+    "agtmod:elementary_mathematics",
+    "agtmod:set_theory",
+    "agtmod:statistics_calculus",
+    "agtmod:number_theory",
+    "agtmod:differential_geometry",
+    "agtmod:mathematical_logic",
+    "agtmod:discrete_mathematics",
+    "agtmod:analytic_geometry",
+    "agtmod:topology_fundamentals",
+    "agtmod:functional_analysis"
   ]
 }
