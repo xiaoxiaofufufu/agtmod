@@ -2,6 +2,7 @@ package com.example.agtmod.client.renderer;
 
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.client.font.CustomDynamicFont;
+import com.example.agtmod.client.tooltip.IsolatedTooltipTarget;
 import com.example.agtmod.item.math.Mathmetical;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
@@ -33,7 +34,7 @@ public final class ToolTipRenderer {
 
     public static void removeColor(RenderTooltipEvent.Color event) {
         // 隔离 tooltip 物品在 Pre 阶段已取消渲染，不会触发 Color；保留给其他物品的兼容性逻辑
-        if (event.getItemStack().getItem() instanceof Mathmetical) {
+        if (event.getItemStack().getItem() instanceof IsolatedTooltipTarget) {
             event.setBackgroundStart(0);
             event.setBackgroundEnd(0);
             event.setBorderStart(0);

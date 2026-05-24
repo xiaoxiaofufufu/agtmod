@@ -24,6 +24,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.curios.common.CuriosConfig;
+import z1gned.goetyrevelation.event.LivingTickEvent;
 
 import java.util.HashMap;
 import java.util.List;
@@ -104,7 +105,7 @@ public class MathAbilityConfig {
                         MathRayTrace.BeamResult result = MathRayTrace.traceRefined(serverPlayer, 96.0D);
                         ModNetwork.broadcastMathRay(serverPlayer, start, result.end());
                         level.playSound((Entity) null,serverPlayer.blockPosition(), SoundRegistry.ELDRITCH_BLAST.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-                        if (result.hitEntity() instanceof LivingEntity target && target.isAlive() && !target.isInvulnerable()) {
+                        if (result.hitEntity() instanceof LivingEntity target && target.isAlive()) {
                             TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
                         }
                     }
@@ -173,6 +174,9 @@ public class MathAbilityConfig {
         }
 
     }
+
+//    @SubscribeEvent
+//    public static void sphereLivingProcess() {}
 
 
     public static void modSendParticles(ServerLevel level,LivingEntity living){

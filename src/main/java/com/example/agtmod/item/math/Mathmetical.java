@@ -25,7 +25,9 @@ import java.util.function.Consumer;
 
 public class Mathmetical extends AOMRelicItem implements IsolatedTooltipTarget {
     public Mathmetical(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll().add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.MATHMETICAL.getSkullType(), 25, AttributeModifier.Operation.ADDITION)).add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.MATHMETICAL.getSkullType(), 0.1, AttributeModifier.Operation.ADDITION)));
+        super(properties.rarity(Rarity.COMMON), props.clearAll()
+                .add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.MATHMETICAL.getSkullType(), 25, AttributeModifier.Operation.ADDITION))
+                .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.MATHMETICAL.getSkullType(), 0.1, AttributeModifier.Operation.ADDITION)));
     }
 
 
@@ -34,8 +36,8 @@ public class Mathmetical extends AOMRelicItem implements IsolatedTooltipTarget {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
 //        super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
         if (Screen.hasShiftDown()) {
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("25点")}).withStyle(ChatFormatting.BLUE));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("10%")}).withStyle(ChatFormatting.BLUE));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("25点")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("10%")}));
             pTooltipComponents.add(Component.literal(""));
             pTooltipComponents.add(Component.literal(""));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint"));

@@ -3,6 +3,8 @@ package com.example.agtmod.item.math;
 import com.example.agtmod.ability.MathAbilityConfig;
 import com.example.agtmod.client.font.CustomDynamicFont;
 import com.example.agtmod.client.tooltip.IsolatedTooltipTarget;
+import com.example.agtmod.config.AgtModItemsConfig;
+import com.example.agtmod.enums.MobVariant;
 import com.example.agtmod.item.AgtModItems;
 import com.kurome.ageofmythology.config.CurioUtils;
 import com.kurome.ageofmythology.item.AOMRelicItem;
@@ -12,9 +14,11 @@ import com.kurome.ageofmythology.model.AbilitySupplier;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
@@ -29,7 +33,10 @@ public class MathNote extends AOMRelicItem implements IsolatedTooltipTarget  {
 
 
     public MathNote(Properties properties, AOMSkullProps props) {
-        super(properties, props);
+        super(properties.rarity(Rarity.EPIC), props.clearAll()
+                .add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.MATH_NOTE.getSkullType(), 66, AttributeModifier.Operation.ADDITION))
+                .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.MATH_NOTE.getSkullType(), 0.66, AttributeModifier.Operation.ADDITION))
+                .add(AgtModItemsConfig.getConstructOfGeometryModifier(MobVariant.MATH_NOTE.getSkullType(),0.66,AttributeModifier.Operation.ADDITION)));
     }
 
     public static void appendAbility(List<Ability> list) {
@@ -45,7 +52,9 @@ public class MathNote extends AOMRelicItem implements IsolatedTooltipTarget  {
         pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.mathonte.ability"));
         pTooltipComponents.add(Component.literal(""));
         if (Screen.hasShiftDown()) {
-
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("66点")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("66%")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("66%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote"));
         } else {

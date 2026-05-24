@@ -3,6 +3,7 @@ package com.example.agtmod.network;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.ability.SkillCastPresentation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkRegistry;
@@ -113,7 +114,7 @@ public final class ModNetwork {
     }
 
     /** 几何射线：在 effectDelay 后同步线段端点（不含施法动画，动画走 {@link #broadcastSkillCastAnim}）。 */
-    public static void broadcastMathRay(ServerPlayer caster, Vec3 start, Vec3 end) {
+    public static void broadcastMathRay(LivingEntity caster, Vec3 start, Vec3 end) {
         CHANNEL.send(
                 PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> caster),
                 new MathRayPacket(
@@ -129,7 +130,7 @@ public final class ModNetwork {
         );
     }
 
-    public static void broadcastExpandingStarSphere(ServerPlayer caster, double fallbackX, double fallbackY, double fallbackZ, float maxRadius, int expandTicks, int holdTicks) {
+    public static void broadcastExpandingStarSphere(LivingEntity caster, double fallbackX, double fallbackY, double fallbackZ, float maxRadius, int expandTicks, int holdTicks) {
         CHANNEL.send(
                 PacketDistributor.ALL.noArg(),
                 new ExpandingStarSpherePacket(

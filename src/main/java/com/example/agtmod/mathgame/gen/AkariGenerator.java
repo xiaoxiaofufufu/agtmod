@@ -1,7 +1,6 @@
 package com.example.agtmod.mathgame.gen;
 
 import com.example.agtmod.entity.MathematicianTier;
-import com.example.agtmod.mathgame.MathGameDifficulty;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 

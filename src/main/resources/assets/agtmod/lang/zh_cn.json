@@ -86,6 +86,19 @@
   "agtmod.mathgame.shop.back": "返回",
   "agtmod.mathgame.shop.insufficient": "草稿纸不足（需要 %s）",
   "agtmod.mathgame.shop.purchased": "兑换成功",
-  "agtmod.mathgame.shop.too_far": "离数学家太远，无法兑换"
-
+  "agtmod.mathgame.shop.too_far": "离数学家太远，无法兑换",
+  "item.agtmod.elements_of_geometry": "几何原本",
+  "item.agtmod.nine_chapters": "九章算术",
+  "item.agtmod.elementary_mathematics": "初等数学",
+  "item.agtmod.set_theory": "集合论",
+  "item.agtmod.statistics_calculus": "统计学与微积分",
+  "item.agtmod.number_theory": "数论概论",
+  "item.agtmod.differential_geometry": "微分几何讲义",
+  "item.agtmod.mathematical_logic": "逻辑数学原理",
+  "item.agtmod.discrete_mathematics": "离散数学总论",
+  "item.agtmod.analytic_geometry": "解析几何原理",
+  "item.agtmod.topology_fundamentals": "拓扑学基础",
+  "item.agtmod.functional_analysis": "泛函分析通论",
+  "item.agtmod.memory_toast": "记忆方包",
+  "item.agtmod.akashic_record": "阿卡西记录"
 }

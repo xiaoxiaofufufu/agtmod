@@ -3,16 +3,17 @@ package com.example.agtmod.entity;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
-import com.example.agtmod.event.listener.ForgeEventListener;
 import com.example.agtmod.mathgame.MathGameSessionManager;
+import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.particle.ModParticles;
+import io.redspace.ironsspellbooks.registries.SoundRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -48,7 +49,6 @@ public class MathematicianMob extends PathfinderMob {
     private int sphereEchoCooldown;
     private int cyberPressureCooldown;
 
-    /** 与 {@link #incomingDamageCapWindowTicks()} 对齐的离散窗口编号 */
     private long damageCapWindowSerial = Long.MIN_VALUE;
     /** 当前窗口内已累计承受的「非 math_real」伤害 */
     private float nonRealDamageUsedInWindow;
@@ -224,6 +224,11 @@ public class MathematicianMob extends PathfinderMob {
             mathPulseCooldown = tier.pulseIntervalTicks();
             double dmg = tier.basePulseTrueDamage();
             TrueDamageService.applyDirectFromAttacker(player, dmg, this);
+            Vec3 start = this.getEyePosition(1.0F);
+            Vec3 end = player.getPosition(1.0F);
+
+            ModNetwork.broadcastMathRay(this, new Vec3(start.x,start.y - 0.3,start.z),new Vec3(end.x,end.y + 0.5,end.z));
+            serverLevel.playSound((Entity) null,this.blockPosition(), SoundRegistry.ELDRITCH_BLAST.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
             spawnMathParticles(serverLevel, player);
         }
 
@@ -231,7 +236,11 @@ public class MathematicianMob extends PathfinderMob {
         if (sphereEvery > 0) {
             if (--sphereEchoCooldown <= 0) {
                 sphereEchoCooldown = sphereEvery;
-                applySphereEcho(serverLevel, tier, player);
+                double cx = this.getX();
+                double cz = this.getZ();
+                double cy = this.getY() + this.getBbHeight() * 0.5;
+                ModNetwork.broadcastExpandingStarSphere(this, cx, cy, cz,(float) tier.sphereEchoRadius() , 20, 20 * 15);
+
             }
         }
     }

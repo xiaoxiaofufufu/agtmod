@@ -27,10 +27,26 @@ public class AgtModItems {
     public static RegistryObject<Item> RULER;
     public static RegistryObject<Item> MATHNOTE;
     public static RegistryObject<Item> GEOMETRY_FOOT_CHARM;
-    /** 数学家答题奖励与商店货币 */
     public static RegistryObject<Item> DRAFT_PAPER;
-    /** 长按进入星空平原维度 */
     public static RegistryObject<Item> IMAGINARY_CORE;
+
+    // 新遗物
+    public static RegistryObject<Item> ELEMENTS_OF_GEOMETRY;
+    public static RegistryObject<Item> NINE_CHAPTERS;
+    public static RegistryObject<Item> ELEMENTARY_MATHEMATICS;
+    public static RegistryObject<Item> SET_THEORY;
+    public static RegistryObject<Item> STATISTICS_CALCULUS;
+    public static RegistryObject<Item> NUMBER_THEORY;
+    public static RegistryObject<Item> DIFFERENTIAL_GEOMETRY;
+    public static RegistryObject<Item> MATHEMATICAL_LOGIC;
+    public static RegistryObject<Item> DISCRETE_MATHEMATICS;
+    public static RegistryObject<Item> ANALYTIC_GEOMETRY;
+    public static RegistryObject<Item> TOPOLOGY_FUNDAMENTALS;
+    public static RegistryObject<Item> FUNCTIONAL_ANALYSIS;
+    // 食物
+    public static RegistryObject<Item> MEMORY_TOAST;
+    // 创造物品
+    public static RegistryObject<Item> AKASHIC_RECORD;
 
     static{
         MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
@@ -68,6 +84,24 @@ public class AgtModItems {
         IMAGINARY_CORE = MODITEMS.register(
                 "imaginary_core",
                 () -> new ImaginaryCoreItem(new Item.Properties().stacksTo(1)));
+
+        // 新遗物
+        ELEMENTS_OF_GEOMETRY = MODITEMS.register("elements_of_geometry", () -> new com.example.agtmod.item.math.ElementsOfGeometry(new Item.Properties(), new AOMSkullProps()));
+        NINE_CHAPTERS = MODITEMS.register("nine_chapters", () -> new com.example.agtmod.item.math.NineChapters(new Item.Properties(), new AOMSkullProps()));
+        ELEMENTARY_MATHEMATICS = MODITEMS.register("elementary_mathematics", () -> new com.example.agtmod.item.math.ElementaryMathematics(new Item.Properties(), new AOMSkullProps()));
+        SET_THEORY = MODITEMS.register("set_theory", () -> new com.example.agtmod.item.math.SetTheory(new Item.Properties(), new AOMSkullProps()));
+        STATISTICS_CALCULUS = MODITEMS.register("statistics_calculus", () -> new com.example.agtmod.item.math.StatisticsCalculus(new Item.Properties(), new AOMSkullProps()));
+        NUMBER_THEORY = MODITEMS.register("number_theory", () -> new com.example.agtmod.item.math.NumberTheory(new Item.Properties(), new AOMSkullProps()));
+        DIFFERENTIAL_GEOMETRY = MODITEMS.register("differential_geometry", () -> new com.example.agtmod.item.math.DifferentialGeometry(new Item.Properties(), new AOMSkullProps()));
+        MATHEMATICAL_LOGIC = MODITEMS.register("mathematical_logic", () -> new com.example.agtmod.item.math.MathematicalLogic(new Item.Properties(), new AOMSkullProps()));
+        DISCRETE_MATHEMATICS = MODITEMS.register("discrete_mathematics", () -> new com.example.agtmod.item.math.DiscreteMathematics(new Item.Properties(), new AOMSkullProps()));
+        ANALYTIC_GEOMETRY = MODITEMS.register("analytic_geometry", () -> new com.example.agtmod.item.math.AnalyticGeometry(new Item.Properties(), new AOMSkullProps()));
+        TOPOLOGY_FUNDAMENTALS = MODITEMS.register("topology_fundamentals", () -> new com.example.agtmod.item.math.TopologyFundamentals(new Item.Properties(), new AOMSkullProps()));
+        FUNCTIONAL_ANALYSIS = MODITEMS.register("functional_analysis", () -> new com.example.agtmod.item.math.FunctionalAnalysis(new Item.Properties(), new AOMSkullProps()));
+        // 食物
+        MEMORY_TOAST = MODITEMS.register("memory_toast", () -> new com.example.agtmod.item.math.MemoryToast(new Item.Properties()));
+        // 创造物品
+        AKASHIC_RECORD = MODITEMS.register("akashic_record", () -> new com.example.agtmod.item.math.AkashicRecord(new Item.Properties()));
     }
 
 }
