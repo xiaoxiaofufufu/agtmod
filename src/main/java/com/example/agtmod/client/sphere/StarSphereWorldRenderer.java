@@ -2,6 +2,7 @@ package com.example.agtmod.client.sphere;
 
 import com.example.agtmod.client.shader.StarSphereShaders;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -36,6 +37,8 @@ public final class StarSphereWorldRenderer {
 
         Vec3 camPos = camera.getPosition();
         PoseStack poseStack = new PoseStack();
+        poseStack.mulPose(Axis.XP.rotationDegrees(camera.getXRot()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(camera.getYRot() + 180.0F));
         poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
 
         for (StarSphereEffect effect : StarSphereEffectManager.INSTANCE.getEffects()) {
