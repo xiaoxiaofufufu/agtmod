@@ -28,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>候选字段：① 名称含 HEALTH 且不含 MAXHEALTH；② 序列化为 FLOAT 或 DOUBLE；③ 当前实体上该槽 {@link DataItem} 存的是
  * {@link Float} 或 {@link Double}。</p>
  */
+//灵感来源于梦幻终焉
 public final class ReflectiveSyncedHealthMirror {
 
     private static final ConcurrentHashMap<String, List<EntityDataAccessor<?>>> CACHE = new ConcurrentHashMap<>();

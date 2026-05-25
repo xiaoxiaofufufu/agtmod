@@ -1,8 +1,10 @@
 package com.example.agtmod.entity;
 
 import com.example.agtmod.ExampleMod;
+import com.example.agtmod.ability.MathAbilityConfig;
 import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
+import com.example.agtmod.damage.damagesource.ModDamageSource;
 import com.example.agtmod.mathgame.MathGameSessionManager;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.particle.ModParticles;
@@ -17,6 +19,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,9 +38,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+
+import static com.example.agtmod.ability.MathAbilityConfig.SphereAbilities;
+import static com.example.agtmod.ability.MathAbilityConfig.modSendParticles;
 
 /**
  * 数学家：默认对玩家中立，被玩家攻击后追击并释放「数学」真实伤害（节奏见 {@link MathematicianTier}）。
@@ -53,6 +62,8 @@ public class MathematicianMob extends PathfinderMob {
     /** 当前窗口内已累计承受的「非 math_real」伤害 */
     private float nonRealDamageUsedInWindow;
 
+    private int isSphereAbility = 0;
+
     /**
      * 与玩家进行思维交易（准备界面 / 做题）时冻结位移，避免走远导致交互与结算失效。
      * 支持多场会话叠加计数（极少见），{@link #pushMathTradeSession()} / {@link #popMathTradeSession()} 成对调用。
@@ -61,6 +72,9 @@ public class MathematicianMob extends PathfinderMob {
 
     public MathematicianMob(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+        MathematicianTier tier = getMathematicianTier();
+        this.sphereEchoCooldown = (int) tier.sphereStartTime();
+
     }
 
     @Override
@@ -150,10 +164,7 @@ public class MathematicianMob extends PathfinderMob {
         return getTierDisplayName();
     }
 
-    /**
-     * 对「非权威真实伤害」施加频率上限：不影响 {@link MathDamageSources#MATH_REAL_DAMAGE}。
-     * 由 {@link com.example.agtmod.event.listener.MathematicianDamageEvents} 与 {@link com.example.agtmod.damage.TrueHealthManager} 共用同一预算。
-     */
+
     public float applyNonRealDamageCap(float amount, @Nullable DamageSource source) {
         if (amount <= 0.0F || this.level().isClientSide()) {
             return amount;
@@ -198,6 +209,7 @@ public class MathematicianMob extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
+        sphereProcess();
         if (!this.level().isClientSide() && isMathTradeMovementFrozen()) {
             this.getNavigation().stop();
             this.setDeltaMovement(Vec3.ZERO);
@@ -232,47 +244,49 @@ public class MathematicianMob extends PathfinderMob {
             spawnMathParticles(serverLevel, player);
         }
 
+
+
         int sphereEvery = tier.sphereEchoIntervalTicks();
         if (sphereEvery > 0) {
-            if (--sphereEchoCooldown <= 0) {
+            if (--sphereEchoCooldown <= 0 && --this.isSphereAbility <= 0) {
                 sphereEchoCooldown = sphereEvery;
+                this.isSphereAbility = 20 * 15;
                 double cx = this.getX();
                 double cz = this.getZ();
                 double cy = this.getY() + this.getBbHeight() * 0.5;
-                ModNetwork.broadcastExpandingStarSphere(this, cx, cy, cz,(float) tier.sphereEchoRadius() , 20, 20 * 15);
-
+                ModNetwork.broadcastExpandingStarSphere(this, cx, cy, cz,64.0F, 20, 20 * 15);
+                SphereAbilities.put(this.getUUID().toString(),new MathAbilityConfig.SphereAbility(0,320,320,this.level()));
             }
         }
     }
 
     /** 仿 MathAbilityConfig#sphereProcess：按最大生命值比例施加真实伤害（略低于玩家技能以免过强）。 */
-    private void applySphereEcho(ServerLevel level, MathematicianTier tier, LivingEntity focus) {
-        double r = tier.sphereEchoRadius();
-        Vec3 c = this.position();
-        AABB box = new AABB(c.x - r, c.y - r, c.z - r, c.x + r, c.y + r, c.z + r);
-        List<Entity> entities = level.getEntities(this, box, e -> e instanceof LivingEntity living && living != this && living.isAlive());
-        for (Entity e : entities) {
-            if (!(e instanceof LivingEntity living)) {
-                continue;
+    public void sphereProcess() {
+
+        if(SphereAbilities.containsKey(this.getUUID().toString()) && this.level() instanceof ServerLevel level) {
+            MathAbilityConfig.SphereAbility ability = SphereAbilities.get(this.getUUID().toString());
+            if(ability.getRemainTimeTick() <= 0) {
+                SphereAbilities.remove(this.getUUID().toString());
+                return;
+            } else if (ability.getRemainTimeTick() >= 1) {
+                int remainTime = ability.getRemainTimeTick();
+                ability.setRemainTimeTick(remainTime - 1);
+                double multiplier = (320 - remainTime) / 20.0D > 1 ? 1.0D : (320 - remainTime) / 20.0D;
+                AABB aabb = new AABB(this.getX() - 64 * multiplier,this.getY() - 64 * multiplier,this.getZ() - 64 * multiplier,this.getX() + 64 * multiplier,this.getY() + 64 * multiplier,this.getZ() + 64 * multiplier);
+                List<Entity> listEntities = ability.getLevel().getEntities(this,aabb);
+                for(Entity entity : listEntities) {
+                    if (entity instanceof LivingEntity living) {
+                        if(!living.isDeadOrDying() && living.isAlive()){
+                            living.hurt(new ModDamageSource(DamageTypes.GENERIC_KILL,this),0.5F);
+                            float maxHealth = living.getMaxHealth();
+                            TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.005,this);
+                            modSendParticles(level,living);
+                        }
+                    }
+                }
             }
-            if (living.distanceToSqr(this) > r * r) {
-                continue;
-            }
-            float maxHealth = living.getMaxHealth();
-            double factor;
-            if (maxHealth <= 20) {
-                factor = 0.0010;
-            } else if (maxHealth <= 100) {
-                factor = 0.0014;
-            } else if (maxHealth <= 1000) {
-                factor = 0.0018;
-            } else {
-                factor = 0.0022;
-            }
-            TrueDamageService.applyDirectFromAttacker(living, maxHealth * factor, this);
-            spawnMathParticles(level, living);
         }
-        spawnMathParticles(level, focus);
+
     }
 
     private static void spawnMathParticles(ServerLevel level, LivingEntity at) {

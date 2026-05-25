@@ -31,7 +31,7 @@ public final class AgtAbilityBuilder {
         return new Ability(
                 morphData,
                 onEffect,
-                presentation.effectDelayTicks() - 1,
+                0,
                 onAnimate,
                 0,
                 NOOP,
@@ -48,7 +48,7 @@ public final class AgtAbilityBuilder {
                 morphData,
                 presentation,
                 onEffect,
-                (level, living, player) -> broadcastCastAnimation(level, player, presentation)
+                null
         );
     }
 

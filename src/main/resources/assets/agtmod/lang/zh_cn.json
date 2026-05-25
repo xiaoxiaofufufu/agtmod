@@ -9,6 +9,8 @@
   "attributes.agtmod.knowledge_point": "知识点",
   "attributes.agtmod.knowledge_comprehension": "数理理解",
   "attributes.agtmod.construct_of_geometry": "几何构想",
+  "attributes.agtmod.math_damage": "数理伤害",
+  "attributes.agtmod.math_real_damage": "几何伤害",
   "agtmod.tooltip.common": "§5按住§r§6shift§r§5查看属性§r",
   "agtmod.tooltip.common1": "§5按住§r§6ctrl§r§5查看描述§r",
   "death.attack.math_damage":"%s与数学融为一体了",

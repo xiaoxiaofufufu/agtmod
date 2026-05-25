@@ -54,9 +54,9 @@ public enum MathematicianTier {
     public int sphereEchoIntervalTicks() {
         return switch (this) {
             case HOBBYIST, STUDENT -> 0;
-            case SCHOLAR -> 90;
-            case LAUREATE -> 65;
-            case PARAGON -> 52;
+            case SCHOLAR -> 20 * 120;
+            case LAUREATE -> 20 * 90;
+            case PARAGON -> 20 * 60;
         };
     }
 
@@ -66,6 +66,13 @@ public enum MathematicianTier {
             case LAUREATE -> 10.0;
             case PARAGON -> 12.0;
             default -> 0.0;
+        };
+    }
+
+    public double sphereStartTime(){
+        return switch (this) {
+            case HOBBYIST, STUDENT -> 0;
+            case SCHOLAR, LAUREATE, PARAGON -> 20 * 10;
         };
     }
 

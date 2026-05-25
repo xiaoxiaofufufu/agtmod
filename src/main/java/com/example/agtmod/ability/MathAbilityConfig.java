@@ -33,20 +33,20 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = ExampleMod.MODID,bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MathAbilityConfig {
 
-    static class SphereAbility {
+    public static class SphereAbility {
         int startTimeTick;
         int remainTimeTick;
         int TotalTimeTick;
         Level level;
 
-        SphereAbility(int startTimeTick, int remainTimeTick, int TotalTimeTick,Level level) {
+        public SphereAbility(int startTimeTick, int remainTimeTick, int TotalTimeTick,Level level) {
             this.startTimeTick = startTimeTick;
             this.remainTimeTick = remainTimeTick;
             this.TotalTimeTick = TotalTimeTick;
             this.level = level;
         }
 
-        Level getLevel() {
+        public Level getLevel() {
             return level;
         }
 
@@ -55,7 +55,7 @@ public class MathAbilityConfig {
         int getStartTimeTick(){
             return startTimeTick;
         }
-        int getRemainTimeTick(){
+        public int getRemainTimeTick(){
             return remainTimeTick;
         }
         int getTotalTimeTick(){
@@ -66,7 +66,7 @@ public class MathAbilityConfig {
             this.startTimeTick = startTimeTick;
         }
 
-        void setRemainTimeTick(int remainTimeTick){
+        public void setRemainTimeTick(int remainTimeTick){
             this.remainTimeTick = remainTimeTick;
         }
 
@@ -91,14 +91,12 @@ public class MathAbilityConfig {
 
     /** 沿视线射出黑白几何射线；动画在 {@link SkillCastPresentation#animationDelayTicks()} 后播放，射线在 {@link SkillCastPresentation#effectDelayTicks()} 后发射。 */
     public static Ability geometricRaySpell() {
-        SkillCastPresentation cast = SkillCastPresentation.geometricRay();
-        return AgtAbilityBuilder.create(
+        return new Ability(
                 new MorphData(
                         Component.translatable("agtmod.skill.geometric_ray"),
                         Component.translatable("agtmod.skill.geometric_ray_desc"),
                         Items.END_ROD
                 ),
-                cast,
                 (Level level, LivingEntity livingEntity, Player player) -> {
                     if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                         Vec3 start = serverPlayer.getEyePosition(1.0F);
