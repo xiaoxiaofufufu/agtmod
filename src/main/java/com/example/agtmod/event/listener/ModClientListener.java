@@ -5,6 +5,7 @@ import com.example.agtmod.client.dimension.StarFlatDimensionEffects;
 import com.example.agtmod.client.model.CosmicModelLoader;
 import com.example.agtmod.client.shader.CosmicBeamShader;
 import com.example.agtmod.client.shader.CosmicShaders;
+import com.example.agtmod.client.shader.MirrorShaders;
 import com.example.agtmod.client.shader.StarSphereShaders;
 import com.example.agtmod.world.dimension.ModDimensions;
 import net.minecraftforge.api.distmarker.Dist;
@@ -24,6 +25,7 @@ public final class ModClientListener {
         CosmicShaders.onRegisterShaders(event);
         CosmicBeamShader.onRegisterShaders(event);
         StarSphereShaders.onRegisterShaders(event);
+        MirrorShaders.onRegisterShaders(event);
     }
 
     @SubscribeEvent

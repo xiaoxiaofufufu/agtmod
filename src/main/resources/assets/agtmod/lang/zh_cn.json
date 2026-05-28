@@ -106,5 +106,9 @@
   "item.agtmod.topology_fundamentals": "拓扑学基础",
   "item.agtmod.functional_analysis": "泛函分析通论",
   "item.agtmod.memory_toast": "记忆方包",
-  "item.agtmod.akashic_record": "阿卡西记录"
+  "item.agtmod.akashic_record": "阿卡西记录",
+  "item.agtmod.theorem_prover": "定理证明器",
+  "item.agtmod.theorem_prover.desc": "手持右键定理基座可建立连接，再右键另一基座完成连线。对已选基座再次右键可切换起始标记",
+  "block.agtmod.theorem_pedestal": "定理基座",
+  "block.agtmod.theorem_pedestal.desc": "右键放置物品，空手右键取回。使用定理证明器连接多个基座形成几何回路，再用几何射线射击起始基座触发合成"
 }

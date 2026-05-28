@@ -184,7 +184,7 @@ public final class GeometricRayRenderer {
         float k = Mth.sin(f);
         return new Vec3((double) (i * j), (double) (-k), (double) (h * j));
     }
-    private static double modifiRadius(MathRayEffect fx,float partialTick){
-        return Math.pow(1.0D - (fx.age() + partialTick) / 20.0D,3.0D);
+    private static double modifiRadius(MathRayEffect fx, float partialTick) {
+        return fx.getRadiusFactor(partialTick);
     }
 }

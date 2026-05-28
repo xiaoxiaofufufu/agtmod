@@ -32,6 +32,10 @@ public final class MathRayEffectManager {
         effects.add(new MathRayEffect(s, e));
     }
 
+    public void addCustom(Vec3 start, Vec3 end, int visibleTicks, int shrinkTicks, int startDelay) {
+        effects.add(new MathRayEffect(start, end, visibleTicks, shrinkTicks, startDelay));
+    }
+
     public Iterable<MathRayEffect> effects() {
         return effects;
     }

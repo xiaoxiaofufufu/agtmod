@@ -4,6 +4,7 @@ import com.example.agtmod.ExampleMod;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.event.listener.ForgeEventListener;
 import com.example.agtmod.network.ModNetwork;
+import com.example.agtmod.pedestal.PedestalRayHandler;
 import com.example.agtmod.particle.ModParticles;
 import com.kurome.ageofmythology.model.Ability;
 import com.kurome.ageofmythology.model.MorphData;
@@ -105,6 +106,9 @@ public class MathAbilityConfig {
                         level.playSound((Entity) null,serverPlayer.blockPosition(), SoundRegistry.ELDRITCH_BLAST.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
                         if (result.hitEntity() instanceof LivingEntity target && target.isAlive()) {
                             TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
+                        }
+                        if (result.hitBlock() != null && result.hitEntity() == null) {
+                            PedestalRayHandler.onRayHitBlock(serverPlayer, result.hitBlock());
                         }
                     }
                 }

@@ -95,6 +95,13 @@ public final class ModNetwork {
                 MathematicianHubActionPacket::decode,
                 MathematicianHubActionPacket::handle
         );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                PedestalRayPacket.class,
+                PedestalRayPacket::encode,
+                PedestalRayPacket::decode,
+                PedestalRayPacket::handle
+        );
     }
 
     public static void sendCyberGlitch(ServerPlayer player, float peakIntensity) {
@@ -170,5 +177,12 @@ public final class ModNetwork {
 
     public static void sendMathematicianHubActionToServer(MathematicianHubActionPacket packet) {
         CHANNEL.sendToServer(packet);
+    }
+
+    public static void broadcastPedestalRay(ServerPlayer caster, double[] xs, double[] ys, double[] zs) {
+        CHANNEL.send(
+                PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> caster),
+                new PedestalRayPacket(xs, ys, zs)
+        );
     }
 }

@@ -1,5 +1,6 @@
 package com.example.agtmod.ability;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -15,13 +16,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-/**
- * 从玩家眼睛沿视线命中第一个方块或实体，返回端点与可选命中实体。
- */
 public final class MathRayTrace {
     private MathRayTrace() {}
 
-    public record BeamResult(Vec3 end, @Nullable Entity hitEntity) {}
+    public record BeamResult(Vec3 end, @Nullable Entity hitEntity, @Nullable BlockPos hitBlock) {}
 
     public static BeamResult trace(ServerPlayer player, double maxDistance) {
         ServerLevel level = player.serverLevel();
@@ -49,17 +47,17 @@ public final class MathRayTrace {
 
         if (entityHit != null) {
             Vec3 ep = entityHit.getLocation();
-            return new BeamResult(ep, entityHit.getEntity());
+            BlockPos hitBp = blockHit.getType() != HitResult.Type.MISS ? blockHit.getBlockPos() : null;
+            return new BeamResult(ep, entityHit.getEntity(), hitBp);
         }
 
         if (blockHit.getType() != HitResult.Type.MISS) {
-            return new BeamResult(blockHit.getLocation(), null);
+            return new BeamResult(blockHit.getLocation(), null, blockHit.getBlockPos());
         }
 
-        return new BeamResult(reachEnd, null);
+        return new BeamResult(reachEnd, null, null);
     }
 
-    /** 射线与实体包络相交（用于贴合命中实体表面）。 */
     public static BeamResult traceRefined(ServerPlayer player, double maxDistance) {
         BeamResult first = trace(player, maxDistance);
         if (!(first.hitEntity() instanceof LivingEntity living)) {
@@ -77,7 +75,7 @@ public final class MathRayTrace {
 
         Optional<Vec3> clip = living.getBoundingBox().clip(eye, reachEnd);
         if (clip.isPresent()) {
-            return new BeamResult(clip.get(), living);
+            return new BeamResult(clip.get(), living, first.hitBlock());
         }
         return first;
     }

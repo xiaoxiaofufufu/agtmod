@@ -3,6 +3,7 @@ package com.example.agtmod;
 import com.example.agtmod.agent.AgentAttacher;
 import com.example.agtmod.attribute.ModAttributes;
 import com.example.agtmod.block.AgtModBlocks;
+import com.example.agtmod.block.entity.ModBlockEntities;
 import com.example.agtmod.entity.ModEntities;
 import com.example.agtmod.item.AgtModItems;
 import com.example.agtmod.particle.ModParticles;
@@ -37,6 +38,8 @@ public class ExampleMod {
                 output.accept(AgtModItems.GEOMETRY_FOOT_CHARM.get());
                 output.accept(AgtModItems.DRAFT_PAPER.get());
                 output.accept(AgtModItems.IMAGINARY_CORE.get());
+                output.accept(AgtModItems.THEOREM_PROVER.get());
+                output.accept(AgtModItems.THEOREM_PEDESTAL_ITEM.get());
             })
             .build());
 
@@ -47,6 +50,7 @@ public class ExampleMod {
 
         AgtModItems.MODITEMS.register(modEventBus);
         AgtModBlocks.MODBLOCKS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModEntities.ENTITY_TYPES.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);

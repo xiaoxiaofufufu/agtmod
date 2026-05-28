@@ -4,7 +4,9 @@ import com.example.agtmod.item.curio.GeometryFootCharmItem;
 import com.example.agtmod.item.dimension.ImaginaryCoreItem;
 import com.example.agtmod.item.math.TestItem;
 import com.example.agtmod.item.weapon.Pen;
+import com.example.agtmod.block.AgtModBlocks;
 import com.kurome.ageofmythology.item.AOMSkullProps;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
@@ -47,6 +49,8 @@ public class AgtModItems {
     public static RegistryObject<Item> MEMORY_TOAST;
     // 创造物品
     public static RegistryObject<Item> AKASHIC_RECORD;
+    public static RegistryObject<Item> THEOREM_PROVER;
+    public static RegistryObject<BlockItem> THEOREM_PEDESTAL_ITEM;
 
     static{
         MATHMETICAL = MODITEMS.register("math_metical",() -> new com.example.agtmod.item.math.Mathmetical(new Item.Properties(),new AOMSkullProps()));
@@ -102,6 +106,10 @@ public class AgtModItems {
         MEMORY_TOAST = MODITEMS.register("memory_toast", () -> new com.example.agtmod.item.math.MemoryToast(new Item.Properties()));
         // 创造物品
         AKASHIC_RECORD = MODITEMS.register("akashic_record", () -> new com.example.agtmod.item.math.AkashicRecord(new Item.Properties()));
+        THEOREM_PROVER = MODITEMS.register("theorem_prover",
+                () -> new Item(new Item.Properties().stacksTo(1)));
+        THEOREM_PEDESTAL_ITEM = MODITEMS.register("theorem_pedestal",
+                () -> new BlockItem(AgtModBlocks.THEOREM_PEDESTAL.get(), new Item.Properties()));
     }
 
 }
