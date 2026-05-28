@@ -251,3 +251,27 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+task verifyGames(type: JavaExec) {
+    group = 'verification'
+    description = 'Verify all math game generators produce solvable puzzles with perfect scores'
+    mainClass = 'com.example.agtmod.mathgame.GameVerification'
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = project.file('run')
+}
+
+task playDemo(type: JavaExec) {
+    group = 'verification'
+    description = 'Generate and display sample puzzles with solutions'
+    mainClass = 'com.example.agtmod.mathgame.GamePlayDemo'
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = project.file('run')
+}
+
+task printPuzzle(type: JavaExec) {
+    group = 'verification'
+    description = 'Print one puzzle of each type for walkthrough'
+    mainClass = 'com.example.agtmod.mathgame.PuzzlePrint'
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = project.file('run')
+}

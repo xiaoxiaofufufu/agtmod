@@ -4,28 +4,63 @@ import com.example.agtmod.entity.MathematicianTier;
 import com.example.agtmod.mathgame.MathGameDifficulty;
 import net.minecraft.nbt.CompoundTag;
 
-import java.util.Random;
+import java.util.*;
 
-/**
- * 「阈阵平衡」草案：每格 0/1；部分提示格给出四邻中 1 的个数必须等于 T。
- * 参考解随机生成后抽取提示子集。
- */
 public final class ThresholdGenerator {
     private ThresholdGenerator() {}
 
     public static PuzzleResult generate(MathematicianTier tier, Random rnd) {
         int n = Math.min(Math.max(MathGameDifficulty.gridSide(tier), 5), 9);
-        byte[] sol = new byte[n * n];
-        for (int i = 0; i < sol.length; i++) {
-            sol[i] = (byte) (rnd.nextBoolean() ? 1 : 0);
+        int total = n * n;
+
+        byte[] sol = new byte[total];
+        int targetOnes = total / 3 + rnd.nextInt(total / 3);
+        List<Integer> allCells = new ArrayList<>();
+        for (int i = 0; i < total; i++) allCells.add(i);
+        Collections.shuffle(allCells, rnd);
+        for (int i = 0; i < Math.min(targetOnes, allCells.size()); i++) {
+            sol[allCells.get(i)] = 1;
         }
-        int[] clueMask = new int[n * n];
-        int[] clueT = new int[n * n];
-        int hints = Math.max(3, n * n / 4);
-        for (int h = 0; h < hints; h++) {
-            int idx = rnd.nextInt(n * n);
+
+        int[] clueMask = new int[total];
+        int[] clueT = new int[total];
+
+        int hints = Math.max(3, total / 3 + rnd.nextInt(total / 4));
+
+        Set<Integer> chosenHints = new HashSet<>();
+        int attempts = 0;
+        int maxAttempts = hints * 10;
+        while (chosenHints.size() < hints && attempts < maxAttempts) {
+            attempts++;
+            int idx = rnd.nextInt(total);
+            if (chosenHints.contains(idx)) continue;
+
+            int t = neighborOnes(sol, n, idx);
+
+            boolean useful = true;
+            for (int existing : chosenHints) {
+                if (Math.abs((idx % n) - (existing % n)) <= 1
+                        && Math.abs((idx / n) - (existing / n)) <= 1
+                        && clueT[existing] == t) {
+                    useful = false;
+                    break;
+                }
+            }
+            if (!useful) continue;
+
             clueMask[idx] = 1;
-            clueT[idx] = neighborOnes(sol, n, idx);
+            clueT[idx] = t;
+            chosenHints.add(idx);
+        }
+
+        if (chosenHints.size() < 2) {
+            for (int i = 0; i < total && chosenHints.size() < 3; i++) {
+                if (clueMask[i] == 0) {
+                    clueMask[i] = 1;
+                    clueT[i] = neighborOnes(sol, n, i);
+                    chosenHints.add(i);
+                }
+            }
         }
 
         CompoundTag client = new CompoundTag();
@@ -36,8 +71,11 @@ public final class ThresholdGenerator {
 
         CompoundTag solution = new CompoundTag();
         solution.putByteArray("bits", sol);
+        solution.putInt("N", n);
+        solution.putIntArray("clueMask", clueMask);
+        solution.putIntArray("clueT", clueT);
 
-        return new PuzzleResult(client, solution, Math.max(1, n * n));
+        return new PuzzleResult(client, solution, Math.max(1, total));
     }
 
     private static int neighborOnes(byte[] g, int n, int i) {

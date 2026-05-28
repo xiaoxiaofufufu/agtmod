@@ -9,11 +9,11 @@ public final class MathGameDifficulty {
     /** 约 60～100 秒（20 tick/s） */
     public static int durationTicks(MathematicianTier tier) {
         return switch (tier) {
-            case HOBBYIST -> 60 * 20;
-            case STUDENT -> 70 * 20;
-            case SCHOLAR -> 80 * 20;
-            case LAUREATE -> 90 * 20;
-            case PARAGON -> 100 * 20;
+            case HOBBYIST -> 30 * 20;
+            case STUDENT -> 50 * 20;
+            case SCHOLAR -> 55 * 20;
+            case LAUREATE -> 60 * 20;
+            case PARAGON -> 50 * 20;
         };
     }
 

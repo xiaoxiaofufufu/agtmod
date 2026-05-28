@@ -5,187 +5,229 @@ import com.example.agtmod.mathgame.MathGameDifficulty;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 
-import java.util.Random;
+import java.util.*;
 
 public final class NurikabeGenerator {
     private NurikabeGenerator() {}
 
+    private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    private static final int MAX_RETRIES = 100;
+
     public static PuzzleResult generate(MathematicianTier tier, Random rnd) {
-        int n = Math.min(Math.max(MathGameDifficulty.gridSide(tier), 5), 8);
-        Template t = pickTemplateForSize(n, rnd);
-        int w = t.w;
-        int h = t.h;
-        boolean mirrorX = rnd.nextBoolean();
-        boolean mirrorY = rnd.nextBoolean();
-        int[] clue = transform(t.clues, t.w, t.h, mirrorX, mirrorY);
-        boolean[] solWall = transformB(t.solutionWall, t.w, t.h, mirrorX, mirrorY);
+        int n = Math.min(Math.max(MathGameDifficulty.gridSide(tier), 5), 9);
+        int total = n * n;
+
+        for (int attempt = 0; attempt < MAX_RETRIES; attempt++) {
+            boolean[] isWall = new boolean[total];
+            for (int i = 0; i < total; i++) {
+                int x = i % n, y = i / n;
+                isWall[i] = (x % 2 == 1 || y % 2 == 1);
+            }
+
+            List<int[]> mergeCandidates = new ArrayList<>();
+            for (int y = 0; y < n; y += 2) {
+                for (int x = 0; x < n; x += 2) {
+                    if (x + 2 < n) {
+                        mergeCandidates.add(new int[]{y * n + x, y * n + x + 2, y * n + x + 1});
+                    }
+                    if (y + 2 < n) {
+                        mergeCandidates.add(new int[]{y * n + x, (y + 2) * n + x, (y + 1) * n + x});
+                    }
+                }
+            }
+
+            Collections.shuffle(mergeCandidates, rnd);
+            int maxMerges = Math.max(1, mergeCandidates.size() / 4 + rnd.nextInt(mergeCandidates.size() / 2 + 1));
+            int doneMerges = 0;
+            Set<Integer> usedCells = new HashSet<>();
+
+            for (int[] merge : mergeCandidates) {
+                if (doneMerges >= maxMerges) break;
+                if (usedCells.contains(merge[0]) || usedCells.contains(merge[1])) continue;
+
+                boolean[] trial = isWall.clone();
+                trial[merge[2]] = false;
+                if (!seaConnected(n, trial)) continue;
+
+                usedCells.add(merge[0]);
+                usedCells.add(merge[1]);
+                isWall[merge[2]] = false;
+                doneMerges++;
+            }
+
+            int[] compId = new int[total];
+            Arrays.fill(compId, -1);
+            List<Integer> compFirst = new ArrayList<>();
+            List<Integer> compSizes = new ArrayList<>();
+            int compCount = 0;
+
+            boolean[] visited = new boolean[total];
+            for (int i = 0; i < total; i++) {
+                if (!isWall[i] && !visited[i]) {
+                    int size = 0;
+                    ArrayDeque<Integer> q = new ArrayDeque<>();
+                    q.add(i);
+                    visited[i] = true;
+                    while (!q.isEmpty()) {
+                        int cur = q.poll();
+                        size++;
+                        compId[cur] = compCount;
+                        int cx = cur % n, cy = cur / n;
+                        for (int[] d : DIRS) {
+                            int nx = cx + d[0], ny = cy + d[1];
+                            if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+                            int ni = ny * n + nx;
+                            if (!isWall[ni] && !visited[ni]) {
+                                visited[ni] = true;
+                                q.add(ni);
+                            }
+                        }
+                    }
+                    compFirst.add(i);
+                    compSizes.add(size);
+                    compCount++;
+                }
+            }
+
+            if (compCount < 2) continue;
+
+            if (!seaConnected(n, isWall)) continue;
+
+            if (hasSquare2x2Wall(n, isWall)) continue;
+
+            int[] clue = new int[total];
+            Arrays.fill(clue, -1);
+            for (int c = 0; c < compCount; c++) {
+                clue[compFirst.get(c)] = compSizes.get(c);
+            }
+
+            int[] pubClue = new int[total];
+            for (int i = 0; i < total; i++) pubClue[i] = (clue[i] > 0) ? clue[i] : 0;
+
+            byte[] wallBytes = new byte[total];
+            for (int i = 0; i < total; i++) wallBytes[i] = (byte) (isWall[i] ? 1 : 0);
+
+            CompoundTag client = new CompoundTag();
+            client.putString("game", "nurikabe");
+            client.putInt("W", n);
+            client.putInt("H", n);
+            client.put("clue", new IntArrayTag(pubClue));
+
+            CompoundTag sol = new CompoundTag();
+            sol.putByteArray("wall", wallBytes);
+            sol.putIntArray("clueFull", Arrays.copyOf(clue, total));
+            sol.putInt("W", n);
+            sol.putInt("H", n);
+
+            int max = 0;
+            for (int c : pubClue) if (c <= 0) max++;
+            if (max == 0) continue;
+
+            return new PuzzleResult(client, sol, Math.max(1, max));
+        }
+
+        return safeFallback(n);
+    }
+
+    private static PuzzleResult safeFallback(int n) {
+        int total = n * n;
+        boolean[] isWall = new boolean[total];
+        int[] clue = new int[total];
+        Arrays.fill(clue, -1);
+
+        for (int i = 0; i < total; i++) {
+            int x = i % n, y = i / n;
+            isWall[i] = (x % 2 == 1 || y % 2 == 1);
+        }
+
+        boolean[] visited = new boolean[total];
+        for (int i = 0; i < total; i++) {
+            if (!isWall[i] && !visited[i]) {
+                int first = i;
+                int size = 0;
+                ArrayDeque<Integer> q = new ArrayDeque<>();
+                q.add(i);
+                visited[i] = true;
+                while (!q.isEmpty()) {
+                    int cur = q.poll();
+                    size++;
+                    int cx = cur % n, cy = cur / n;
+                    for (int[] d : DIRS) {
+                        int nx = cx + d[0], ny = cy + d[1];
+                        if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+                        int ni = ny * n + nx;
+                        if (!isWall[ni] && !visited[ni]) {
+                            visited[ni] = true;
+                            q.add(ni);
+                        }
+                    }
+                }
+                clue[first] = size;
+            }
+        }
+
+        int[] pubClue = new int[total];
+        for (int i = 0; i < total; i++) pubClue[i] = (clue[i] > 0) ? clue[i] : 0;
+
+        byte[] wallBytes = new byte[total];
+        for (int i = 0; i < total; i++) wallBytes[i] = (byte) (isWall[i] ? 1 : 0);
 
         CompoundTag client = new CompoundTag();
         client.putString("game", "nurikabe");
-        client.putInt("W", w);
-        client.putInt("H", h);
-        client.put("clue", new IntArrayTag(clue));
+        client.putInt("W", n);
+        client.putInt("H", n);
+        client.put("clue", new IntArrayTag(pubClue));
 
         CompoundTag sol = new CompoundTag();
-        sol.putByteArray("wall", packWalls(solWall));
+        sol.putByteArray("wall", wallBytes);
+        sol.putIntArray("clueFull", Arrays.copyOf(clue, total));
+        sol.putInt("W", n);
+        sol.putInt("H", n);
 
-        int maxScore = 0;
-        for (int i = 0; i < w * h; i++) {
-            if (clue[i] <= 0) {
-                maxScore++;
+        int max = 0;
+        for (int c : pubClue) if (c <= 0) max++;
+        return new PuzzleResult(client, sol, Math.max(1, max));
+    }
+
+    private static boolean seaConnected(int n, boolean[] isWall) {
+        int total = n * n;
+        int firstWall = -1;
+        for (int i = 0; i < total; i++) {
+            if (isWall[i]) { firstWall = i; break; }
+        }
+        if (firstWall < 0) return false;
+
+        boolean[] seen = new boolean[total];
+        ArrayDeque<Integer> q = new ArrayDeque<>();
+        q.add(firstWall);
+        seen[firstWall] = true;
+        int wallCount = 0;
+        while (!q.isEmpty()) {
+            int cur = q.poll();
+            wallCount++;
+            int x = cur % n, y = cur / n;
+            for (int[] d : DIRS) {
+                int nx = x + d[0], ny = y + d[1];
+                if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+                int ni = ny * n + nx;
+                if (isWall[ni] && !seen[ni]) {
+                    seen[ni] = true;
+                    q.add(ni);
+                }
             }
         }
-        return new PuzzleResult(client, sol, Math.max(1, maxScore));
+        int totalWalls = 0;
+        for (boolean w : isWall) if (w) totalWalls++;
+        return wallCount == totalWalls;
     }
 
-    private static Template pickTemplateForSize(int n, Random rnd) {
-        Template best = TEMPLATES[0];
-        int bestD = Math.abs(best.w - n);
-        for (Template t : TEMPLATES) {
-            int d = Math.abs(t.w - n);
-            if (d < bestD) {
-                bestD = d;
-                best = t;
+    private static boolean hasSquare2x2Wall(int n, boolean[] isWall) {
+        for (int y = 0; y < n - 1; y++) {
+            for (int x = 0; x < n - 1; x++) {
+                int i = y * n + x;
+                if (isWall[i] && isWall[i + 1] && isWall[i + n] && isWall[i + n + 1]) return true;
             }
         }
-        return best;
-    }
-
-    private static int[] transform(int[] clues, int w, int h, boolean mx, boolean my) {
-        int[] out = new int[w * h];
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                int sx = mx ? (w - 1 - x) : x;
-                int sy = my ? (h - 1 - y) : y;
-                out[y * w + x] = clues[sy * w + sx];
-            }
-        }
-        return out;
-    }
-
-    private static boolean[] transformB(boolean[] wall, int w, int h, boolean mx, boolean my) {
-        boolean[] out = new boolean[w * h];
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                int sx = mx ? (w - 1 - x) : x;
-                int sy = my ? (h - 1 - y) : y;
-                out[y * w + x] = wall[sy * w + sx];
-            }
-        }
-        return out;
-    }
-
-    private static byte[] packWalls(boolean[] b) {
-        byte[] out = new byte[b.length];
-        for (int i = 0; i < b.length; i++) {
-            out[i] = (byte) (b[i] ? 1 : 0);
-        }
-        return out;
-    }
-
-    /** hand-crafted micro puzzles；clue>0 为数字格（白），clue==0 为玩家决定；墙解在 solutionWall */
-    private static final class Template {
-        final int w;
-        final int h;
-        final int[] clues;
-        final boolean[] solutionWall;
-
-        Template(int w, int h, int[] clues, boolean[] solutionWall) {
-            this.w = w;
-            this.h = h;
-            this.clues = clues;
-            this.solutionWall = solutionWall;
-        }
-    }
-
-    // 6x6 简易题：两岛 + 海连通
-    private static final Template[] TEMPLATES = new Template[]{
-            build6x6a(),
-            build6x6b(),
-            build5x5()
-    };
-
-    private static Template build6x6a() {
-        int w = 6;
-        int h = 6;
-        int[] c = new int[w * h];
-        c[0] = 2;
-        c[5] = 1;
-        c[30] = 3;
-        c[35] = 2;
-        boolean[] wall = new boolean[w * h];
-        // 手动描墙：外圈海 + 分隔
-        for (int i = 0; i < w * h; i++) {
-            wall[i] = false;
-        }
-        // 简化：使用算法生成的确定墙 — 这里直接手工一组与 clue 一致的墙线
-        String[] rows = new String[]{
-                ".##...",
-                ".##...",
-                "..##..",
-                "..##..",
-                "...##.",
-                "...##."
-        };
-        fillWallFromRows(wall, w, h, rows);
-        applyCluesNonWall(c, wall);
-        return new Template(w, h, c, wall);
-    }
-
-    private static Template build6x6b() {
-        int w = 6;
-        int h = 6;
-        int[] c = new int[w * h];
-        c[8] = 2;
-        c[27] = 4;
-        boolean[] wall = new boolean[w * h];
-        String[] rows = new String[]{
-                ".##...",
-                ".##...",
-                "..###.",
-                "..###.",
-                "...##.",
-                "...##."
-        };
-        fillWallFromRows(wall, w, h, rows);
-        applyCluesNonWall(c, wall);
-        return new Template(w, h, c, wall);
-    }
-
-    private static Template build5x5() {
-        int w = 5;
-        int h = 5;
-        int[] c = new int[w * h];
-        c[0] = 1;
-        c[4] = 2;
-        c[20] = 2;
-        c[24] = 1;
-        boolean[] wall = new boolean[w * h];
-        String[] rows = new String[]{
-                "#....",
-                "#.#.#",
-                "..#..",
-                "#.#.#",
-                "....#"
-        };
-        fillWallFromRows(wall, w, h, rows);
-        applyCluesNonWall(c, wall);
-        return new Template(w, h, c, wall);
-    }
-
-    private static void fillWallFromRows(boolean[] wall, int w, int h, String[] rows) {
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                wall[y * w + x] = rows[y].charAt(x) == '#';
-            }
-        }
-    }
-
-    private static void applyCluesNonWall(int[] clue, boolean[] wall) {
-        for (int i = 0; i < clue.length; i++) {
-            if (clue[i] > 0) {
-                wall[i] = false;
-            }
-        }
+        return false;
     }
 }
