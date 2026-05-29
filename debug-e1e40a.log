@@ -169,3 +169,18 @@
 {"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1779967298774}
 {"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1779973834319}
 {"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1779976785504}
+{"sessionId":"e1e40a","runId":"run-8","hypothesisId":"H8","location":"CCShaderInstance","message":"ccshader-create-ioexception","data":{"type":"net.minecraft.server.ChainedJsonException","msg":"Invalid shaders/core/mirror.json attributes[0]: Expected attribute to be a string, was an object ({\"na...n\"})","causeType":"com.google.gson.JsonSyntaxException","causeMsg":"Expected attribute to be a string, was an object ({\"na...n\"})"},"timestamp":1780027495037}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780027495174}
+{"sessionId":"e1e40a","runId":"run-8","hypothesisId":"H8","location":"CCShaderInstance","message":"ccshader-create-ioexception","data":{"type":"net.minecraft.server.ChainedJsonException","msg":"Invalid shaders/core/mirror.json attributes[0]: Expected attribute to be a string, was an object ({\"na...n\"})","causeType":"com.google.gson.JsonSyntaxException","causeMsg":"Expected attribute to be a string, was an object ({\"na...n\"})"},"timestamp":1780032765109}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780033237762}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780041299639}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780042168230}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780043055241}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780043856324}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780048522324}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780058081748}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780059359347}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780059967127}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780061272936}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780061653693}
+{"sessionId":"e1e40a","runId":"run-7","hypothesisId":"H7","location":"CosmicShaders","message":"cosmic-shader-register-success","data":{"ok":true},"timestamp":1780061982208}

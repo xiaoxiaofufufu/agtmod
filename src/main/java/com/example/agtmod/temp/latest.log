@@ -2,32 +2,81 @@
 // Embeddium instance tainted by mods: [entity_texture_features, sodiumoptionsapi, ruokmod, oculus]
 // Please do not reach out for Embeddium support without removing these mods first.
 // -------
-// This doesn't make any sense!
+// Don't be sad, have a hug! <3
 
-Time: 2026-05-24 19:34:20
+Time: 2026-05-29 13:32:46
 Description: Rendering overlay
 
-java.lang.ExceptionInInitializerError: null
-	at net.minecraft.client.resources.model.ModelBakery.handler$dfj000$immersiveMelodies$injectModelLoaderInit(ModelBakery.java:1523) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
-	at net.minecraft.client.resources.model.ModelBakery.m_119306_(ModelBakery.java) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
-	at net.minecraft.client.resources.model.ModelBakery.<init>(ModelBakery.java:155) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
-	at net.minecraft.client.resources.model.ModelManager.m_246505_(ModelManager.java:83) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:A,pl:runtimedistcleaner:A}
-	at java.util.concurrent.CompletableFuture.biApply(CompletableFuture.java:1311) ~[?:?] {re:mixin}
-	at java.util.concurrent.CompletableFuture$BiApply.tryFire(CompletableFuture.java:1280) ~[?:?] {}
-	at java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:483) ~[?:?] {}
-	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387) ~[?:?] {}
-	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312) ~[?:?] {}
-	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843) ~[?:?] {re:mixin,re:computing_frames}
-	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) ~[?:?] {re:mixin,re:computing_frames}
-	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) ~[?:?] {re:mixin}
-Caused by: java.lang.IllegalStateException: Registry is already frozen
-	at net.minecraftforge.registries.NamespacedWrapper.m_245419_(NamespacedWrapper.java:271) ~[forge-1.20.1-47.4.0-universal.jar%23573!/:?] {re:mixin,re:classloading,pl:mixin:APP:modernfix-forge.mixins.json:bugfix.concurrency.NamespacedWrapperMixin,pl:mixin:APP:modernfix-forge.mixins.json:perf.fast_forge_dummies.NamespacedHolderHelperMixin,pl:mixin:A}
-	at net.minecraftforge.registries.NamespacedWrapper.m_203693_(NamespacedWrapper.java:365) ~[forge-1.20.1-47.4.0-universal.jar%23573!/:?] {re:mixin,re:classloading,pl:mixin:APP:modernfix-forge.mixins.json:bugfix.concurrency.NamespacedWrapperMixin,pl:mixin:APP:modernfix-forge.mixins.json:perf.fast_forge_dummies.NamespacedHolderHelperMixin,pl:mixin:A}
-	at net.minecraft.world.item.Item.<init>(Item.java:61) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,xf:fml:twilightforest:reach,re:computing_frames,pl:accesstransformer:B,xf:fml:twilightforest:reach,re:classloading,pl:accesstransformer:B,xf:fml:twilightforest:reach,pl:mixin:APP:iceberg.mixins.json:ItemMixin,pl:mixin:APP:kubejs_curios.mixins.json:ItemMixin,pl:mixin:APP:modernfix-forge.mixins.json:perf.forge_registry_alloc.DelegateHolderMixin,pl:mixin:APP:mixins.oculus.json:MixinItem,pl:mixin:APP:pehkui.mixins.json:reach.compat1204minus.compat116plus.ItemMixin,pl:mixin:APP:shouldersurfing.common.mixins.json:MixinItem,pl:mixin:APP:puzzleslib.forge.mixins.json:client.accessor.ItemForgeAccessor,pl:mixin:APP:aether.mixins.json:common.ItemMixin,pl:mixin:APP:bookshelf.common.mixins.json:accessors.item.AccessorItem,pl:mixin:APP:revelationfix.mixins.json:ItemAccessor,pl:mixin:APP:revelationfix.mixins.json:ItemMixin,pl:mixin:APP:architectury-common.mixins.json:inject.MixinItem,pl:mixin:APP:ftblibrary-common.mixins.json:ItemMixin,pl:mixin:APP:l2complements.mixins.json:ItemMixin,pl:mixin:APP:mixins.irons_spellbooks.json:ItemMixin,pl:mixin:APP:decorative_blocks.mixins.json:ItemAccessor,pl:mixin:APP:moonlight-common.mixins.json:ItemMixin,pl:mixin:APP:moonlight.mixins.json:ItemMixin,pl:mixin:APP:ageofmythology.mixins.json:delight.ItemMixin,pl:mixin:APP:ageofmythology.mixins.json:rainbowcompound.ArmorsItemRendererMixin,pl:mixin:APP:ageofmythology.mixins.json:tooltip.ItemMixin,pl:mixin:APP:structure_gel.mixins.json:ItemMixin,pl:mixin:APP:kubejs-common.mixins.json:ItemMixin,pl:mixin:A}
-	at immersive_melodies.item.InstrumentItem.<init>(InstrumentItem.java:52) ~[%5B沉浸式奏乐%5D%20immersive_melodies-0.6.0+1.20.1-forge.jar%23367!/:?] {re:mixin,re:classloading}
-	at immersive_melodies.Items.register(Items.java:68) ~[%5B沉浸式奏乐%5D%20immersive_melodies-0.6.0+1.20.1-forge.jar%23367!/:?] {re:mixin,re:classloading}
-	at immersive_melodies.Items.<clinit>(Items.java:23) ~[%5B沉浸式奏乐%5D%20immersive_melodies-0.6.0+1.20.1-forge.jar%23367!/:?] {re:mixin,re:classloading}
-	... 12 more
+net.minecraftforge.fml.ModLoadingException: agtmod（agtmod）在done事件阶段遇到错误
+§7java.lang.RuntimeException: Failed to initialize shader.
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.acceptEvent(FMLModContainer.java:125) ~[javafmllanguage-1.20.1-47.4.0.jar%23570!/:?] {}
+	at net.minecraftforge.fml.ModLoader.lambda$postEvent$29(ModLoader.java:326) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {re:mixin}
+	at net.minecraftforge.fml.ModList.forEachModInOrder(ModList.java:227) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at net.minecraftforge.fml.ModLoader.postEvent(ModLoader.java:326) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at net.minecraft.client.renderer.GameRenderer.m_172767_(GameRenderer.java:616) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:mixin:APP:exposure-common.mixins.json:client.GameRendererMixin,pl:mixin:APP:moonlight-common.mixins.json:GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:reach.client.compat1202minus.GameRendererMixin,pl:mixin:APP:loot_journal.mixins.json:client.MixinGameRenderer,pl:mixin:APP:mixins.agtmod.json:GameRendererMixin,pl:mixin:APP:mixins.oculus.json:GameRendererAccessor,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer,pl:mixin:APP:mixins.oculus.json:MixinModelViewBobbing,pl:mixin:APP:pehkui.mixins.json:client.compat1193plus.GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:client.compat1204minus.compat1193plus.GameRendererMixin,pl:mixin:APP:shouldersurfing.common.mixins.json:GameRendererAccessor,pl:mixin:APP:shouldersurfing.common.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:accessor.Mixin_GuiEntityTester,pl:mixin:APP:revelationfix.mixins.json:GameRendererAccessor,pl:mixin:APP:revelationfix.mixins.json:GameRendererMixin,pl:mixin:APP:ending_library.mixins.json:time.GameRendererMixin,pl:mixin:APP:chloride.mixin.json:TrueDarknessMixin$GameRendererMixin,pl:mixin:APP:alexscaves.mixins.json:client.GameRendererMixin,pl:mixin:APP:ageofmythology.mixins.json:GameRendererMixin,pl:mixin:APP:fancymenu.forge.mixins.json:client.MixinForgeGameRenderer,pl:mixin:APP:create.mixins.json:accessor.GameRendererAccessor,pl:mixin:APP:create.mixins.json:client.GameRendererMixin,pl:mixin:APP:embeddium.mixins.json:features.gui.hooks.console.GameRendererMixin,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer_NightVisionCompat,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer$1.m_5787_(GameRenderer.java:379) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:classloading}
+	at net.minecraft.client.renderer.GameRenderer$1.m_5787_(GameRenderer.java:357) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:classloading}
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.m_10789_(SimplePreparableReloadListener.java:13) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,re:classloading,pl:mixin:APP:moonlight.mixins.json:ConditionHackMixin,pl:mixin:A}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.m_143940_(SimpleReloadInstance.java:69) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:feature.measure_time.SimpleReloadInstanceMixin,pl:mixin:A}
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,re:mixin,re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick_render_call,xf:fml:customskinloader:MinecraftTransformer,xf:fml:xaerominimap:xaero_minecraftclient,xf:fml:xaeroworldmap:xaero_wm_minecraftclient,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick_render_call,xf:fml:customskinloader:MinecraftTransformer,xf:fml:xaerominimap:xaero_minecraftclient,xf:fml:xaeroworldmap:xaero_wm_minecraftclient,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick_render_call,xf:fml:customskinloader:MinecraftTransformer,xf:fml:xaerominimap:xaero_minecraftclient,xf:fml:xaeroworldmap:xaero_wm_minecraftclient,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick,xf:fml:xaeroworldmap:xaero_wm_minecraft_runtick_render_call,xf:fml:customskinloader:MinecraftTransformer,xf:fml:xaerominimap:xaero_minecraftclient,xf:fml:xaeroworldmap:xaero_wm_minecraftclient,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[Alana%e6%84%9a%e8%80%85%e4%ba%8c%e5%91%a8%e7%9b%ae.jar:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:mixin:APP:flywheel.mixins.json:ClientMainMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {re:mixin}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.0.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+Caused by: java.lang.RuntimeException: Failed to initialize shader.
+	at com.example.agtmod.client.shader.cc.CCShaderInstance.create(CCShaderInstance.java:40) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.client.shader.MirrorShaders.onRegisterShaders(MirrorShaders.java:69) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.ModClientListener.onRegisterShaders(ModClientListener.java:28) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.__ModClientListener_onRegisterShaders_RegisterShadersEvent.invoke(.dynamic) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading,pl:eventbus:B}
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%23137!/:?] {re:computing_frames}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.acceptEvent(FMLModContainer.java:121) ~[javafmllanguage-1.20.1-47.4.0.jar%23570!/:?] {}
+	... 31 more
+Caused by: net.minecraft.server.ChainedJsonException: Invalid shaders/core/mirror.json attributes[0]: Expected attribute to be a string, was an object ({"na...n"})
+	at net.minecraft.server.ChainedJsonException.m_135906_(ChainedJsonException.java:48) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,re:classloading,pl:mixin:APP:mixins.oculus.json:MixinChainedJsonException,pl:mixin:A}
+	at net.minecraft.client.renderer.ShaderInstance.<init>(ShaderInstance.java:141) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.oculus.json:MixinShaderInstance,pl:mixin:APP:mixins.codechickenlib.json:ShaderInstanceMixin,pl:mixin:APP:embeddium.mixins.json:features.shader.uniform.ShaderProgramMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at com.example.agtmod.client.shader.cc.CCShaderInstance.<init>(CCShaderInstance.java:27) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.client.shader.cc.CCShaderInstance.create(CCShaderInstance.java:32) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.client.shader.MirrorShaders.onRegisterShaders(MirrorShaders.java:69) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.ModClientListener.onRegisterShaders(ModClientListener.java:28) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.__ModClientListener_onRegisterShaders_RegisterShadersEvent.invoke(.dynamic) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading,pl:eventbus:B}
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%23137!/:?] {re:computing_frames}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.acceptEvent(FMLModContainer.java:121) ~[javafmllanguage-1.20.1-47.4.0.jar%23570!/:?] {}
+	... 31 more
+Caused by: com.google.gson.JsonSyntaxException: Expected attribute to be a string, was an object ({"na...n"})
+	at net.minecraft.util.GsonHelper.m_13805_(GsonHelper.java:119) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:classloading,re:mixin}
+	at net.minecraft.client.renderer.ShaderInstance.<init>(ShaderInstance.java:139) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.oculus.json:MixinShaderInstance,pl:mixin:APP:mixins.codechickenlib.json:ShaderInstanceMixin,pl:mixin:APP:embeddium.mixins.json:features.shader.uniform.ShaderProgramMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at com.example.agtmod.client.shader.cc.CCShaderInstance.<init>(CCShaderInstance.java:27) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.client.shader.cc.CCShaderInstance.create(CCShaderInstance.java:32) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.client.shader.MirrorShaders.onRegisterShaders(MirrorShaders.java:69) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.ModClientListener.onRegisterShaders(ModClientListener.java:28) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading}
+	at com.example.agtmod.event.listener.__ModClientListener_onRegisterShaders_RegisterShadersEvent.invoke(.dynamic) ~[agtmod-1.0.0.jar%23376!/:1.0.0] {re:classloading,pl:eventbus:B}
+	at net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73) ~[eventbus-6.0.5.jar%23137!/:?] {re:computing_frames}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:315) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:296) ~[eventbus-6.0.5.jar%23137!/:?] {re:mixin,pl:RevelationFixPlugin:B}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.acceptEvent(FMLModContainer.java:121) ~[javafmllanguage-1.20.1-47.4.0.jar%23570!/:?] {}
+	... 31 more
 
 
 A detailed walkthrough of the error, its code path and all known details is as follows:
@@ -35,14 +84,25 @@ A detailed walkthrough of the error, its code path and all known details is as f
 
 -- Head --
 Thread: Render thread
-Suspected Mod:
-	Immersive Melodies (immersive_melodies), Version: 0.6.0+1.20.1
-		Issue tracker URL: https://github.com/Luke100000/ImmersiveMelodies/issues
-		Mixin class: immersive_melodies.mixin.ModelLoaderMixin
-		Target: net.minecraft.client.resources.model.ModelBakery
-		at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.resources.model.ModelBakery.handler$dfj000$immersiveMelodies$injectModelLoaderInit(ModelBakery.java:1523)
+Suspected Mod: 
+	agtmod (agtmod), Version: 1.0.0
+		at TRANSFORMER/agtmod@1.0.0/com.example.agtmod.client.shader.cc.CCShaderInstance.create(CCShaderInstance.java:40)
 Stacktrace:
-	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:957) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:mixin:APP:exposure-common.mixins.json:client.GameRendererMixin,pl:mixin:APP:moonlight-common.mixins.json:GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:reach.client.compat1202minus.GameRendererMixin,pl:mixin:APP:loot_journal.mixins.json:client.MixinGameRenderer,pl:mixin:APP:mixins.agtmod.json:GameRendererMixin,pl:mixin:APP:mixins.oculus.json:GameRendererAccessor,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer,pl:mixin:APP:mixins.oculus.json:MixinModelViewBobbing,pl:mixin:APP:pehkui.mixins.json:client.compat1193plus.GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:client.compat1204minus.compat1193plus.GameRendererMixin,pl:mixin:APP:shouldersurfing.common.mixins.json:GameRendererAccessor,pl:mixin:APP:shouldersurfing.common.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:accessor.Mixin_GuiEntityTester,pl:mixin:APP:revelationfix.mixins.json:GameRendererAccessor,pl:mixin:APP:revelationfix.mixins.json:GameRendererMixin,pl:mixin:APP:ending_library.mixins.json:time.GameRendererMixin,pl:mixin:APP:chloride.mixin.json:TrueDarknessMixin$GameRendererMixin,pl:mixin:APP:alexscaves.mixins.json:client.GameRendererMixin,pl:mixin:APP:ageofmythology.mixins.json:GameRendererMixin,pl:mixin:APP:fancymenu.forge.mixins.json:client.MixinForgeGameRenderer,pl:mixin:APP:create.mixins.json:accessor.GameRendererAccessor,pl:mixin:APP:create.mixins.json:client.GameRendererMixin,pl:mixin:APP:embeddium.mixins.json:features.gui.hooks.console.GameRendererMixin,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer_NightVisionCompat,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.acceptEvent(FMLModContainer.java:125) ~[javafmllanguage-1.20.1-47.4.0.jar%23570!/:?] {}
+	at net.minecraftforge.fml.ModLoader.lambda$postEvent$29(ModLoader.java:326) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {re:mixin}
+	at net.minecraftforge.fml.ModList.forEachModInOrder(ModList.java:227) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at net.minecraftforge.fml.ModLoader.postEvent(ModLoader.java:326) ~[fmlcore-1.20.1-47.4.0.jar%23569!/:?] {re:mixin}
+	at net.minecraft.client.renderer.GameRenderer.m_172767_(GameRenderer.java:616) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:EndingLibraryCore-Main:B,pl:accesstransformer:B,pl:mixin:APP:exposure-common.mixins.json:client.GameRendererMixin,pl:mixin:APP:moonlight-common.mixins.json:GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:reach.client.compat1202minus.GameRendererMixin,pl:mixin:APP:loot_journal.mixins.json:client.MixinGameRenderer,pl:mixin:APP:mixins.agtmod.json:GameRendererMixin,pl:mixin:APP:mixins.oculus.json:GameRendererAccessor,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer,pl:mixin:APP:mixins.oculus.json:MixinModelViewBobbing,pl:mixin:APP:pehkui.mixins.json:client.compat1193plus.GameRendererMixin,pl:mixin:APP:pehkui.mixins.json:client.compat1204minus.compat1193plus.GameRendererMixin,pl:mixin:APP:shouldersurfing.common.mixins.json:GameRendererAccessor,pl:mixin:APP:shouldersurfing.common.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:accessor.Mixin_GuiEntityTester,pl:mixin:APP:revelationfix.mixins.json:GameRendererAccessor,pl:mixin:APP:revelationfix.mixins.json:GameRendererMixin,pl:mixin:APP:ending_library.mixins.json:time.GameRendererMixin,pl:mixin:APP:chloride.mixin.json:TrueDarknessMixin$GameRendererMixin,pl:mixin:APP:alexscaves.mixins.json:client.GameRendererMixin,pl:mixin:APP:ageofmythology.mixins.json:GameRendererMixin,pl:mixin:APP:fancymenu.forge.mixins.json:client.MixinForgeGameRenderer,pl:mixin:APP:create.mixins.json:accessor.GameRendererAccessor,pl:mixin:APP:create.mixins.json:client.GameRendererMixin,pl:mixin:APP:embeddium.mixins.json:features.gui.hooks.console.GameRendererMixin,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer_NightVisionCompat,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.client.renderer.GameRenderer$1.m_5787_(GameRenderer.java:379) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:classloading}
+	at net.minecraft.client.renderer.GameRenderer$1.m_5787_(GameRenderer.java:357) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:classloading}
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.m_10789_(SimplePreparableReloadListener.java:13) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,re:classloading,pl:mixin:APP:moonlight.mixins.json:ConditionHackMixin,pl:mixin:A}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.m_143940_(SimpleReloadInstance.java:69) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:feature.measure_time.SimpleReloadInstanceMixin,pl:mixin:A}
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,re:mixin,re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23568!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
 -- Overlay render details --
 Details:
 	Overlay name: net.minecraftforge.client.loading.ForgeLoadingOverlay
@@ -71,7 +131,7 @@ Details:
 	Reload number: 1
 	Reload reason: initial
 	Finished: No
-	Packs: vanilla, KubeJS Resource Pack [assets]
+	Packs: vanilla, mod_resources, Moonlight Mods Dynamic Assets, KubeJS Resource Pack [assets], resources/Repurposed_Structures-Better_Desert_Temples_v8.zip, resources/Repurposed_Structures-Better_Jungle_Temples_v6.zip, resources/Repurposed_Structures-Better_Witch_Huts_v4.zip, resources/TheFool-补充汉化材质包-1.20.1.zip, resources/TheFoolResourcePacks.zip, resources/TheFoolResourcePacks_UI.zip, resources/探险者指南针结构汉化-v2.8.zip
 
 -- System Details --
 Details:
@@ -80,10 +140,10 @@ Details:
 	Operating System: Windows 11 (amd64) version 10.0
 	Java Version: 21.0.1, Oracle Corporation
 	Java VM Version: Java HotSpot(TM) 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
-	Memory: 312393016 bytes (297 MiB) / 1207959552 bytes (1152 MiB) up to 6341787648 bytes (6048 MiB)
+	Memory: 1357549976 bytes (1294 MiB) / 2919235584 bytes (2784 MiB) up to 4731174912 bytes (4512 MiB)
 	CPUs: 16
 	Processor Vendor: AuthenticAMD
-	Processor Name: AMD Ryzen 7 7840H w/ Radeon 780M Graphics
+	Processor Name: AMD Ryzen 7 7840H w/ Radeon 780M Graphics      
 	Identifier: AuthenticAMD Family 25 Model 116 Stepping 1
 	Microarchitecture: Zen 3
 	Frequency (GHz): 3.79
@@ -111,272 +171,275 @@ Details:
 	Memory slot #1 capacity (MB): 8192.00
 	Memory slot #1 clockSpeed (GHz): 5.60
 	Memory slot #1 type: Unknown
-	Virtual memory max (MB): 38082.36
-	Virtual memory used (MB): 25366.48
-	Swap memory total (MB): 22528.00
-	Swap memory used (MB): 2810.89
-	JVM Flags: 12 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -XX:-OmitStackTraceInFastThrow -Xmx6041m -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=50 -XX:+PerfDisableSharedMem -XX:MinHeapFreeRatio=25 -XX:MaxHeapFreeRatio=40
-	Loaded Shaderpack: [原版&活力]ComplementaryReimagined_r5.4.zip
-		Profile: HIGH (+0 options changed by user)
+	Virtual memory max (MB): 37969.59
+	Virtual memory used (MB): 27663.32
+	Swap memory total (MB): 22415.23
+	Swap memory used (MB): 2065.42
+	JVM Flags: 12 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -XX:-OmitStackTraceInFastThrow -Xmx4505m -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:G1HeapRegionSize=32M -XX:MaxGCPauseMillis=50 -XX:+PerfDisableSharedMem -XX:MinHeapFreeRatio=25 -XX:MaxHeapFreeRatio=40
+	Loaded Shaderpack: (off)
 	Launched Version: Alana愚者二周目
 	Backend library: LWJGL version 3.3.1 build 7
 	Backend API: NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2 GL version 4.6.0 NVIDIA 581.86, NVIDIA Corporation
-	Window size: 854x480
+	Window size: 2560x1440
 	GL Caps: Using framebuffer using OpenGL 3.2
-	GL debug messages:
+	GL debug messages: 
 	Using VBOs: Yes
 	Is Modded: Definitely; Client brand changed to 'forge'
 	Type: Client (map_client.txt)
 	Graphics mode: fast
-	Resource Packs:
+	Resource Packs: 
 	Current Language: zh_cn
-	CPU: 16x AMD Ryzen 7 7840H w/ Radeon 780M Graphics
+	CPU: 16x AMD Ryzen 7 7840H w/ Radeon 780M Graphics 
 	ModLauncher: 10.0.9+10.0.9+main.dcd20f30
 	ModLauncher launch target: forgeclient
 	ModLauncher naming: srg
-	ModLauncher services:
-		mixin-0.8.5.jar mixin PLUGINSERVICE
-		eventbus-6.0.5.jar eventbus PLUGINSERVICE
-		fmlloader-1.20.1-47.4.0.jar slf4jfixer PLUGINSERVICE
-		fmlloader-1.20.1-47.4.0.jar object_holder_definalize PLUGINSERVICE
-		fmlloader-1.20.1-47.4.0.jar runtime_enum_extender PLUGINSERVICE
-		fmlloader-1.20.1-47.4.0.jar capability_token_subclass PLUGINSERVICE
-		accesstransformers-8.0.4.jar accesstransformer PLUGINSERVICE
-		fmlloader-1.20.1-47.4.0.jar runtimedistcleaner PLUGINSERVICE
-		modlauncher-10.0.9.jar mixin TRANSFORMATIONSERVICE
-		modlauncher-10.0.9.jar fml TRANSFORMATIONSERVICE
-	FML Language Providers:
+	ModLauncher services: 
+		mixin-0.8.5.jar mixin PLUGINSERVICE 
+		eventbus-6.0.5.jar eventbus PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.0.jar slf4jfixer PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.0.jar object_holder_definalize PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.0.jar runtime_enum_extender PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.0.jar capability_token_subclass PLUGINSERVICE 
+		accesstransformers-8.0.4.jar accesstransformer PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.0.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-10.0.9.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-10.0.9.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
 		minecraft@1.0
-		kotlinforforge@4.11.0
 		lowcodefml@null
+		kotlinforforge@4.11.0
 		javafml@null
-	Mod List:
-		saturn-mc1.20.1-0.1.3.jar                         |Saturn                        |saturn                        |0.1.3               |COMMON_SET|Manifest: NOSIGNATURE
-		open-parties-and-claims-forge-1.20.1-0.23.6.jar   |Open Parties and Claims       |openpartiesandclaims          |0.23.6              |COMMON_SET|Manifest: NOSIGNATURE
-		kubejs_curios_forge_1.20.1-1.0.4.jar              |KubeJSCurios                  |kubejs_curios                 |1.0.4               |COMMON_SET|Manifest: NOSIGNATURE
-		player-animation-lib-forge-1.0.2-rc1+1.20.jar     |Player Animator               |playeranimator                |1.0.2-rc1+1.20      |COMMON_SET|Manifest: NOSIGNATURE
-		prefab-1.10.0.1.jar                               |Prefab                        |prefab                        |1.10.0.1            |COMMON_SET|Manifest: NOSIGNATURE
-		gtbcs_geomancy_plus-1.1.0-1.20.1.jar              |GTBC's Geomancy Plus          |gtbcs_geomancy_plus           |1.1.0-1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		ServerRedirect-ForgeMC20-1.4.5.jar                |Server Redirect               |serverredirect                |1.4.5               |COMMON_SET|Manifest: NOSIGNATURE
-		sdm_ui_lib-forge-1.20.1-1.8.3.jar                 |SDM UI Lib                    |sdm_ui_lib                    |1.20.1-1.8.3        |COMMON_SET|Manifest: NOSIGNATURE
-		goety-2.5.36.1.jar                                |Goety                         |goety                         |0.0NONE             |COMMON_SET|Manifest: NOSIGNATURE
-		modernfix-forge-5.24.4+mc1.20.1.jar               |ModernFix                     |modernfix                     |5.24.4+mc1.20.1     |COMMON_SET|Manifest: NOSIGNATURE
-		YungsApi-1.20-Forge-4.0.6.jar                     |YUNG's API                    |yungsapi                      |1.20-Forge-4.0.6    |COMMON_SET|Manifest: NOSIGNATURE
-		Kambrik-6.1.1+1.20.1-forge.jar                    |Kambrik                       |kambrik                       |6.1.1+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		bookwyrms-1.20.1-1.1.2.jar                        |Book Wyrms                    |bookwyrms                     |1.20.1-1.1.2        |COMMON_SET|Manifest: NOSIGNATURE
-		SimplyHouses-1.1.4-1.20.1-forge.jar               |Simply Houses                 |simply_houses                 |1.1.4-1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		balm-forge-1.20.1-7.3.10-all.jar                  |Balm                          |balm                          |7.3.10              |COMMON_SET|Manifest: NOSIGNATURE
-		JustEnoughResources-1.20.1-1.4.0.247.jar          |Just Enough Resources         |jeresources                   |1.4.0.247           |COMMON_SET|Manifest: NOSIGNATURE
-		structure_layout_optimizer-forge-1.0.10.jar       |Structure Layout Optimizer    |structure_layout_optimizer    |1.0.10              |COMMON_SET|Manifest: NOSIGNATURE
-		[拾光定影] exposure-forge-1.20.1-1.9.18.jar           |Exposure                      |exposure                      |1.9.18              |COMMON_SET|Manifest: NOSIGNATURE
-		cloth-config-11.1.136-forge.jar                   |Cloth Config v10 API          |cloth_config                  |11.1.136            |COMMON_SET|Manifest: NOSIGNATURE
-		embeddium-0.3.31+mc1.20.1.jar                     |Embeddium                     |embeddium                     |0.3.31+mc1.20.1     |COMMON_SET|Manifest: NOSIGNATURE
-		structure_gel-1.20.1-2.16.2.jar                   |Structure Gel API             |structure_gel                 |2.16.2              |COMMON_SET|Manifest: NOSIGNATURE
-		iaf_patcher-1.0-all.jar                           |IceAndFire Patcher            |iaf_patcher                   |1.0                 |COMMON_SET|Manifest: NOSIGNATURE
-		repurposed_structures-7.1.15+1.20.1-forge.jar     |Repurposed Structures         |repurposed_structures         |7.1.15+1.20.1-forge |COMMON_SET|Manifest: NOSIGNATURE
-		loot_journal-forge-1.20.1-4.0.2.jar               |Loot Journal                  |loot_journal                  |4.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		goetydelight-1.1.0+20260105.jar                   |Goety Delight                 |goetydelight                  |1.1.0+20260105      |COMMON_SET|Manifest: NOSIGNATURE
-		yu_zhe-1.0.jar                                    |yu_zhe                        |yu_zhe                        |1.0                 |COMMON_SET|Manifest: NOSIGNATURE
-		dungeons_plus-1.20.1-1.5.0.jar                    |Dungeons Plus                 |dungeons_plus                 |1.5.0               |COMMON_SET|Manifest: NOSIGNATURE
-		resourcefulconfig-forge-1.20.1-2.1.3.jar          |Resourcefulconfig             |resourcefulconfig             |2.1.3               |COMMON_SET|Manifest: NOSIGNATURE
-		agtmod-1.0.0.jar                                  |agtmod                        |agtmod                        |1.0.0               |ERROR     |Manifest: NOSIGNATURE
-		spark-1.10.53-forge.jar                           |spark                         |spark                         |1.10.53             |COMMON_SET|Manifest: NOSIGNATURE
-		curiouslanterns-1.20.1-1.3.3.jar                  |Curious Lanterns              |curiouslanterns               |1.20.1-1.3.3        |COMMON_SET|Manifest: NOSIGNATURE
-		[篝火] Bonfires-1.20.1-1.2.20d-5d9820a.jar          |Bonfires                      |bonfires                      |1.2.20d             |COMMON_SET|Manifest: NOSIGNATURE
-		curios-forge-5.14.0+1.20.1.jar                    |Curios API                    |curios                        |5.14.0+1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
-		armorpointspp-forge-1.20-3.1.1.jar                |ArmorPoints++                 |armorpointspp                 |1.20-3.1.1          |COMMON_SET|Manifest: NOSIGNATURE
-		oculus-mc1.20.1-1.7.0.jar                         |Oculus                        |oculus                        |1.7.0               |COMMON_SET|Manifest: NOSIGNATURE
-		MyNethersDelight-1.20.1-0.1.8.jar                 |My Nether's Delight           |mynethersdelight              |1.20.1-1.7.5        |COMMON_SET|Manifest: NOSIGNATURE
-		itemblacklist-1.20.1-1.1.5.jar                    |Item Blacklist                |itemblacklist                 |1.20.1-1.1.5        |COMMON_SET|Manifest: NOSIGNATURE
-		Searchables-forge-1.20.1-1.0.3.jar                |Searchables                   |searchables                   |1.0.3               |COMMON_SET|Manifest: NOSIGNATURE
-		YungsExtras-1.20-Forge-4.0.3.jar                  |YUNG's Extras                 |yungsextras                   |1.20-Forge-4.0.3    |COMMON_SET|Manifest: NOSIGNATURE
-		ApothicAttributes-1.20.1-1.3.7.jar                |Apothic Attributes            |attributeslib                 |1.3.7               |COMMON_SET|Manifest: NOSIGNATURE
-		noisium-forge-2.3.0+mc1.20-1.20.1.jar             |Noisium                       |noisium                       |2.3.0+mc1.20-1.20.1 |COMMON_SET|Manifest: NOSIGNATURE
-		cumulus_menus-1.20.1-1.0.0-neoforge.jar           |Cumulus                       |cumulus_menus                 |1.20.1-1.0.0-neoforg|COMMON_SET|Manifest: NOSIGNATURE
-		constructionwand-1.20.1-2.11.jar                  |Construction Wand             |constructionwand              |1.20.1-2.11         |COMMON_SET|Manifest: NOSIGNATURE
-		nitrogen_internals-1.20.1-1.0.7-neoforge.jar      |Nitrogen                      |nitrogen_internals            |1.20.1-1.0.7-neoforg|COMMON_SET|Manifest: NOSIGNATURE
-		searchonmcmod-forge-1.20.x-0.0.7.jar              |Search on MCMOD               |searchonmcmod                 |0.0.7               |COMMON_SET|Manifest: NOSIGNATURE
-		l2library-2.5.3.jar                               |L2 Library                    |l2library                     |2.5.3               |COMMON_SET|Manifest: NOSIGNATURE
-		illageandspillagerespillaged-1.2.8.jar            |Illage and Spillage: Respillag|illageandspillage             |1.2.8               |COMMON_SET|Manifest: NOSIGNATURE
-		CodeChickenLib-1.20.1-4.4.0.516-universal.jar     |CodeChicken Lib               |codechickenlib                |4.4.0.516           |COMMON_SET|Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
-		YungsBetterMineshafts-1.20-Forge-4.0.4.jar        |YUNG's Better Mineshafts      |bettermineshafts              |1.20-Forge-4.0.4    |COMMON_SET|Manifest: NOSIGNATURE
-		EnchantingInfuser-v8.0.3-1.20.1-Forge.jar         |Enchanting Infuser            |enchantinginfuser             |8.0.3               |COMMON_SET|Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
-		YungsBetterJungleTemples-1.20-Forge-2.0.5.jar     |YUNG's Better Jungle Temples  |betterjungletemples           |1.20-Forge-2.0.5    |COMMON_SET|Manifest: NOSIGNATURE
-		radium-mc1.20.1-0.12.4+git.26c9d8e.jar            |Radium                        |radium                        |0.12.4+git.26c9d8e  |COMMON_SET|Manifest: NOSIGNATURE
-		mowziesmobs-1.7.3.jar                             |Mowzie's Mobs                 |mowziesmobs                   |1.7.3               |COMMON_SET|Manifest: NOSIGNATURE
-		[祛魔编辑台] DisenchantmentEditTable-1.20-1.1.2.jar    |Disenchantment Edit Table     |editenchanting                |1.1.2               |COMMON_SET|Manifest: NOSIGNATURE
-		l2tabs-0.3.3.jar                                  |L2 Tabs                       |l2tabs                        |0.3.3               |COMMON_SET|Manifest: NOSIGNATURE
-		PlayerCollars-1.2.6+1.20.1-forge.jar              |Player Collars                |playercollars                 |1.2.4               |COMMON_SET|Manifest: NOSIGNATURE
-		CustomSkinLoader_ForgeV2-14.23.jar                |CustomSkinLoader              |customskinloader              |14.23               |COMMON_SET|Manifest: 4a:31:8b:cf:34:eb:d0:13:f3:19:39:d5:d2:b9:12:78:b5:f2:8d:91:3e:6f:8f:ed:97:48:00:69:e1:30:3a:54
-		lich-1.0.0.jar                                    |Lich Mod                      |lich                          |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
-		[更多背包升级] mobackup-1.0.2.jar                       |MoreBackpackUpgrades          |mobackup                      |1.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		The_Graveyard_3.1_(FORGE)_for_1.20.1.jar          |The Graveyard                 |graveyard                     |3.1                 |COMMON_SET|Manifest: NOSIGNATURE
-		AttributeFix-Forge-1.20.1-21.0.4.jar              |AttributeFix                  |attributefix                  |21.0.4              |COMMON_SET|Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
-		Pehkui-3.8.2+1.20.1-forge.jar                     |Pehkui                        |pehkui                        |3.8.2+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
-		caelus-forge-3.2.0+1.20.1.jar                     |Caelus API                    |caelus                        |3.2.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		NaturesCompass-1.20.1-1.11.2-forge.jar            |Nature's Compass              |naturescompass                |1.20.1-1.11.2-forge |COMMON_SET|Manifest: NOSIGNATURE
-		lightmanscurrency-1.20.1-2.2.5.1c.jar             |Lightman's Currency           |lightmanscurrency             |1.20.1-2.2.5.1c     |COMMON_SET|Manifest: NOSIGNATURE
-		l2screentracker-0.1.4.jar                         |L2 Screen Tracker             |l2screentracker               |0.1.4               |COMMON_SET|Manifest: NOSIGNATURE
-		midnightlib-forge-1.9.2+1.20.1.jar                |MidnightLib                   |midnightlib                   |1.9.2               |COMMON_SET|Manifest: NOSIGNATURE
-		forge-runiclib-1.20.1-4.3.7.jar                   |RunicLib                      |runiclib                      |4.3.7               |COMMON_SET|Manifest: NOSIGNATURE
-		BeeFix-1.20-1.0.7.jar                             |Bee Fix                       |beefix                        |1.0.7               |COMMON_SET|Manifest: NOSIGNATURE
-		puzzlesaccessapi-forge-8.0.7.jar                  |Puzzles Access Api            |puzzlesaccessapi              |8.0.7               |COMMON_SET|Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
-		DungeonsAriseSevenSeas-1.20.x-1.0.2-forge.jar     |When Dungeons Arise: Seven Sea|dungeons_arise_seven_seas     |1.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		forge-1.20.1-47.4.0-universal.jar                 |Forge                         |forge                         |47.4.0              |COMMON_SET|Manifest: 84:ce:76:e8:45:35:e4:0e:63:86:df:47:59:80:0f:67:6c:c1:5f:6e:5f:4d:b3:54:47:1a:9f:7f:ed:5e:f2:90
-		DungeonsArise-1.20.x-2.1.58-release.jar           |When Dungeons Arise           |dungeons_arise                |2.1.58-1.20.x       |COMMON_SET|Manifest: NOSIGNATURE
-		drippyloadingscreen_forge_3.0.9_MC_1.20.1.jar     |Drippy Loading Screen         |drippyloadingscreen           |3.0.9               |COMMON_SET|Manifest: NOSIGNATURE
-		client-1.20.1-20230612.114412-srg.jar             |Minecraft                     |minecraft                     |1.20.1              |COMMON_SET|Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
-		TansHugeTrees-1.7.0-Forge-1.20.1-BETA.jar         |Tan's Huge Trees              |tanshugetrees                 |1.7.0               |COMMON_SET|Manifest: NOSIGNATURE
-		fabric-api-base-0.4.31+ef105b4977.jar             |Fabric API Base               |fabric_api_base               |0.4.31+ef105b4977   |COMMON_SET|Manifest: NOSIGNATURE
-		MouseTweaks-forge-mc1.20.1-2.25.1.jar             |Mouse Tweaks                  |mousetweaks                   |2.25.1              |COMMON_SET|Manifest: NOSIGNATURE
-		ShoulderSurfing-Forge-1.20.1-4.9.1.jar            |Shoulder Surfing Reloaded     |shouldersurfing               |1.20.1-4.9.1        |COMMON_SET|Manifest: NOSIGNATURE
-		alltheleaks-1.1.1+1.20.1-forge.jar                |All The Leaks                 |alltheleaks                   |1.1.1+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
-		assetsprotector-1.0.0.jar                         |Assets Protector              |aes                           |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
-		spectrelib-forge-0.13.17+1.20.1.jar               |SpectreLib                    |spectrelib                    |0.13.17+1.20.1      |COMMON_SET|Manifest: NOSIGNATURE
-		ChickenChunks-1.20.1-2.10.0.100-universal.jar     |ChickenChunks                 |chickenchunks                 |2.10.0.100          |COMMON_SET|Manifest: NOSIGNATURE
-		SimpleLogin-1.20.1-1.0.2-all.jar                  |Simple Login                  |simplelogin                   |1.0.1               |COMMON_SET|Manifest: NOSIGNATURE
-		kffmod-4.11.0.jar                                 |Kotlin For Forge              |kotlinforforge                |4.11.0              |COMMON_SET|Manifest: NOSIGNATURE
-		dimdungeons-194-forge-1.20.1.jar                  |Dimensional Dungeons          |dimdungeons                   |194                 |COMMON_SET|Manifest: NOSIGNATURE
-		traveloptics-5.7.0-1.20.1.jar                     |T.O Magic 'n Extras           |traveloptics                  |5.7.0-1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		pipez-forge-1.20.1-1.2.26.jar                     |Pipez                         |pipez                         |1.20.1-1.2.26       |COMMON_SET|Manifest: NOSIGNATURE
-		flywheel-forge-1.20.1-0.6.11-13.jar               |Flywheel                      |flywheel                      |0.6.11-13           |COMMON_SET|Manifest: NOSIGNATURE
-		Xaeros_Minimap_25.0.0_Forge_1.20.jar              |Xaero's Minimap               |xaerominimap                  |25.0.0              |COMMON_SET|Manifest: NOSIGNATURE
-		polymorph-forge-0.49.10+1.20.1.jar                |Polymorph                     |polymorph                     |0.49.10+1.20.1      |COMMON_SET|Manifest: NOSIGNATURE
-		entityculling-forge-1.7.2-mc1.20.1.jar            |EntityCulling                 |entityculling                 |1.7.2               |COMMON_SET|Manifest: NOSIGNATURE
-		Structory_Towers_1.20.x_v1.0.7.jar                |Structory: Towers             |structory_towers              |1.0.7               |COMMON_SET|Manifest: NOSIGNATURE
-		appleskin-forge-mc1.20.1-2.5.1.jar                |AppleSkin                     |appleskin                     |2.5.1+mc1.20.1      |COMMON_SET|Manifest: NOSIGNATURE
-		lootr-forge-1.20-0.7.35.90.jar                    |Lootr                         |lootr                         |0.7.35.90           |COMMON_SET|Manifest: NOSIGNATURE
-		SkyArena-1.3.3.jar                                |Sky Arena                     |skyarena                      |1.3.3               |COMMON_SET|Manifest: NOSIGNATURE
-		PuzzlesLib-v8.1.25-1.20.1-Forge.jar               |Puzzles Lib                   |puzzleslib                    |8.1.25              |COMMON_SET|Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
-		mns-1.0.3-1.20-forge.jar                          |Moog's Nether Structures      |mns                           |1.0.3-1.20-forge    |COMMON_SET|Manifest: NOSIGNATURE
-		[沉浸式奏乐] immersive_melodies-0.6.0+1.20.1-forge.jar |Immersive Melodies            |immersive_melodies            |0.6.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		cosmeticarmorreworked-1.20.1-v1a.jar              |CosmeticArmorReworked         |cosmeticarmorreworked         |1.20.1-v1a          |COMMON_SET|Manifest: 5e:ed:25:99:e4:44:14:c0:dd:89:c1:a9:4c:10:b5:0d:e4:b1:52:50:45:82:13:d8:d0:32:89:67:56:57:01:53
-		0Pack2Reload-Forge-1.20.1-1.0.1.jar               |0Pack2Reload                  |opack2reload                  |1.0.1               |COMMON_SET|Manifest: NOSIGNATURE
-		kuma-api-forge-20.1.9-SNAPSHOT.jar                |KumaAPI                       |kuma_api                      |20.1.9-SNAPSHOT     |COMMON_SET|Manifest: NOSIGNATURE
-		YungsBetterWitchHuts-1.20-Forge-3.0.3.jar         |YUNG's Better Witch Huts      |betterwitchhuts               |1.20-Forge-3.0.3    |COMMON_SET|Manifest: NOSIGNATURE
-		aether-1.20.1-1.4.2-neoforge.jar                  |The Aether                    |aether                        |1.20.1-1.4.2-neoforg|COMMON_SET|Manifest: NOSIGNATURE
-		incontrol-1.20-9.2.11.jar                         |InControl                     |incontrol                     |1.20-9.2.11         |COMMON_SET|Manifest: NOSIGNATURE
-		great_scrollable_tooltips-15.5.0+forge.jar        |Great Scrollable Tooltips     |great_scrollable_tooltips     |15.5.0+forge        |COMMON_SET|Manifest: NOSIGNATURE
-		Tips-Forge-1.20.1-12.1.8.jar                      |Tips                          |tipsmod                       |12.1.8              |COMMON_SET|Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
-		sophisticatedcore-1.20.1-1.3.1.1460.jar           |Sophisticated Core            |sophisticatedcore             |1.3.1.1460          |COMMON_SET|Manifest: NOSIGNATURE
-		[网络音乐机] netmusic-1.3.0-forge+mc1.20.1.jar         |Net Music Mod                 |netmusic                      |1.3.0-forge+mc1.20.1|COMMON_SET|Manifest: NOSIGNATURE
-		nanhealthfixer-1.20.1-0.0.1.jar                   |NaNHealthFixer                |nanhealthfixer                |1.20.1-0.0.1        |COMMON_SET|Manifest: NOSIGNATURE
-		XaerosWorldMap_1.39.2_Forge_1.20.jar              |Xaero's World Map             |xaeroworldmap                 |1.39.2              |COMMON_SET|Manifest: NOSIGNATURE
-		Controlling-forge-1.20.1-12.0.2.jar               |Controlling                   |controlling                   |12.0.2              |COMMON_SET|Manifest: NOSIGNATURE
-		Prism-1.20.1-forge-1.0.5.jar                      |Prism                         |prism                         |1.0.5               |COMMON_SET|Manifest: NOSIGNATURE
-		Placebo-1.20.1-8.6.2.jar                          |Placebo                       |placebo                       |8.6.2               |COMMON_SET|Manifest: NOSIGNATURE
-		ocs-1.0.jar                                       |Optimization of Campfire Smoke|ocs                           |1.0                 |COMMON_SET|Manifest: NOSIGNATURE
-		citadel-2.6.1-thefool-fix-1.20.1.jar              |Citadel                       |citadel                       |2.6.1               |COMMON_SET|Manifest: NOSIGNATURE
-		alexsmobs-1.22.9.jar                              |Alex's Mobs                   |alexsmobs                     |1.22.9              |COMMON_SET|Manifest: NOSIGNATURE
-		iceandfire-2.1.13-1.20.1-beta-5.jar               |Ice and Fire                  |iceandfire                    |2.1.13-1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
-		Bookshelf-Forge-1.20.1-20.2.13.jar                |Bookshelf                     |bookshelf                     |20.2.13             |COMMON_SET|Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
-		sophisticatedbackpacks-1.20.1-3.24.20.1500.jar    |Sophisticated Backpacks       |sophisticatedbackpacks        |3.24.20.1500        |COMMON_SET|Manifest: NOSIGNATURE
-		takesapillage-1.0.3-1.20.1.jar                    |It Takes A Pillage            |takesapillage                 |1.0.3               |COMMON_SET|Manifest: NOSIGNATURE
-		rainbowcompound-1.20.1-1.3.4c.jar                 |Create: Rainbow Compound      |rainbowcompound               |1.3.4c              |COMMON_SET|Manifest: NOSIGNATURE
-		bygonenether-1.3.2-1.20.x.jar                     |Bygone Nether                 |bygonenether                  |1.3.2               |COMMON_SET|Manifest: NOSIGNATURE
-		sodiumoptionsapi-forge-1.0.8-1.20.1.jar           |Sodium Options API            |sodiumoptionsapi              |1.0.8               |COMMON_SET|Manifest: NOSIGNATURE
-		melody_forge_1.0.3_MC_1.20.1-1.20.4.jar           |Melody                        |melody                        |1.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		[试验假人] dummmmmmy-1.20-2.0.9.jar                   |MmmMmmMmmmmm                  |dummmmmmy                     |1.20-2.0.9          |COMMON_SET|Manifest: NOSIGNATURE
-		[猫猫汉堡] catburger_forge1.20.1-1.0.6_fix.jar        |CatBurger                     |catburger                     |1.0.6_fix           |COMMON_SET|Manifest: NOSIGNATURE
-		l2damagetracker-0.4.3.jar                         |L2 Damage Tracker             |l2damagetracker               |0.4.3               |COMMON_SET|Manifest: NOSIGNATURE
-		RuOK-1.6.1_Forge-1.20.1.jar                       |RuOK Mod                      |ruokmod                       |1.6.1               |COMMON_SET|Manifest: NOSIGNATURE
-		twilightforest-1.20.1-4.3.2508-universal.jar      |The Twilight Forest           |twilightforest                |4.3.2508            |COMMON_SET|Manifest: NOSIGNATURE
-		sodiumdynamiclights-forge-1.0.9-1.20.1.jar        |Sodium Dynamic Lights         |sodiumdynamiclights           |1.0.9               |COMMON_SET|Manifest: NOSIGNATURE
-		konkrete_forge_1.8.0_MC_1.20-1.20.1.jar           |Konkrete                      |konkrete                      |1.8.0               |COMMON_SET|Manifest: NOSIGNATURE
-		RSInfinityBooster-1.20.1-1.0+41.jar               |RSInfinityBooster             |rsinfinitybooster             |1.20.1-1.0+41       |COMMON_SET|Manifest: NOSIGNATURE
-		refinedstorage-1.12.4.jar                         |Refined Storage               |refinedstorage                |1.12.4              |COMMON_SET|Manifest: NOSIGNATURE
-		FarmersDelight-1.20.1-1.2.8.jar                   |Farmer's Delight              |farmersdelight                |1.20.1-1.2.8        |COMMON_SET|Manifest: NOSIGNATURE
-		forge-dungeonsdelight-1.20.1-1.2.10.jar           |Dungeon's Delight             |dungeonsdelight               |1.2.10              |COMMON_SET|Manifest: NOSIGNATURE
-		ends_delight-2.5.1+forge.1.20.1.jar               |End's Delight                 |ends_delight                  |2.5.1+forge.1.20.1  |COMMON_SET|Manifest: NOSIGNATURE
-		[实体模型特性] entity_model_features_1.20.1-forge-3.0.10|Entity Model Features         |entity_model_features         |3.0.10              |COMMON_SET|Manifest: NOSIGNATURE
-		[实体纹理特性] entity_texture_features_1.20.1-forge-7.0.|Entity Texture Features       |entity_texture_features       |7.0.8               |COMMON_SET|Manifest: NOSIGNATURE
-		eeeabsmobs-1.20.1-0.97-Fix.jar                    |EEEAB's Mobs                  |eeeabsmobs                    |1.20.1-0.97         |COMMON_SET|Manifest: NOSIGNATURE
-		lionfishapi-2.4-Fix.jar                           |LionfishAPI                   |lionfishapi                   |2.4-Fix             |COMMON_SET|Manifest: NOSIGNATURE
-		gtbcs_spell_lib-1.3.0-1.20.1.jar                  |GTBC's SpellLib               |gtbcs_spell_lib               |1.3.0-1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		Bountiful-6.0.4+1.20.1-forge.jar                  |Bountiful                     |bountiful                     |6.0.4+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		L_Enders_Cataclysm-3.16.jar                       |cataclysm                     |cataclysm                     |3.16                |COMMON_SET|Manifest: NOSIGNATURE
-		Patchouli-1.20.1-84.1-FORGE.jar                   |Patchouli                     |patchouli                     |1.20.1-84.1-FORGE   |COMMON_SET|Manifest: NOSIGNATURE
-		[Forge]RevelationFix-1.20.1-3.8-all.jar           |RevelationFix                 |revelationfix                 |3.8                 |COMMON_SET|Manifest: NOSIGNATURE
-		EndingLibrary-1.20.1-1.3.1-all.jar                |EndingLibrary                 |ending_library                |1.3.1               |COMMON_SET|Manifest: NOSIGNATURE
-		GoetyRevelation-2.2.7.jar                         |Goety: Revelation             |goety_revelation              |2.2.7               |COMMON_SET|Manifest: NOSIGNATURE
-		collective-1.20.1-7.87.jar                        |Collective                    |collective                    |7.87                |COMMON_SET|Manifest: NOSIGNATURE
-		CerbonsAPI-Forge-1.20.1-1.1.0.jar                 |Cerbons API                   |cerbons_api                   |1.1.0               |COMMON_SET|Manifest: NOSIGNATURE
-		lawofnature-0.1.1.jar                             |自然法则                          |lawofnature                   |0.1.1               |COMMON_SET|Manifest: NOSIGNATURE
-		lostcities-1.20-7.3.5.jar                         |LostCities                    |lostcities                    |1.20-7.3.5          |COMMON_SET|Manifest: NOSIGNATURE
-		lostsouls-1.20-4.1.0.jar                          |LostSouls                     |lostsouls                     |1.20-4.1.0          |COMMON_SET|Manifest: NOSIGNATURE
-		ftb-ultimine-forge-2001.1.5.jar                   |FTB Ultimine                  |ftbultimine                   |2001.1.5            |COMMON_SET|Manifest: NOSIGNATURE
-		InventoryProfilesNext-forge-1.20-1.10.11.jar      |Inventory Profiles Next       |inventoryprofilesnext         |1.10.11             |COMMON_SET|Manifest: NOSIGNATURE
-		deeperdarker-forge-1.20.1-1.3.3.jar               |Deeper and Darker             |deeperdarker                  |1.3.3               |COMMON_SET|Manifest: NOSIGNATURE
-		architectury-9.2.14-forge.jar                     |Architectury                  |architectury                  |9.2.14              |COMMON_SET|Manifest: NOSIGNATURE
-		letsdo-vinery-forge-1.4.39.jar                    |[Let's Do] Vinery             |vinery                        |1.4.39              |COMMON_SET|Manifest: NOSIGNATURE
-		bettermorph-0.0.49-1.20.1-forge.jar               |Better Morph                  |bettermorph                   |0.0.49-1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
-		ftb-library-forge-2001.2.9.jar                    |FTB Library                   |ftblibrary                    |2001.2.9            |COMMON_SET|Manifest: NOSIGNATURE
-		ftb-teams-forge-2001.3.1.jar                      |FTB Teams                     |ftbteams                      |2001.3.1            |COMMON_SET|Manifest: NOSIGNATURE
-		ftb-quests-forge-2001.4.13.jar                    |FTB Quests                    |ftbquests                     |2001.4.13           |COMMON_SET|Manifest: NOSIGNATURE
-		lanserverproperties-1.11.1-forge.jar              |Lan Server Properties         |lanserverproperties           |1.11.1              |COMMON_SET|Manifest: NOSIGNATURE
-		biomancy-forge-1.20.1-2.8.19.0.jar                |Biomancy 2                    |biomancy                      |2.8.19.0            |COMMON_SET|Manifest: NOSIGNATURE
-		jei-1.20.1-forge-15.20.0.116.jar                  |Just Enough Items             |jei                           |15.20.0.116         |COMMON_SET|Manifest: NOSIGNATURE
-		geckolib-forge-1.20.1-4.4.9.jar                   |GeckoLib 4                    |geckolib                      |4.4.9               |COMMON_SET|Manifest: NOSIGNATURE
-		crittersandcompanions-forge-2.2.2.jar             |Critters and Companions       |crittersandcompanions         |2.2.2               |COMMON_SET|Manifest: NOSIGNATURE
-		YeetusExperimentus-Forge-2.3.1-build.6+mc1.20.1.ja|Yeetus Experimentus           |yeetusexperimentus            |2.3.1-build.6+mc1.20|COMMON_SET|Manifest: NOSIGNATURE
-		BetterAdvancements-Forge-1.20.1-0.4.2.10.jar      |Better Advancements           |betteradvancements            |0.4.2.10            |COMMON_SET|Manifest: NOSIGNATURE
-		rhino-forge-2001.2.3-build.6.jar                  |Rhino                         |rhino                         |2001.2.3-build.6    |COMMON_SET|Manifest: NOSIGNATURE
-		kubejs-forge-2001.6.5-build.16.jar                |KubeJS                        |kubejs                        |2001.6.5-build.16   |COMMON_SET|Manifest: NOSIGNATURE
-		ftb-xmod-compat-forge-2.1.3.jar                   |FTB XMod Compat               |ftbxmodcompat                 |2.1.3               |COMMON_SET|Manifest: NOSIGNATURE
-		FTBQLocalKeys-forge-1.0.0+1.20.1.jar              |FTBQLocalizationKeys          |ftbqkeys                      |1.0.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		trashslot-forge-1.20-15.1.0.jar                   |TrashSlot                     |trashslot                     |15.1.0              |COMMON_SET|Manifest: NOSIGNATURE
-		treasuredistance-1.20-1.2.jar                     |Treasure Distance mod         |treasuredistance              |1.20-1.2            |COMMON_SET|Manifest: NOSIGNATURE
-		[精妙存储] sophisticatedstorage-1.20.1-1.4.28.1526.jar|Sophisticated Storage         |sophisticatedstorage          |1.4.28.1526         |COMMON_SET|Manifest: NOSIGNATURE
-		OctoLib-FORGE-0.4.2+1.20.1.jar                    |OctoLib                       |octolib                       |0.4.2               |COMMON_SET|Manifest: NOSIGNATURE
-		the-conjurer-1.20.1-1.1.6.jar                     |The Conjurer                  |conjurer_illager              |1.1.6               |COMMON_SET|Manifest: NOSIGNATURE
-		l2complements-2.5.8.jar                           |L2 Complements                |l2complements                 |2.5.8               |COMMON_SET|Manifest: NOSIGNATURE
-		create-1.20.1-0.5.1.j.jar                         |Create                        |create                        |0.5.1.j             |COMMON_SET|Manifest: NOSIGNATURE
-		chloride-FORGE-mc1.20.1-v1.5.5.jar                |Chloride                      |chloride                      |1.5.5               |COMMON_SET|Manifest: NOSIGNATURE
-		waystones-forge-1.20-14.1.6.jar                   |Waystones                     |waystones                     |14.1.6              |COMMON_SET|Manifest: NOSIGNATURE
-		TaxFreeLevels-1.4.1-forge-1.20.1.jar              |Tax Free Levels               |taxfreelevels                 |1.4.1               |COMMON_SET|Manifest: NOSIGNATURE
-		Structory_1.20.x_v1.3.5.jar                       |Structory                     |structory                     |1.3.5               |COMMON_SET|Manifest: NOSIGNATURE
-		gambler-1.0.0.jar                                 |Gambler                       |gambler                       |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
-		ItemBorders-1.20.1-forge-1.2.2.jar                |Item Borders                  |itemborders                   |1.2.2               |COMMON_SET|Manifest: NOSIGNATURE
-		decorative_blocks-forge-1.20.1-4.1.3.jar          |Decorative Blocks             |decorative_blocks             |4.1.3               |COMMON_SET|Manifest: NOSIGNATURE
-		YungsBetterDesertTemples-1.20-Forge-3.0.3.jar     |YUNG's Better Desert Temples  |betterdeserttemples           |1.20-Forge-3.0.3    |COMMON_SET|Manifest: NOSIGNATURE
-		explorerscompass-edited-1.20.1-1.3.8-forge.jar    |Explorer's Compass            |explorerscompass              |1.20.1-1.3.3-forge  |COMMON_SET|Manifest: NOSIGNATURE
-		BOMD-Forge-1.20.1-1.1.2.jar                       |Bosses of Mass Destruction    |bosses_of_mass_destruction    |1.1.2               |COMMON_SET|Manifest: NOSIGNATURE
-		TravelersTitles-1.20-Forge-4.0.2.jar              |Traveler's Titles             |travelerstitles               |1.20-Forge-4.0.2    |COMMON_SET|Manifest: NOSIGNATURE
-		the_fool_extension-1.0.23.jar                     |The Fool Extension            |the_fool_extension            |1.0.23              |COMMON_SET|Manifest: NOSIGNATURE
-		meetyourfight-1.20.1-1.5.0.jar                    |Meet Your Fight               |meetyourfight                 |1.20.1-1.5.0        |COMMON_SET|Manifest: NOSIGNATURE
-		tarotcards-1.20-1.7.10-the-fool-feature.jar       |Tarot Cards                   |tarotcards                    |1.20-1.7.10-the-fool|COMMON_SET|Manifest: NOSIGNATURE
-		craftingtweaks-forge-1.20.1-18.2.5.jar            |CraftingTweaks                |craftingtweaks                |18.2.5              |COMMON_SET|Manifest: NOSIGNATURE
-		alexscaves-2.0.2.jar                              |Alex's Caves                  |alexscaves                    |2.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		simplyswords-forge-1.56.0-1.20.1.jar              |Simply Swords                 |simplyswords                  |1.56.0-1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
-		libIPN-forge-1.20-4.0.2.jar                       |libIPN                        |libipn                        |4.0.2               |COMMON_SET|Manifest: NOSIGNATURE
-		EnchantmentDescriptions-Forge-1.20.1-17.1.19.jar  |EnchantmentDescriptions       |enchdesc                      |17.1.19             |COMMON_SET|Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
-		radiantgear-forge-2.2.0+1.20.1.jar                |Radiant Gear                  |radiantgear                   |2.2.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
-		moonlight-1.20-2.16.28-forge.jar                  |Moonlight Library             |moonlight                     |1.20-2.16.28        |COMMON_SET|Manifest: NOSIGNATURE
-		mixinsquared-forge-0.3.6-beta.1.jar               |MixinSquared                  |mixinsquared                  |0.3.6-beta.1        |COMMON_SET|Manifest: NOSIGNATURE
-		visual_keybinder-1.20.1 - 0.1.7.jar               |Raw's Visual Keybinder        |visual_keybinder              |1.20.1 - 0.1.7      |COMMON_SET|Manifest: NOSIGNATURE
-		Retraining-forge-1.20.1-1.3.1.jar                 |Retraining                    |retraining                    |1.3.1               |COMMON_SET|Manifest: NOSIGNATURE
-		Jade-1.20.1-Forge-11.12.2.jar                     |Jade                          |jade                          |11.12.2+forge       |COMMON_SET|Manifest: NOSIGNATURE
-		reds-more-structures-1.0.8-common.jar             |Red’s More Structures         |mr_reds_morestructures        |1.0.8               |COMMON_SET|Manifest: NOSIGNATURE
-		immortalers_delight-1.20.1-forge-1.1.6.jar        |ImmortalersDelight            |immortalers_delight           |1.20.1-forge-1.1.6  |COMMON_SET|Manifest: NOSIGNATURE
-		Iceberg-1.20.1-forge-1.1.25.jar                   |Iceberg                       |iceberg                       |1.1.25              |COMMON_SET|Manifest: NOSIGNATURE
-		bbsmc_ad-1.0-1.20.1-forge.jar                     |bbsmc_ad                      |bbsmc_ad                      |1.0                 |COMMON_SET|Manifest: NOSIGNATURE
-		LegendaryTooltips-1.20.1-forge-1.4.5.jar          |Legendary Tooltips            |legendarytooltips             |1.4.5               |COMMON_SET|Manifest: NOSIGNATURE
-		mes-1.3.4-1.20-forge.jar                          |Moog's End Structures         |mes                           |1.3.4-1.20-forge    |COMMON_SET|Manifest: NOSIGNATURE
-		irons_spellbooks-1.20.1-3.4.0.11.jar              |Iron's Spells 'n Spellbooks   |irons_spellbooks              |1.20.1-3.4.0.11     |COMMON_SET|Manifest: NOSIGNATURE
-		ageofmythology-0.2.1-all.jar                      |The Fool                      |ageofmythology                |0.2.1               |COMMON_SET|Manifest: NOSIGNATURE
-		jecharacters-1.20.1-forge-4.5.11.jar              |Just Enough Characters        |jecharacters                  |4.5.11              |COMMON_SET|Manifest: NOSIGNATURE
-		fancymenu_forge_3.3.2_MC_1.20.1.jar               |FancyMenu                     |fancymenu                     |3.3.2               |COMMON_SET|Manifest: NOSIGNATURE
-		lios_overhauled_villages-1.18.2-1.21-v0.0.5.jar   |Lio's Overhauled Villages     |lios_overhauled_villages      |1.18.2-1.21-v0.0.5  |COMMON_SET|Manifest: NOSIGNATURE
-		mvs-4.1.4-1.20-forge.jar                          |Moog's Voyager Structures     |mvs                           |4.1.4-1.20-forge    |COMMON_SET|Manifest: NOSIGNATURE
-		alexsdelight-1.5.jar                              |Alex's Delight                |alexsdelight                  |1.5                 |COMMON_SET|Manifest: NOSIGNATURE
-		ferritecore-6.0.1-forge.jar                       |Ferrite Core                  |ferritecore                   |6.0.1               |COMMON_SET|Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
-		async-locator-forge-1.20-1.3.0.jar                |Async Locator                 |asynclocator                  |1.3.0               |COMMON_SET|Manifest: NOSIGNATURE
-		l2itemselector-0.1.9.jar                          |L2 Item Selector              |l2itemselector                |0.1.9               |COMMON_SET|Manifest: NOSIGNATURE
-		refinedstorageaddons-0.10.0.jar                   |Refined Storage Addons        |refinedstorageaddons          |0.10.0              |COMMON_SET|Manifest: NOSIGNATURE
-		expandability-9.0.4.jar                           |ExpandAbility                 |expandability                 |9.0.4               |COMMON_SET|Manifest: NOSIGNATURE
-		MobLassos-v8.0.1-1.20.1-Forge.jar                 |Mob Lassos                    |moblassos                     |8.0.1               |COMMON_SET|Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
-		OpenLoader-Forge-1.20.1-19.0.4.jar                |OpenLoader                    |openloader                    |19.0.4              |COMMON_SET|Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
-	Crash Report UUID: 13cd5811-5cba-4748-90f0-ecf6d0983557
+	Mod List: 
+		saturn-mc1.20.1-0.1.3.jar                         |Saturn                        |saturn                        |0.1.3               |DONE      |Manifest: NOSIGNATURE
+		open-parties-and-claims-forge-1.20.1-0.23.6.jar   |Open Parties and Claims       |openpartiesandclaims          |0.23.6              |DONE      |Manifest: NOSIGNATURE
+		kubejs_curios_forge_1.20.1-1.0.4.jar              |KubeJSCurios                  |kubejs_curios                 |1.0.4               |DONE      |Manifest: NOSIGNATURE
+		player-animation-lib-forge-1.0.2-rc1+1.20.jar     |Player Animator               |playeranimator                |1.0.2-rc1+1.20      |DONE      |Manifest: NOSIGNATURE
+		prefab-1.10.0.1.jar                               |Prefab                        |prefab                        |1.10.0.1            |DONE      |Manifest: NOSIGNATURE
+		gtbcs_geomancy_plus-1.1.0-1.20.1.jar              |GTBC's Geomancy Plus          |gtbcs_geomancy_plus           |1.1.0-1.20.1        |DONE      |Manifest: NOSIGNATURE
+		ServerRedirect-ForgeMC20-1.4.5.jar                |Server Redirect               |serverredirect                |1.4.5               |DONE      |Manifest: NOSIGNATURE
+		sdm_ui_lib-forge-1.20.1-1.8.3.jar                 |SDM UI Lib                    |sdm_ui_lib                    |1.20.1-1.8.3        |DONE      |Manifest: NOSIGNATURE
+		goety-2.5.36.1.jar                                |Goety                         |goety                         |0.0NONE             |DONE      |Manifest: NOSIGNATURE
+		modernfix-forge-5.24.4+mc1.20.1.jar               |ModernFix                     |modernfix                     |5.24.4+mc1.20.1     |DONE      |Manifest: NOSIGNATURE
+		YungsApi-1.20-Forge-4.0.6.jar                     |YUNG's API                    |yungsapi                      |1.20-Forge-4.0.6    |DONE      |Manifest: NOSIGNATURE
+		Kambrik-6.1.1+1.20.1-forge.jar                    |Kambrik                       |kambrik                       |6.1.1+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		bookwyrms-1.20.1-1.1.2.jar                        |Book Wyrms                    |bookwyrms                     |1.20.1-1.1.2        |DONE      |Manifest: NOSIGNATURE
+		SimplyHouses-1.1.4-1.20.1-forge.jar               |Simply Houses                 |simply_houses                 |1.1.4-1.20.1        |DONE      |Manifest: NOSIGNATURE
+		balm-forge-1.20.1-7.3.10-all.jar                  |Balm                          |balm                          |7.3.10              |DONE      |Manifest: NOSIGNATURE
+		JustEnoughResources-1.20.1-1.4.0.247.jar          |Just Enough Resources         |jeresources                   |1.4.0.247           |DONE      |Manifest: NOSIGNATURE
+		structure_layout_optimizer-forge-1.0.10.jar       |Structure Layout Optimizer    |structure_layout_optimizer    |1.0.10              |DONE      |Manifest: NOSIGNATURE
+		[拾光定影] exposure-forge-1.20.1-1.9.18.jar           |Exposure                      |exposure                      |1.9.18              |DONE      |Manifest: NOSIGNATURE
+		cloth-config-11.1.136-forge.jar                   |Cloth Config v10 API          |cloth_config                  |11.1.136            |DONE      |Manifest: NOSIGNATURE
+		embeddium-0.3.31+mc1.20.1.jar                     |Embeddium                     |embeddium                     |0.3.31+mc1.20.1     |DONE      |Manifest: NOSIGNATURE
+		structure_gel-1.20.1-2.16.2.jar                   |Structure Gel API             |structure_gel                 |2.16.2              |DONE      |Manifest: NOSIGNATURE
+		iaf_patcher-1.0-all.jar                           |IceAndFire Patcher            |iaf_patcher                   |1.0                 |DONE      |Manifest: NOSIGNATURE
+		repurposed_structures-7.1.15+1.20.1-forge.jar     |Repurposed Structures         |repurposed_structures         |7.1.15+1.20.1-forge |DONE      |Manifest: NOSIGNATURE
+		loot_journal-forge-1.20.1-4.0.2.jar               |Loot Journal                  |loot_journal                  |4.0.2               |DONE      |Manifest: NOSIGNATURE
+		goetydelight-1.1.0+20260105.jar                   |Goety Delight                 |goetydelight                  |1.1.0+20260105      |DONE      |Manifest: NOSIGNATURE
+		yu_zhe-1.0.jar                                    |yu_zhe                        |yu_zhe                        |1.0                 |DONE      |Manifest: NOSIGNATURE
+		dungeons_plus-1.20.1-1.5.0.jar                    |Dungeons Plus                 |dungeons_plus                 |1.5.0               |DONE      |Manifest: NOSIGNATURE
+		resourcefulconfig-forge-1.20.1-2.1.3.jar          |Resourcefulconfig             |resourcefulconfig             |2.1.3               |DONE      |Manifest: NOSIGNATURE
+		agtmod-1.0.0.jar                                  |agtmod                        |agtmod                        |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		spark-1.10.53-forge.jar                           |spark                         |spark                         |1.10.53             |DONE      |Manifest: NOSIGNATURE
+		curiouslanterns-1.20.1-1.3.3.jar                  |Curious Lanterns              |curiouslanterns               |1.20.1-1.3.3        |DONE      |Manifest: NOSIGNATURE
+		[篝火] Bonfires-1.20.1-1.2.20d-5d9820a.jar          |Bonfires                      |bonfires                      |1.2.20d             |DONE      |Manifest: NOSIGNATURE
+		curios-forge-5.14.0+1.20.1.jar                    |Curios API                    |curios                        |5.14.0+1.20.1       |DONE      |Manifest: NOSIGNATURE
+		armorpointspp-forge-1.20-3.1.1.jar                |ArmorPoints++                 |armorpointspp                 |1.20-3.1.1          |DONE      |Manifest: NOSIGNATURE
+		oculus-mc1.20.1-1.7.0.jar                         |Oculus                        |oculus                        |1.7.0               |DONE      |Manifest: NOSIGNATURE
+		MyNethersDelight-1.20.1-0.1.8.jar                 |My Nether's Delight           |mynethersdelight              |1.20.1-1.7.5        |DONE      |Manifest: NOSIGNATURE
+		itemblacklist-1.20.1-1.1.5.jar                    |Item Blacklist                |itemblacklist                 |1.20.1-1.1.5        |DONE      |Manifest: NOSIGNATURE
+		Searchables-forge-1.20.1-1.0.3.jar                |Searchables                   |searchables                   |1.0.3               |DONE      |Manifest: NOSIGNATURE
+		YungsExtras-1.20-Forge-4.0.3.jar                  |YUNG's Extras                 |yungsextras                   |1.20-Forge-4.0.3    |DONE      |Manifest: NOSIGNATURE
+		ApothicAttributes-1.20.1-1.3.7.jar                |Apothic Attributes            |attributeslib                 |1.3.7               |DONE      |Manifest: NOSIGNATURE
+		noisium-forge-2.3.0+mc1.20-1.20.1.jar             |Noisium                       |noisium                       |2.3.0+mc1.20-1.20.1 |DONE      |Manifest: NOSIGNATURE
+		cumulus_menus-1.20.1-1.0.0-neoforge.jar           |Cumulus                       |cumulus_menus                 |1.20.1-1.0.0-neoforg|DONE      |Manifest: NOSIGNATURE
+		constructionwand-1.20.1-2.11.jar                  |Construction Wand             |constructionwand              |1.20.1-2.11         |DONE      |Manifest: NOSIGNATURE
+		nitrogen_internals-1.20.1-1.0.7-neoforge.jar      |Nitrogen                      |nitrogen_internals            |1.20.1-1.0.7-neoforg|DONE      |Manifest: NOSIGNATURE
+		searchonmcmod-forge-1.20.x-0.0.7.jar              |Search on MCMOD               |searchonmcmod                 |0.0.7               |DONE      |Manifest: NOSIGNATURE
+		l2library-2.5.3.jar                               |L2 Library                    |l2library                     |2.5.3               |DONE      |Manifest: NOSIGNATURE
+		illageandspillagerespillaged-1.2.8.jar            |Illage and Spillage: Respillag|illageandspillage             |1.2.8               |DONE      |Manifest: NOSIGNATURE
+		CodeChickenLib-1.20.1-4.4.0.516-universal.jar     |CodeChicken Lib               |codechickenlib                |4.4.0.516           |DONE      |Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
+		YungsBetterMineshafts-1.20-Forge-4.0.4.jar        |YUNG's Better Mineshafts      |bettermineshafts              |1.20-Forge-4.0.4    |DONE      |Manifest: NOSIGNATURE
+		EnchantingInfuser-v8.0.3-1.20.1-Forge.jar         |Enchanting Infuser            |enchantinginfuser             |8.0.3               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		YungsBetterJungleTemples-1.20-Forge-2.0.5.jar     |YUNG's Better Jungle Temples  |betterjungletemples           |1.20-Forge-2.0.5    |DONE      |Manifest: NOSIGNATURE
+		radium-mc1.20.1-0.12.4+git.26c9d8e.jar            |Radium                        |radium                        |0.12.4+git.26c9d8e  |DONE      |Manifest: NOSIGNATURE
+		mowziesmobs-1.7.3.jar                             |Mowzie's Mobs                 |mowziesmobs                   |1.7.3               |DONE      |Manifest: NOSIGNATURE
+		[祛魔编辑台] DisenchantmentEditTable-1.20-1.1.2.jar    |Disenchantment Edit Table     |editenchanting                |1.1.2               |DONE      |Manifest: NOSIGNATURE
+		l2tabs-0.3.3.jar                                  |L2 Tabs                       |l2tabs                        |0.3.3               |DONE      |Manifest: NOSIGNATURE
+		PlayerCollars-1.2.6+1.20.1-forge.jar              |Player Collars                |playercollars                 |1.2.4               |DONE      |Manifest: NOSIGNATURE
+		CustomSkinLoader_ForgeV2-14.23.jar                |CustomSkinLoader              |customskinloader              |14.23               |DONE      |Manifest: 4a:31:8b:cf:34:eb:d0:13:f3:19:39:d5:d2:b9:12:78:b5:f2:8d:91:3e:6f:8f:ed:97:48:00:69:e1:30:3a:54
+		lich-1.0.0.jar                                    |Lich Mod                      |lich                          |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		[更多背包升级] mobackup-1.0.2.jar                       |MoreBackpackUpgrades          |mobackup                      |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		The_Graveyard_3.1_(FORGE)_for_1.20.1.jar          |The Graveyard                 |graveyard                     |3.1                 |DONE      |Manifest: NOSIGNATURE
+		AttributeFix-Forge-1.20.1-21.0.4.jar              |AttributeFix                  |attributefix                  |21.0.4              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		Pehkui-3.8.2+1.20.1-forge.jar                     |Pehkui                        |pehkui                        |3.8.2+1.20.1-forge  |DONE      |Manifest: NOSIGNATURE
+		caelus-forge-3.2.0+1.20.1.jar                     |Caelus API                    |caelus                        |3.2.0+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		NaturesCompass-1.20.1-1.11.2-forge.jar            |Nature's Compass              |naturescompass                |1.20.1-1.11.2-forge |DONE      |Manifest: NOSIGNATURE
+		lightmanscurrency-1.20.1-2.2.5.1c.jar             |Lightman's Currency           |lightmanscurrency             |1.20.1-2.2.5.1c     |DONE      |Manifest: NOSIGNATURE
+		l2screentracker-0.1.4.jar                         |L2 Screen Tracker             |l2screentracker               |0.1.4               |DONE      |Manifest: NOSIGNATURE
+		midnightlib-forge-1.9.2+1.20.1.jar                |MidnightLib                   |midnightlib                   |1.9.2               |DONE      |Manifest: NOSIGNATURE
+		forge-runiclib-1.20.1-4.3.7.jar                   |RunicLib                      |runiclib                      |4.3.7               |DONE      |Manifest: NOSIGNATURE
+		BeeFix-1.20-1.0.7.jar                             |Bee Fix                       |beefix                        |1.0.7               |DONE      |Manifest: NOSIGNATURE
+		puzzlesaccessapi-forge-8.0.7.jar                  |Puzzles Access Api            |puzzlesaccessapi              |8.0.7               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		DungeonsAriseSevenSeas-1.20.x-1.0.2-forge.jar     |When Dungeons Arise: Seven Sea|dungeons_arise_seven_seas     |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		forge-1.20.1-47.4.0-universal.jar                 |Forge                         |forge                         |47.4.0              |DONE      |Manifest: 84:ce:76:e8:45:35:e4:0e:63:86:df:47:59:80:0f:67:6c:c1:5f:6e:5f:4d:b3:54:47:1a:9f:7f:ed:5e:f2:90
+		DungeonsArise-1.20.x-2.1.58-release.jar           |When Dungeons Arise           |dungeons_arise                |2.1.58-1.20.x       |DONE      |Manifest: NOSIGNATURE
+		drippyloadingscreen_forge_3.0.9_MC_1.20.1.jar     |Drippy Loading Screen         |drippyloadingscreen           |3.0.9               |DONE      |Manifest: NOSIGNATURE
+		client-1.20.1-20230612.114412-srg.jar             |Minecraft                     |minecraft                     |1.20.1              |DONE      |Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+		TansHugeTrees-1.7.0-Forge-1.20.1-BETA.jar         |Tan's Huge Trees              |tanshugetrees                 |1.7.0               |DONE      |Manifest: NOSIGNATURE
+		fabric-api-base-0.4.31+ef105b4977.jar             |Fabric API Base               |fabric_api_base               |0.4.31+ef105b4977   |DONE      |Manifest: NOSIGNATURE
+		MouseTweaks-forge-mc1.20.1-2.25.1.jar             |Mouse Tweaks                  |mousetweaks                   |2.25.1              |DONE      |Manifest: NOSIGNATURE
+		ShoulderSurfing-Forge-1.20.1-4.9.1.jar            |Shoulder Surfing Reloaded     |shouldersurfing               |1.20.1-4.9.1        |DONE      |Manifest: NOSIGNATURE
+		alltheleaks-1.1.1+1.20.1-forge.jar                |All The Leaks                 |alltheleaks                   |1.1.1+1.20.1-forge  |DONE      |Manifest: NOSIGNATURE
+		assetsprotector-1.0.0.jar                         |Assets Protector              |aes                           |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		spectrelib-forge-0.13.17+1.20.1.jar               |SpectreLib                    |spectrelib                    |0.13.17+1.20.1      |DONE      |Manifest: NOSIGNATURE
+		ChickenChunks-1.20.1-2.10.0.100-universal.jar     |ChickenChunks                 |chickenchunks                 |2.10.0.100          |DONE      |Manifest: NOSIGNATURE
+		SimpleLogin-1.20.1-1.0.2-all.jar                  |Simple Login                  |simplelogin                   |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		kffmod-4.11.0.jar                                 |Kotlin For Forge              |kotlinforforge                |4.11.0              |DONE      |Manifest: NOSIGNATURE
+		dimdungeons-194-forge-1.20.1.jar                  |Dimensional Dungeons          |dimdungeons                   |194                 |DONE      |Manifest: NOSIGNATURE
+		traveloptics-5.7.0-1.20.1.jar                     |T.O Magic 'n Extras           |traveloptics                  |5.7.0-1.20.1        |DONE      |Manifest: NOSIGNATURE
+		pipez-forge-1.20.1-1.2.26.jar                     |Pipez                         |pipez                         |1.20.1-1.2.26       |DONE      |Manifest: NOSIGNATURE
+		flywheel-forge-1.20.1-0.6.11-13.jar               |Flywheel                      |flywheel                      |0.6.11-13           |DONE      |Manifest: NOSIGNATURE
+		Xaeros_Minimap_25.0.0_Forge_1.20.jar              |Xaero's Minimap               |xaerominimap                  |25.0.0              |DONE      |Manifest: NOSIGNATURE
+		polymorph-forge-0.49.10+1.20.1.jar                |Polymorph                     |polymorph                     |0.49.10+1.20.1      |DONE      |Manifest: NOSIGNATURE
+		entityculling-forge-1.7.2-mc1.20.1.jar            |EntityCulling                 |entityculling                 |1.7.2               |DONE      |Manifest: NOSIGNATURE
+		Structory_Towers_1.20.x_v1.0.7.jar                |Structory: Towers             |structory_towers              |1.0.7               |DONE      |Manifest: NOSIGNATURE
+		appleskin-forge-mc1.20.1-2.5.1.jar                |AppleSkin                     |appleskin                     |2.5.1+mc1.20.1      |DONE      |Manifest: NOSIGNATURE
+		lootr-forge-1.20-0.7.35.90.jar                    |Lootr                         |lootr                         |0.7.35.90           |DONE      |Manifest: NOSIGNATURE
+		SkyArena-1.3.3.jar                                |Sky Arena                     |skyarena                      |1.3.3               |DONE      |Manifest: NOSIGNATURE
+		PuzzlesLib-v8.1.25-1.20.1-Forge.jar               |Puzzles Lib                   |puzzleslib                    |8.1.25              |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		mns-1.0.3-1.20-forge.jar                          |Moog's Nether Structures      |mns                           |1.0.3-1.20-forge    |DONE      |Manifest: NOSIGNATURE
+		[沉浸式奏乐] immersive_melodies-0.6.0+1.20.1-forge.jar |Immersive Melodies            |immersive_melodies            |0.6.0+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		cosmeticarmorreworked-1.20.1-v1a.jar              |CosmeticArmorReworked         |cosmeticarmorreworked         |1.20.1-v1a          |DONE      |Manifest: 5e:ed:25:99:e4:44:14:c0:dd:89:c1:a9:4c:10:b5:0d:e4:b1:52:50:45:82:13:d8:d0:32:89:67:56:57:01:53
+		0Pack2Reload-Forge-1.20.1-1.0.1.jar               |0Pack2Reload                  |opack2reload                  |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		kuma-api-forge-20.1.9-SNAPSHOT.jar                |KumaAPI                       |kuma_api                      |20.1.9-SNAPSHOT     |DONE      |Manifest: NOSIGNATURE
+		YungsBetterWitchHuts-1.20-Forge-3.0.3.jar         |YUNG's Better Witch Huts      |betterwitchhuts               |1.20-Forge-3.0.3    |DONE      |Manifest: NOSIGNATURE
+		aether-1.20.1-1.4.2-neoforge.jar                  |The Aether                    |aether                        |1.20.1-1.4.2-neoforg|DONE      |Manifest: NOSIGNATURE
+		incontrol-1.20-9.2.11.jar                         |InControl                     |incontrol                     |1.20-9.2.11         |DONE      |Manifest: NOSIGNATURE
+		great_scrollable_tooltips-15.5.0+forge.jar        |Great Scrollable Tooltips     |great_scrollable_tooltips     |15.5.0+forge        |DONE      |Manifest: NOSIGNATURE
+		Tips-Forge-1.20.1-12.1.8.jar                      |Tips                          |tipsmod                       |12.1.8              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		sophisticatedcore-1.20.1-1.3.1.1460.jar           |Sophisticated Core            |sophisticatedcore             |1.3.1.1460          |DONE      |Manifest: NOSIGNATURE
+		[网络音乐机] netmusic-1.3.0-forge+mc1.20.1.jar         |Net Music Mod                 |netmusic                      |1.3.0-forge+mc1.20.1|DONE      |Manifest: NOSIGNATURE
+		nanhealthfixer-1.20.1-0.0.1.jar                   |NaNHealthFixer                |nanhealthfixer                |1.20.1-0.0.1        |DONE      |Manifest: NOSIGNATURE
+		XaerosWorldMap_1.39.2_Forge_1.20.jar              |Xaero's World Map             |xaeroworldmap                 |1.39.2              |DONE      |Manifest: NOSIGNATURE
+		Controlling-forge-1.20.1-12.0.2.jar               |Controlling                   |controlling                   |12.0.2              |DONE      |Manifest: NOSIGNATURE
+		Prism-1.20.1-forge-1.0.5.jar                      |Prism                         |prism                         |1.0.5               |DONE      |Manifest: NOSIGNATURE
+		Placebo-1.20.1-8.6.2.jar                          |Placebo                       |placebo                       |8.6.2               |DONE      |Manifest: NOSIGNATURE
+		ocs-1.0.jar                                       |Optimization of Campfire Smoke|ocs                           |1.0                 |DONE      |Manifest: NOSIGNATURE
+		citadel-2.6.1-thefool-fix-1.20.1.jar              |Citadel                       |citadel                       |2.6.1               |DONE      |Manifest: NOSIGNATURE
+		alexsmobs-1.22.9.jar                              |Alex's Mobs                   |alexsmobs                     |1.22.9              |DONE      |Manifest: NOSIGNATURE
+		iceandfire-2.1.13-1.20.1-beta-5.jar               |Ice and Fire                  |iceandfire                    |2.1.13-1.20.1       |DONE      |Manifest: NOSIGNATURE
+		Bookshelf-Forge-1.20.1-20.2.13.jar                |Bookshelf                     |bookshelf                     |20.2.13             |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		sophisticatedbackpacks-1.20.1-3.24.20.1500.jar    |Sophisticated Backpacks       |sophisticatedbackpacks        |3.24.20.1500        |DONE      |Manifest: NOSIGNATURE
+		takesapillage-1.0.3-1.20.1.jar                    |It Takes A Pillage            |takesapillage                 |1.0.3               |DONE      |Manifest: NOSIGNATURE
+		rainbowcompound-1.20.1-1.3.4c.jar                 |Create: Rainbow Compound      |rainbowcompound               |1.3.4c              |DONE      |Manifest: NOSIGNATURE
+		bygonenether-1.3.2-1.20.x.jar                     |Bygone Nether                 |bygonenether                  |1.3.2               |DONE      |Manifest: NOSIGNATURE
+		sodiumoptionsapi-forge-1.0.8-1.20.1.jar           |Sodium Options API            |sodiumoptionsapi              |1.0.8               |DONE      |Manifest: NOSIGNATURE
+		melody_forge_1.0.3_MC_1.20.1-1.20.4.jar           |Melody                        |melody                        |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		[试验假人] dummmmmmy-1.20-2.0.9.jar                   |MmmMmmMmmmmm                  |dummmmmmy                     |1.20-2.0.9          |DONE      |Manifest: NOSIGNATURE
+		[猫猫汉堡] catburger_forge1.20.1-1.0.6_fix.jar        |CatBurger                     |catburger                     |1.0.6_fix           |DONE      |Manifest: NOSIGNATURE
+		l2damagetracker-0.4.3.jar                         |L2 Damage Tracker             |l2damagetracker               |0.4.3               |DONE      |Manifest: NOSIGNATURE
+		RuOK-1.6.1_Forge-1.20.1.jar                       |RuOK Mod                      |ruokmod                       |1.6.1               |DONE      |Manifest: NOSIGNATURE
+		twilightforest-1.20.1-4.3.2508-universal.jar      |The Twilight Forest           |twilightforest                |4.3.2508            |DONE      |Manifest: NOSIGNATURE
+		sodiumdynamiclights-forge-1.0.9-1.20.1.jar        |Sodium Dynamic Lights         |sodiumdynamiclights           |1.0.9               |DONE      |Manifest: NOSIGNATURE
+		konkrete_forge_1.8.0_MC_1.20-1.20.1.jar           |Konkrete                      |konkrete                      |1.8.0               |DONE      |Manifest: NOSIGNATURE
+		RSInfinityBooster-1.20.1-1.0+41.jar               |RSInfinityBooster             |rsinfinitybooster             |1.20.1-1.0+41       |DONE      |Manifest: NOSIGNATURE
+		refinedstorage-1.12.4.jar                         |Refined Storage               |refinedstorage                |1.12.4              |DONE      |Manifest: NOSIGNATURE
+		FarmersDelight-1.20.1-1.2.8.jar                   |Farmer's Delight              |farmersdelight                |1.20.1-1.2.8        |DONE      |Manifest: NOSIGNATURE
+		forge-dungeonsdelight-1.20.1-1.2.10.jar           |Dungeon's Delight             |dungeonsdelight               |1.2.10              |DONE      |Manifest: NOSIGNATURE
+		ends_delight-2.5.1+forge.1.20.1.jar               |End's Delight                 |ends_delight                  |2.5.1+forge.1.20.1  |DONE      |Manifest: NOSIGNATURE
+		[实体模型特性] entity_model_features_1.20.1-forge-3.0.10|Entity Model Features         |entity_model_features         |3.0.10              |DONE      |Manifest: NOSIGNATURE
+		[实体纹理特性] entity_texture_features_1.20.1-forge-7.0.|Entity Texture Features       |entity_texture_features       |7.0.8               |DONE      |Manifest: NOSIGNATURE
+		eeeabsmobs-1.20.1-0.97-Fix.jar                    |EEEAB's Mobs                  |eeeabsmobs                    |1.20.1-0.97         |DONE      |Manifest: NOSIGNATURE
+		lionfishapi-2.4-Fix.jar                           |LionfishAPI                   |lionfishapi                   |2.4-Fix             |DONE      |Manifest: NOSIGNATURE
+		gtbcs_spell_lib-1.3.0-1.20.1.jar                  |GTBC's SpellLib               |gtbcs_spell_lib               |1.3.0-1.20.1        |DONE      |Manifest: NOSIGNATURE
+		Bountiful-6.0.4+1.20.1-forge.jar                  |Bountiful                     |bountiful                     |6.0.4+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		L_Enders_Cataclysm-3.16.jar                       |cataclysm                     |cataclysm                     |3.16                |DONE      |Manifest: NOSIGNATURE
+		Patchouli-1.20.1-84.1-FORGE.jar                   |Patchouli                     |patchouli                     |1.20.1-84.1-FORGE   |DONE      |Manifest: NOSIGNATURE
+		[Forge]RevelationFix-1.20.1-3.8-all.jar           |RevelationFix                 |revelationfix                 |3.8                 |DONE      |Manifest: NOSIGNATURE
+		EndingLibrary-1.20.1-1.3.1-all.jar                |EndingLibrary                 |ending_library                |1.3.1               |DONE      |Manifest: NOSIGNATURE
+		GoetyRevelation-2.2.7.jar                         |Goety: Revelation             |goety_revelation              |2.2.7               |DONE      |Manifest: NOSIGNATURE
+		collective-1.20.1-7.87.jar                        |Collective                    |collective                    |7.87                |DONE      |Manifest: NOSIGNATURE
+		CerbonsAPI-Forge-1.20.1-1.1.0.jar                 |Cerbons API                   |cerbons_api                   |1.1.0               |DONE      |Manifest: NOSIGNATURE
+		lawofnature-0.1.1.jar                             |自然法则                          |lawofnature                   |0.1.1               |DONE      |Manifest: NOSIGNATURE
+		lostcities-1.20-7.3.5.jar                         |LostCities                    |lostcities                    |1.20-7.3.5          |DONE      |Manifest: NOSIGNATURE
+		lostsouls-1.20-4.1.0.jar                          |LostSouls                     |lostsouls                     |1.20-4.1.0          |DONE      |Manifest: NOSIGNATURE
+		ftb-ultimine-forge-2001.1.5.jar                   |FTB Ultimine                  |ftbultimine                   |2001.1.5            |DONE      |Manifest: NOSIGNATURE
+		InventoryProfilesNext-forge-1.20-1.10.11.jar      |Inventory Profiles Next       |inventoryprofilesnext         |1.10.11             |DONE      |Manifest: NOSIGNATURE
+		deeperdarker-forge-1.20.1-1.3.3.jar               |Deeper and Darker             |deeperdarker                  |1.3.3               |DONE      |Manifest: NOSIGNATURE
+		architectury-9.2.14-forge.jar                     |Architectury                  |architectury                  |9.2.14              |DONE      |Manifest: NOSIGNATURE
+		letsdo-vinery-forge-1.4.39.jar                    |[Let's Do] Vinery             |vinery                        |1.4.39              |DONE      |Manifest: NOSIGNATURE
+		bettermorph-0.0.49-1.20.1-forge.jar               |Better Morph                  |bettermorph                   |0.0.49-1.20.1       |DONE      |Manifest: NOSIGNATURE
+		ftb-library-forge-2001.2.9.jar                    |FTB Library                   |ftblibrary                    |2001.2.9            |DONE      |Manifest: NOSIGNATURE
+		ftb-teams-forge-2001.3.1.jar                      |FTB Teams                     |ftbteams                      |2001.3.1            |DONE      |Manifest: NOSIGNATURE
+		ftb-quests-forge-2001.4.13.jar                    |FTB Quests                    |ftbquests                     |2001.4.13           |DONE      |Manifest: NOSIGNATURE
+		lanserverproperties-1.11.1-forge.jar              |Lan Server Properties         |lanserverproperties           |1.11.1              |DONE      |Manifest: NOSIGNATURE
+		biomancy-forge-1.20.1-2.8.19.0.jar                |Biomancy 2                    |biomancy                      |2.8.19.0            |DONE      |Manifest: NOSIGNATURE
+		jei-1.20.1-forge-15.20.0.116.jar                  |Just Enough Items             |jei                           |15.20.0.116         |DONE      |Manifest: NOSIGNATURE
+		geckolib-forge-1.20.1-4.4.9.jar                   |GeckoLib 4                    |geckolib                      |4.4.9               |DONE      |Manifest: NOSIGNATURE
+		crittersandcompanions-forge-2.2.2.jar             |Critters and Companions       |crittersandcompanions         |2.2.2               |DONE      |Manifest: NOSIGNATURE
+		YeetusExperimentus-Forge-2.3.1-build.6+mc1.20.1.ja|Yeetus Experimentus           |yeetusexperimentus            |2.3.1-build.6+mc1.20|DONE      |Manifest: NOSIGNATURE
+		BetterAdvancements-Forge-1.20.1-0.4.2.10.jar      |Better Advancements           |betteradvancements            |0.4.2.10            |DONE      |Manifest: NOSIGNATURE
+		rhino-forge-2001.2.3-build.6.jar                  |Rhino                         |rhino                         |2001.2.3-build.6    |DONE      |Manifest: NOSIGNATURE
+		kubejs-forge-2001.6.5-build.16.jar                |KubeJS                        |kubejs                        |2001.6.5-build.16   |DONE      |Manifest: NOSIGNATURE
+		ftb-xmod-compat-forge-2.1.3.jar                   |FTB XMod Compat               |ftbxmodcompat                 |2.1.3               |DONE      |Manifest: NOSIGNATURE
+		FTBQLocalKeys-forge-1.0.0+1.20.1.jar              |FTBQLocalizationKeys          |ftbqkeys                      |1.0.0+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		trashslot-forge-1.20-15.1.0.jar                   |TrashSlot                     |trashslot                     |15.1.0              |DONE      |Manifest: NOSIGNATURE
+		treasuredistance-1.20-1.2.jar                     |Treasure Distance mod         |treasuredistance              |1.20-1.2            |DONE      |Manifest: NOSIGNATURE
+		[精妙存储] sophisticatedstorage-1.20.1-1.4.28.1526.jar|Sophisticated Storage         |sophisticatedstorage          |1.4.28.1526         |DONE      |Manifest: NOSIGNATURE
+		OctoLib-FORGE-0.4.2+1.20.1.jar                    |OctoLib                       |octolib                       |0.4.2               |DONE      |Manifest: NOSIGNATURE
+		the-conjurer-1.20.1-1.1.6.jar                     |The Conjurer                  |conjurer_illager              |1.1.6               |DONE      |Manifest: NOSIGNATURE
+		l2complements-2.5.8.jar                           |L2 Complements                |l2complements                 |2.5.8               |DONE      |Manifest: NOSIGNATURE
+		create-1.20.1-0.5.1.j.jar                         |Create                        |create                        |0.5.1.j             |DONE      |Manifest: NOSIGNATURE
+		chloride-FORGE-mc1.20.1-v1.5.5.jar                |Chloride                      |chloride                      |1.5.5               |DONE      |Manifest: NOSIGNATURE
+		waystones-forge-1.20-14.1.6.jar                   |Waystones                     |waystones                     |14.1.6              |DONE      |Manifest: NOSIGNATURE
+		TaxFreeLevels-1.4.1-forge-1.20.1.jar              |Tax Free Levels               |taxfreelevels                 |1.4.1               |DONE      |Manifest: NOSIGNATURE
+		Structory_1.20.x_v1.3.5.jar                       |Structory                     |structory                     |1.3.5               |DONE      |Manifest: NOSIGNATURE
+		gambler-1.0.0.jar                                 |Gambler                       |gambler                       |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		ItemBorders-1.20.1-forge-1.2.2.jar                |Item Borders                  |itemborders                   |1.2.2               |DONE      |Manifest: NOSIGNATURE
+		decorative_blocks-forge-1.20.1-4.1.3.jar          |Decorative Blocks             |decorative_blocks             |4.1.3               |DONE      |Manifest: NOSIGNATURE
+		YungsBetterDesertTemples-1.20-Forge-3.0.3.jar     |YUNG's Better Desert Temples  |betterdeserttemples           |1.20-Forge-3.0.3    |DONE      |Manifest: NOSIGNATURE
+		explorerscompass-edited-1.20.1-1.3.8-forge.jar    |Explorer's Compass            |explorerscompass              |1.20.1-1.3.3-forge  |DONE      |Manifest: NOSIGNATURE
+		BOMD-Forge-1.20.1-1.1.2.jar                       |Bosses of Mass Destruction    |bosses_of_mass_destruction    |1.1.2               |DONE      |Manifest: NOSIGNATURE
+		TravelersTitles-1.20-Forge-4.0.2.jar              |Traveler's Titles             |travelerstitles               |1.20-Forge-4.0.2    |DONE      |Manifest: NOSIGNATURE
+		the_fool_extension-1.0.23.jar                     |The Fool Extension            |the_fool_extension            |1.0.23              |DONE      |Manifest: NOSIGNATURE
+		meetyourfight-1.20.1-1.5.0.jar                    |Meet Your Fight               |meetyourfight                 |1.20.1-1.5.0        |DONE      |Manifest: NOSIGNATURE
+		tarotcards-1.20-1.7.10-the-fool-feature.jar       |Tarot Cards                   |tarotcards                    |1.20-1.7.10-the-fool|DONE      |Manifest: NOSIGNATURE
+		craftingtweaks-forge-1.20.1-18.2.5.jar            |CraftingTweaks                |craftingtweaks                |18.2.5              |DONE      |Manifest: NOSIGNATURE
+		alexscaves-2.0.2.jar                              |Alex's Caves                  |alexscaves                    |2.0.2               |DONE      |Manifest: NOSIGNATURE
+		simplyswords-forge-1.56.0-1.20.1.jar              |Simply Swords                 |simplyswords                  |1.56.0-1.20.1       |DONE      |Manifest: NOSIGNATURE
+		libIPN-forge-1.20-4.0.2.jar                       |libIPN                        |libipn                        |4.0.2               |DONE      |Manifest: NOSIGNATURE
+		EnchantmentDescriptions-Forge-1.20.1-17.1.19.jar  |EnchantmentDescriptions       |enchdesc                      |17.1.19             |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		radiantgear-forge-2.2.0+1.20.1.jar                |Radiant Gear                  |radiantgear                   |2.2.0+1.20.1        |DONE      |Manifest: NOSIGNATURE
+		moonlight-1.20-2.16.28-forge.jar                  |Moonlight Library             |moonlight                     |1.20-2.16.28        |DONE      |Manifest: NOSIGNATURE
+		mixinsquared-forge-0.3.6-beta.1.jar               |MixinSquared                  |mixinsquared                  |0.3.6-beta.1        |DONE      |Manifest: NOSIGNATURE
+		visual_keybinder-1.20.1 - 0.1.7.jar               |Raw's Visual Keybinder        |visual_keybinder              |1.20.1 - 0.1.7      |DONE      |Manifest: NOSIGNATURE
+		Retraining-forge-1.20.1-1.3.1.jar                 |Retraining                    |retraining                    |1.3.1               |DONE      |Manifest: NOSIGNATURE
+		Jade-1.20.1-Forge-11.12.2.jar                     |Jade                          |jade                          |11.12.2+forge       |DONE      |Manifest: NOSIGNATURE
+		reds-more-structures-1.0.8-common.jar             |Red’s More Structures         |mr_reds_morestructures        |1.0.8               |DONE      |Manifest: NOSIGNATURE
+		immortalers_delight-1.20.1-forge-1.1.6.jar        |ImmortalersDelight            |immortalers_delight           |1.20.1-forge-1.1.6  |DONE      |Manifest: NOSIGNATURE
+		Iceberg-1.20.1-forge-1.1.25.jar                   |Iceberg                       |iceberg                       |1.1.25              |DONE      |Manifest: NOSIGNATURE
+		bbsmc_ad-1.0-1.20.1-forge.jar                     |bbsmc_ad                      |bbsmc_ad                      |1.0                 |DONE      |Manifest: NOSIGNATURE
+		LegendaryTooltips-1.20.1-forge-1.4.5.jar          |Legendary Tooltips            |legendarytooltips             |1.4.5               |DONE      |Manifest: NOSIGNATURE
+		mes-1.3.4-1.20-forge.jar                          |Moog's End Structures         |mes                           |1.3.4-1.20-forge    |DONE      |Manifest: NOSIGNATURE
+		irons_spellbooks-1.20.1-3.4.0.11.jar              |Iron's Spells 'n Spellbooks   |irons_spellbooks              |1.20.1-3.4.0.11     |DONE      |Manifest: NOSIGNATURE
+		ageofmythology-0.2.1-all.jar                      |The Fool                      |ageofmythology                |0.2.1               |DONE      |Manifest: NOSIGNATURE
+		jecharacters-1.20.1-forge-4.5.11.jar              |Just Enough Characters        |jecharacters                  |4.5.11              |DONE      |Manifest: NOSIGNATURE
+		fancymenu_forge_3.3.2_MC_1.20.1.jar               |FancyMenu                     |fancymenu                     |3.3.2               |DONE      |Manifest: NOSIGNATURE
+		lios_overhauled_villages-1.18.2-1.21-v0.0.5.jar   |Lio's Overhauled Villages     |lios_overhauled_villages      |1.18.2-1.21-v0.0.5  |DONE      |Manifest: NOSIGNATURE
+		mvs-4.1.4-1.20-forge.jar                          |Moog's Voyager Structures     |mvs                           |4.1.4-1.20-forge    |DONE      |Manifest: NOSIGNATURE
+		alexsdelight-1.5.jar                              |Alex's Delight                |alexsdelight                  |1.5                 |DONE      |Manifest: NOSIGNATURE
+		ferritecore-6.0.1-forge.jar                       |Ferrite Core                  |ferritecore                   |6.0.1               |DONE      |Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
+		async-locator-forge-1.20-1.3.0.jar                |Async Locator                 |asynclocator                  |1.3.0               |DONE      |Manifest: NOSIGNATURE
+		l2itemselector-0.1.9.jar                          |L2 Item Selector              |l2itemselector                |0.1.9               |DONE      |Manifest: NOSIGNATURE
+		refinedstorageaddons-0.10.0.jar                   |Refined Storage Addons        |refinedstorageaddons          |0.10.0              |DONE      |Manifest: NOSIGNATURE
+		expandability-9.0.4.jar                           |ExpandAbility                 |expandability                 |9.0.4               |DONE      |Manifest: NOSIGNATURE
+		MobLassos-v8.0.1-1.20.1-Forge.jar                 |Mob Lassos                    |moblassos                     |8.0.1               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		OpenLoader-Forge-1.20.1-19.0.4.jar                |OpenLoader                    |openloader                    |19.0.4              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+	Crash Report UUID: ed6e96f8-b3ec-4622-856a-5eea92ab416f
 	FML: 47.4
 	Forge: net.minecraftforge:47.4.0
-	Flywheel Backend: Uninitialized
+	Flywheel Backend: GL33 Instanced Arrays
+	AllTheLeaks: 
+		Events:
+		Explicit GC Last Run: 50ms ago
+		Leaking objects:

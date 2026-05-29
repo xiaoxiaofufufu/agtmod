@@ -1,47 +1,6 @@
 {
-  "parent": "minecraft:block/block",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "particle": "minecraft:block/stone",
-    "base": "minecraft:block/polished_andesite",
-    "pillar": "minecraft:block/quartz_block_side",
-    "top": "minecraft:block/quartz_block_top"
-  },
-  "elements": [
-    {
-      "from": [2, 0, 2],
-      "to": [14, 4, 14],
-      "faces": {
-        "north": {"uv": [2, 12, 14, 16], "texture": "#base"},
-        "east": {"uv": [2, 12, 14, 16], "texture": "#base"},
-        "south": {"uv": [2, 12, 14, 16], "texture": "#base"},
-        "west": {"uv": [2, 12, 14, 16], "texture": "#base"},
-        "up": {"uv": [2, 2, 14, 14], "texture": "#base"},
-        "down": {"uv": [2, 2, 14, 14], "texture": "#base"}
-      }
-    },
-    {
-      "from": [4, 4, 4],
-      "to": [12, 8, 12],
-      "faces": {
-        "north": {"uv": [4, 8, 12, 12], "texture": "#pillar"},
-        "east": {"uv": [4, 8, 12, 12], "texture": "#pillar"},
-        "south": {"uv": [4, 8, 12, 12], "texture": "#pillar"},
-        "west": {"uv": [4, 8, 12, 12], "texture": "#pillar"},
-        "up": {"uv": [4, 4, 12, 12], "texture": "#pillar"},
-        "down": {"uv": [4, 4, 12, 12], "texture": "#pillar"}
-      }
-    },
-    {
-      "from": [5, 8, 5],
-      "to": [11, 14, 11],
-      "faces": {
-        "north": {"uv": [5, 2, 11, 8], "texture": "#top"},
-        "east": {"uv": [5, 2, 11, 8], "texture": "#top"},
-        "south": {"uv": [5, 2, 11, 8], "texture": "#top"},
-        "west": {"uv": [5, 2, 11, 8], "texture": "#top"},
-        "up": {"uv": [5, 5, 11, 11], "texture": "#top"},
-        "down": {"uv": [5, 5, 11, 11], "texture": "#top"}
-      }
-    }
-  ]
+    "all": "minecraft:block/polished_andesite"
+  }
 }

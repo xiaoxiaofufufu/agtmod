@@ -26,9 +26,7 @@ import org.jetbrains.annotations.Nullable;
 public class TheoremPedestalBlock extends BaseEntityBlock {
 
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(2, 0, 2, 14, 4, 14),
-            Block.box(4, 4, 4, 12, 8, 12),
-            Block.box(5, 8, 5, 11, 14, 11)
+            Block.box(0, 0, 0, 16, 16, 16)
     );
 
     public TheoremPedestalBlock() {
