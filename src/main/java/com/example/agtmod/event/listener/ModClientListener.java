@@ -2,6 +2,7 @@ package com.example.agtmod.event.listener;
 
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.client.dimension.StarFlatDimensionEffects;
+import com.example.agtmod.client.model.ColoredRaysLoader;
 import com.example.agtmod.client.model.CosmicModelLoader;
 import com.example.agtmod.client.shader.CosmicBeamShader;
 import com.example.agtmod.client.shader.CosmicShaders;
@@ -36,5 +37,6 @@ public final class ModClientListener {
     @SubscribeEvent
     public static void registerLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register("cosmic", CosmicModelLoader.INSTANCE);
+        event.register("colored_rays", ColoredRaysLoader.INSTANCE);
     }
 }

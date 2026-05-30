@@ -1,4 +1,8 @@
 {
+  "loader": "agtmod:colored_rays",
+  "ray_count": 8,
+  "ray_length": 0.5,
+  "rotation_speed": 30.0,
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "agtmod:item/geometry_locket"
