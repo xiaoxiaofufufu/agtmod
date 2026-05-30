@@ -96,13 +96,15 @@ public final class ToolTipRenderer {
         int lineY = y;
         for (int i = 0; i < components.size(); ++i) {
             ClientTooltipComponent component = components.get(i);
+            int drawX = (i == 0) ? x + (width - component.getWidth(font)) / 2 : x;
             CustomLineSpec spec = customLineSpecs.get(i);
             if (spec != null) {
-                renderCustomLine(graphics, font, x, lineY, i, spec, now);
+                renderCustomLine(graphics, font, drawX, lineY, i, spec, now);
             } else {
                 int drawY = lineY;
+                int finalDrawX = drawX;
                 CustomDynamicFont.runWithExplicitColors(() ->
-                        component.renderText(font, x, drawY, graphics.pose().last().pose(), graphics.bufferSource())
+                        component.renderText(font, finalDrawX, drawY, graphics.pose().last().pose(), graphics.bufferSource())
                 );
             }
             lineY += component.getHeight() + (i == 0 ? 2 : 0);
