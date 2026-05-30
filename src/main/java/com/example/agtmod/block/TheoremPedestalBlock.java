@@ -26,14 +26,15 @@ import org.jetbrains.annotations.Nullable;
 public class TheoremPedestalBlock extends BaseEntityBlock {
 
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(0, 0, 0, 16, 16, 16)
+            Block.box(1, 0, 1, 15, 3, 15),
+            Block.box(4, 3, 4, 12, 11, 12),
+            Block.box(0, 11, 0, 16, 16, 16)
     );
 
     public TheoremPedestalBlock() {
         super(Properties.of()
                 .mapColor(MapColor.STONE)
                 .strength(2.0F, 6.0F)
-                .noOcclusion()
                 .requiresCorrectToolForDrops());
     }
 
@@ -44,7 +45,7 @@ public class TheoremPedestalBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+        return RenderShape.MODEL;
     }
 
     @Override
