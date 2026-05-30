@@ -35,7 +35,8 @@ public class TheoremPedestalBlock extends BaseEntityBlock {
         super(Properties.of()
                 .mapColor(MapColor.STONE)
                 .strength(2.0F, 6.0F)
-                .requiresCorrectToolForDrops());
+                .requiresCorrectToolForDrops()
+                .noOcclusion());
     }
 
     @Override

@@ -1,9 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "translucent",
   "textures": {
-    "side": "minecraft:block/polished_andesite",
-    "top": "minecraft:block/polished_andesite",
-    "particle": "minecraft:block/polished_andesite"
+    "side": "minecraft:block/glass",
+    "top": "minecraft:block/glass",
+    "particle": "minecraft:block/glass"
   },
   "elements": [
     {
@@ -35,7 +36,7 @@
       "to": [16, 16, 16],
       "faces": {
         "down":  { "uv": [0, 0, 16, 16], "texture": "#side" },
-        "up":    { "uv": [0, 0, 16, 5], "texture": "#top", "cullface": "up" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top", "cullface": "up" },
         "north": { "uv": [0, 11, 16, 16], "texture": "#side", "cullface": "north" },
         "south": { "uv": [0, 11, 16, 16], "texture": "#side", "cullface": "south" },
         "west":  { "uv": [0, 11, 16, 16], "texture": "#side", "cullface": "west" },

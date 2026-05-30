@@ -1,7 +1,10 @@
 package com.example.agtmod.ability;
 
 import com.example.agtmod.ExampleMod;
+import com.example.agtmod.attribute.ModAttributes;
+import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
+import com.example.agtmod.damage.damagesource.ModDamageSource;
 import com.example.agtmod.event.listener.ForgeEventListener;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.pedestal.PedestalRayHandler;
@@ -9,10 +12,12 @@ import com.example.agtmod.particle.ModParticles;
 import com.kurome.ageofmythology.model.Ability;
 import com.kurome.ageofmythology.model.MorphData;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -105,7 +110,10 @@ public class MathAbilityConfig {
                         ModNetwork.broadcastMathRay(serverPlayer, start, result.end());
                         level.playSound((Entity) null,serverPlayer.blockPosition(), SoundRegistry.ELDRITCH_BLAST.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
                         if (result.hitEntity() instanceof LivingEntity target && target.isAlive()) {
-                            TrueDamageService.applyDirectFromAttacker(target, 8.0D, serverPlayer);
+                            double math_damage = player.getAttributeValue(ModAttributes.MATH_DAMAGE.get());
+                            target.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE,player),(float) math_damage);
+                            double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
+                            TrueDamageService.applyDirectFromAttacker(target, math_real_damage, serverPlayer);
                         }
                         if (result.hitBlock() != null && result.hitEntity() == null) {
                             PedestalRayHandler.onRayHitBlock(serverPlayer, result.hitBlock());
