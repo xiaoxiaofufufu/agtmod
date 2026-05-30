@@ -32,14 +32,31 @@ public class ExampleMod {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final RegistryObject<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("agt_tab", () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> AgtModItems.MATHMETICAL.get().getDefaultInstance())
+            .icon(() -> AgtModItems.GEOMETRY_LOCKET.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
+                output.accept(AgtModItems.ELEMENTARY_MATHEMATICS.get());
                 output.accept(AgtModItems.MATHMETICAL.get());
-                output.accept(AgtModItems.GEOMETRY_FOOT_CHARM.get());
+                output.accept(AgtModItems.NINE_CHAPTERS.get());
+                output.accept(AgtModItems.ELEMENTS_OF_GEOMETRY.get());
+                output.accept(AgtModItems.SET_THEORY.get());
+                output.accept(AgtModItems.NUMBER_THEORY.get());
+                output.accept(AgtModItems.STATISTICS_CALCULUS.get());
+                output.accept(AgtModItems.ANALYTIC_GEOMETRY.get());
+                output.accept(AgtModItems.DISCRETE_MATHEMATICS.get());
+                output.accept(AgtModItems.MATHEMATICAL_LOGIC.get());
+                output.accept(AgtModItems.TOPOLOGY_FUNDAMENTALS.get());
+                output.accept(AgtModItems.DIFFERENTIAL_GEOMETRY.get());
+                output.accept(AgtModItems.FUNCTIONAL_ANALYSIS.get());
+                output.accept(AgtModItems.RULER.get());
+                output.accept(AgtModItems.PEN.get());
+                output.accept(AgtModItems.InfinitySwordItem.get());
+                output.accept(AgtModItems.MATHNOTE.get());
+                output.accept(AgtModItems.GEOMETRY_LOCKET.get());
+                output.accept(AgtModItems.MEMORY_TOAST.get());
                 output.accept(AgtModItems.DRAFT_PAPER.get());
-                output.accept(AgtModItems.IMAGINARY_CORE.get());
                 output.accept(AgtModItems.THEOREM_PROVER.get());
                 output.accept(AgtModItems.THEOREM_PEDESTAL_ITEM.get());
+                output.accept(AgtModItems.IMAGINARY_CORE.get());
             })
             .build());
 
@@ -78,7 +95,7 @@ public class ExampleMod {
         event.enqueueWork(() -> {
             ModNetwork.register();
             StarFlatDimensionEntry.bootstrap();
-            CuriosApi.registerCurio(AgtModItems.GEOMETRY_FOOT_CHARM.get(), (ICurioItem) AgtModItems.GEOMETRY_FOOT_CHARM.get());
+            CuriosApi.registerCurio(AgtModItems.GEOMETRY_LOCKET.get(), (ICurioItem) AgtModItems.GEOMETRY_LOCKET.get());
             AgentAttacher.attach();
         });
     }

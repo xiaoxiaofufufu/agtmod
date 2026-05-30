@@ -1,6 +1,6 @@
 package com.example.agtmod.item;
 
-import com.example.agtmod.item.curio.GeometryFootCharmItem;
+import com.example.agtmod.item.curio.GeometryLocketItem;
 import com.example.agtmod.item.dimension.ImaginaryCoreItem;
 import com.example.agtmod.item.math.TestItem;
 import com.example.agtmod.item.weapon.Pen;
@@ -28,7 +28,7 @@ public class AgtModItems {
     public static RegistryObject<Item> InfinitySwordItem;
     public static RegistryObject<Item> RULER;
     public static RegistryObject<Item> MATHNOTE;
-    public static RegistryObject<Item> GEOMETRY_FOOT_CHARM;
+    public static RegistryObject<Item> GEOMETRY_LOCKET;
     public static RegistryObject<Item> DRAFT_PAPER;
     public static RegistryObject<Item> IMAGINARY_CORE;
 
@@ -83,7 +83,7 @@ public class AgtModItems {
         InfinitySwordItem = MODITEMS.register("infinity_sword", com.example.agtmod.item.math.InfinitySwordItem::new);
         RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
-        GEOMETRY_FOOT_CHARM = MODITEMS.register("geometry_foot_charm", () -> new GeometryFootCharmItem(new Item.Properties()));
+        GEOMETRY_LOCKET = MODITEMS.register("geometry_locket", () -> new GeometryLocketItem(new Item.Properties()));
         DRAFT_PAPER = MODITEMS.register("draft_paper", () -> new Item(new Item.Properties()));
         IMAGINARY_CORE = MODITEMS.register(
                 "imaginary_core",

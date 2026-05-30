@@ -36,7 +36,7 @@ public final class MathematicianDraftPaperTradeOffers {
             case PARAGON -> List.of(
                     new TradeOffer(58, paragonMathBook()),
                     new TradeOffer(105, new ItemStack(AgtModItems.RULER.get(), 1)),
-                    new TradeOffer(120, new ItemStack(AgtModItems.GEOMETRY_FOOT_CHARM.get(), 1)));
+                    new TradeOffer(120, new ItemStack(AgtModItems.GEOMETRY_LOCKET.get(), 1)));
         };
     }
 

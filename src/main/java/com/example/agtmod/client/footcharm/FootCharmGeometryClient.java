@@ -98,7 +98,7 @@ public final class FootCharmGeometryClient {
     @SuppressWarnings("removal")
     private static boolean isFootCharmEquipped(Player player) {
         return CuriosApi.getCuriosHelper()
-                .findEquippedCurio(AgtModItems.GEOMETRY_FOOT_CHARM.get(), player)
+                .findEquippedCurio(AgtModItems.GEOMETRY_LOCKET.get(), player)
                 .isPresent();
     }
 
