@@ -57,6 +57,8 @@ public class ColoredRaysBakedModel implements BakedModel {
         }
 
         if(transformType == ItemDisplayContext.GUI || transformType == ItemDisplayContext.FIXED) {
+            pStack.pushPose();
+            pStack.translate(0.0D, 0.0D, -0.5D);
             float angle = (System.currentTimeMillis() % 100000) * rotationSpeed / 1000.0f;
             VertexConsumer vc = source.getBuffer(RAY_RENDER_TYPE);
             Matrix4f mat = pStack.last().pose();
@@ -64,11 +66,11 @@ public class ColoredRaysBakedModel implements BakedModel {
             float cx = 0.5f;
             float cy = 0.5f;
             float innerR = 0.08f;
-            float outerR = 0.7f;
+            float outerR = 1.0f;
             float innerHalfW = 0.06f;
-            float outerHalfW = 0.3f;
+            float outerHalfW = 0.20f;
             float z = 0.0f;
-            int innerAlpha = 220;
+            int innerAlpha = 180;
             int outerAlpha = 10;
 
             for (int i = 0; i < rayCount; i++) {
@@ -92,15 +94,16 @@ public class ColoredRaysBakedModel implements BakedModel {
                 float y3 = cy + sin * outerR + outPy;
 
 
-                int r = 0xa6;
-                int g = 0xaa;
-                int b = 0xff;
+                int r = 0x56;
+                int g = 0x58;
+                int b = 0x84;
 
                 vertex(vc, mat, x0, y0, z, r, g, b, innerAlpha);
                 vertex(vc, mat, x1, y1, z, r, g, b, innerAlpha);
                 vertex(vc, mat, x2, y2, z, r, g, b, outerAlpha);
                 vertex(vc, mat, x3, y3, z, r, g, b, outerAlpha);
             }
+            pStack.popPose();
         }
     }
 
