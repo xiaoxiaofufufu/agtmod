@@ -38,12 +38,15 @@ public class Mathmetical extends AOMRelicItem implements IsolatedTooltipTarget {
         if (Screen.hasShiftDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("25点")}));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("10%")}));
-            pTooltipComponents.add(Component.literal(""));
-            pTooltipComponents.add(Component.literal(""));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint"));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension"));
+//            pTooltipComponents.add(Component.literal(""));
+//            pTooltipComponents.add(Component.literal(""));
+//            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint"));
+//            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension"));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathmetical").withStyle(ChatFormatting.LIGHT_PURPLE));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathmetical1").withStyle(ChatFormatting.LIGHT_PURPLE));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathmetical2").withStyle(ChatFormatting.LIGHT_PURPLE));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathmetical3").withStyle(ChatFormatting.LIGHT_PURPLE));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

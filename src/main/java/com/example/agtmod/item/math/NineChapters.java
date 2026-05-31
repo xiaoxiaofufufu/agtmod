@@ -35,6 +35,8 @@ public class NineChapters extends AOMRelicItem implements IsolatedTooltipTarget 
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("40点")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.nine_chapters"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.nine_chapters1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.nine_chapters2"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

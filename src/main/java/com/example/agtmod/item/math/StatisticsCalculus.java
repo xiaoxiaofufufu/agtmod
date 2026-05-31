@@ -38,6 +38,7 @@ public class StatisticsCalculus extends AOMRelicItem implements IsolatedTooltipT
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("10%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.statistics_calculus"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.statistics_calculus1"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

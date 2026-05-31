@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 
 public class SetTheory extends AOMRelicItem implements IsolatedTooltipTarget {
     public SetTheory(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll()
+        super(properties.rarity(Rarity.UNCOMMON), props.clearAll()
                 .add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.SET_THEORY.getSkullType(), 50, AttributeModifier.Operation.ADDITION))
                 .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.SET_THEORY.getSkullType(), 0.4, AttributeModifier.Operation.ADDITION)));
     }
@@ -37,6 +37,9 @@ public class SetTheory extends AOMRelicItem implements IsolatedTooltipTarget {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("40%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.set_theory"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.set_theory1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.set_theory2"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.set_theory3"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

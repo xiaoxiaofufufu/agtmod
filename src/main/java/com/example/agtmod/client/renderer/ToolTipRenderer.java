@@ -107,7 +107,7 @@ public final class ToolTipRenderer {
                         component.renderText(font, finalDrawX, drawY, graphics.pose().last().pose(), graphics.bufferSource())
                 );
             }
-            lineY += component.getHeight() + (i == 0 ? 2 : 0);
+            lineY += component.getHeight();
         }
         lineY = y;
         for (int i = 0; i < components.size(); ++i) {

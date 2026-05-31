@@ -41,6 +41,8 @@ public class AnalyticGeometry extends AOMRelicItem implements IsolatedTooltipTar
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("80%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.analytic_geometry"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.analytic_geometry1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.analytic_geometry2"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

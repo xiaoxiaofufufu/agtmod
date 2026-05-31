@@ -83,7 +83,7 @@ public class AgtModItems {
         InfinitySwordItem = MODITEMS.register("infinity_sword", com.example.agtmod.item.math.InfinitySwordItem::new);
         RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
-        GEOMETRY_LOCKET = MODITEMS.register("geometry_locket", () -> new GeometryLocketItem(new Item.Properties()));
+        GEOMETRY_LOCKET = MODITEMS.register("geometry_locket", () -> new GeometryLocketItem(new Item.Properties().stacksTo(1)));
         DRAFT_PAPER = MODITEMS.register("draft_paper", () -> new Item(new Item.Properties()));
         IMAGINARY_CORE = MODITEMS.register(
                 "imaginary_core",

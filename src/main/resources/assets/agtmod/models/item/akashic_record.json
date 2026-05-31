@@ -36,13 +36,36 @@
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"translation": [0, -17, 2]
+			"translation": [0.5, -11.75, 2]
 		},
 		"thirdperson_lefthand": {
-			"translation": [0, -17, 2]
+			"translation": [0.25, -11.75, 2]
 		},
 		"firstperson_righthand": {
-			"translation": [0, 1.25, 0]
+			"translation": [0.5, -9.25, 0]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, -9.25, 0]
+		},
+		"ground": {
+			"translation": [0, -28, 0],
+			"scale": [2, 2, 2]
+		},
+		"gui": {
+			"rotation": [28, 55, 3],
+			"translation": [1.75, -44.75, -0.75],
+			"scale": [4, 4, 4]
+		},
+		"head": {
+			"translation": [0, -5, 0]
+		},
+		"fixed": {
+			"translation": [0.5, -25.25, -1.5],
+			"scale": [2, 2, 2]
+		},
+		"on_shelf": {
+			"translation": [1.25, -0.75, 9.75],
+			"scale": [2, 2, 2]
 		}
 	},
 	"groups": [

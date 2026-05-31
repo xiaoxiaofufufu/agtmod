@@ -44,6 +44,8 @@ public class DifferentialGeometry extends AOMRelicItem implements IsolatedToolti
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("150%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.differential_geometry"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.differential_geometry1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.differential_geometry2"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 
 public class DiscreteMathematics extends AOMRelicItem implements IsolatedTooltipTarget {
     public DiscreteMathematics(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll()
+        super(properties.rarity(Rarity.UNCOMMON), props.clearAll()
                 .add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.DISCRETE_MATHEMATICS.getSkullType(), 40, AttributeModifier.Operation.ADDITION))
                 .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.DISCRETE_MATHEMATICS.getSkullType(), 0.55, AttributeModifier.Operation.ADDITION)));
 
@@ -38,6 +38,8 @@ public class DiscreteMathematics extends AOMRelicItem implements IsolatedTooltip
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("55%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.discrete_mathematics"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.discrete_mathematics1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.discrete_mathematics2"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

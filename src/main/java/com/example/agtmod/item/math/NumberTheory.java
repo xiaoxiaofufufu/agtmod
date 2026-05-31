@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 
 public class NumberTheory extends AOMRelicItem implements IsolatedTooltipTarget {
     public NumberTheory(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll()
+        super(properties.rarity(Rarity.UNCOMMON), props.clearAll()
                 .add(AgtModItemsConfig.getKnowledgePointModifier(MobVariant.NUMBER_THEORY.getSkullType(), 80, AttributeModifier.Operation.ADDITION))
                 .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.NUMBER_THEORY.getSkullType(), 0.2, AttributeModifier.Operation.ADDITION)));
 
@@ -38,6 +38,7 @@ public class NumberTheory extends AOMRelicItem implements IsolatedTooltipTarget 
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("20%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.number_theory"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.number_theory1"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

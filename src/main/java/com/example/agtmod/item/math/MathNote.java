@@ -57,6 +57,10 @@ public class MathNote extends AOMRelicItem implements IsolatedTooltipTarget  {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("66%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote2"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote3"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathnote4"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

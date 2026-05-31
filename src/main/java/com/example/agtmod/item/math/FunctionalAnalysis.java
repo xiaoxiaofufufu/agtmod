@@ -39,6 +39,9 @@ public class FunctionalAnalysis extends AOMRelicItem implements IsolatedTooltipT
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("5%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.functional_analysis"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.functional_analysis1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.functional_analysis2"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.functional_analysis3"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

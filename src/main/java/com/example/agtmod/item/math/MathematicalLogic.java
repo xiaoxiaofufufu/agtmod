@@ -31,7 +31,7 @@ import java.util.function.Consumer;
 
 public class MathematicalLogic extends AOMRelicItem implements IsolatedTooltipTarget {
     public MathematicalLogic(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll()
+        super(properties.rarity(Rarity.UNCOMMON), props.clearAll()
                 .add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.MATHEMATICAL_LOGIC.getSkullType(), 0.6, AttributeModifier.Operation.ADDITION)));
     }
 
@@ -42,6 +42,7 @@ public class MathematicalLogic extends AOMRelicItem implements IsolatedTooltipTa
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("60%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathematical_logic"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.mathematical_logic1"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

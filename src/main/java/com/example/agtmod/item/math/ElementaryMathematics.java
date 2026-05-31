@@ -37,6 +37,9 @@ public class ElementaryMathematics extends AOMRelicItem implements IsolatedToolt
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("20点")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elementary_mathematics"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elementary_mathematics1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elementary_mathematics2"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elementary_mathematics3"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

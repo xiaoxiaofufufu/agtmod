@@ -34,11 +34,14 @@ public class Ruler extends AOMRelicItem implements IsolatedTooltipTarget {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         if (Screen.hasShiftDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler", new Object[]{Component.translatable("15%")}));
-            pTooltipComponents.add(Component.literal(""));
-            pTooltipComponents.add(Component.literal(""));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry"));
+//            pTooltipComponents.add(Component.literal(""));
+//            pTooltipComponents.add(Component.literal(""));
+//            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry"));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.ruler"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.ruler1"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.ruler2"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.ruler3"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

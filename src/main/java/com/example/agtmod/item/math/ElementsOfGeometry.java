@@ -38,6 +38,7 @@ public class ElementsOfGeometry extends AOMRelicItem implements IsolatedTooltipT
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("50%")}));
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elements_of_geometry"));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.elements_of_geometry1"));
         } else {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.common1"));

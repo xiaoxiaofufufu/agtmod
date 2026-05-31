@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,7 @@ public class ImaginaryCoreItem extends Item {
     public static final int CANCEL_COOLDOWN_TICKS = 100;
 
     public ImaginaryCoreItem(Properties properties) {
-        super(properties);
+        super(properties.rarity(Rarity.EPIC));
     }
 
     @Override
