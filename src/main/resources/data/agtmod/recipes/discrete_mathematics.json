@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CRT",
+    "ASA",
+    "AAA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "R": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "T": {
+      "item": "minecraft:repeater"
+    },
+    "A": {
+      "item": "twilightforest:carminite"
+    },
+    "S": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "result": {
+    "item": "agtmod:discrete_mathematics",
+    "count": 1
+  }
+}

@@ -24,15 +24,20 @@ public final class MathematicianDraftPaperTradeOffers {
             case STUDENT -> List.of(
                     new TradeOffer(14, new ItemStack(Items.LAPIS_LAZULI, 16)),
                     new TradeOffer(42, new ItemStack(Items.EXPERIENCE_BOTTLE, 4)),
-                    new TradeOffer(72, new ItemStack(Items.IRON_INGOT, 8)));
+                    new TradeOffer(72, new ItemStack(Items.IRON_INGOT, 8)),
+                    new TradeOffer(12,new ItemStack(AgtModItems.MATHEMATICAL_LOGIC.get())));
             case SCHOLAR -> List.of(
                     new TradeOffer(26, new ItemStack(Items.EXPERIENCE_BOTTLE, 8)),
                     new TradeOffer(56, new ItemStack(Items.GOLD_INGOT, 8)),
-                    new TradeOffer(92, new ItemStack(Items.DIAMOND, 2)));
+                    new TradeOffer(92, new ItemStack(Items.DIAMOND, 2)),
+                    new TradeOffer(30,new ItemStack(AgtModItems.MATHNOTE.get()))
+            );
             case LAUREATE -> List.of(
                     new TradeOffer(44, new ItemStack(Items.EMERALD, 8)),
                     new TradeOffer(84, new ItemStack(Items.EMERALD, 16)),
-                    new TradeOffer(125, new ItemStack(Items.ENCHANTED_BOOK)));
+                    new TradeOffer(125, new ItemStack(Items.ENCHANTED_BOOK)),
+                    new TradeOffer(60,new ItemStack(AgtModItems.DIFFERENTIAL_GEOMETRY.get()))
+            );
             case PARAGON -> List.of(
                     new TradeOffer(58, paragonMathBook()),
                     new TradeOffer(105, new ItemStack(AgtModItems.RULER.get(), 1)),

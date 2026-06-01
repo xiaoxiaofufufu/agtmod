@@ -22,7 +22,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = ExampleMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PedestalRayHandler {
 
-    private static final int MAX_CHAIN_LENGTH = 8;
+    private static final int MAX_CHAIN_LENGTH = 9;
     private static final List<PendingCraft> PENDING = Collections.synchronizedList(new ArrayList<>());
 
     private record PendingCraft(int triggerTick, ServerLevel level,

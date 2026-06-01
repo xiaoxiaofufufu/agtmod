@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABC",
+    " D "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:map"
+    },
+    "B": {
+      "item": "twilightforest:magic_map"
+    },
+    "C": {
+      "item": "twilightforest:maze_map"
+    },
+    "D": {
+      "item": "twilightforest:ore_map"
+    }
+  },
+  "result": {
+    "item": "agtmod:set_theory",
+    "count": 1
+  }
+}

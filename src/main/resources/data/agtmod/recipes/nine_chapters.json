@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BDP",
+    "BIP",
+    "BDP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "D": {
+      "item": "agtmod:draft_paper"
+    },
+    "P": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    }
+  },
+  "result": {
+    "item": "agtmod:nine_chapters",
+    "count": 1
+  }
+}

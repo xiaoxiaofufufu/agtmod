@@ -35,15 +35,21 @@ public final class MathRayTrace {
                 ? maxDistance * maxDistance
                 : eye.distanceToSqr(blockHit.getLocation());
 
-        AABB box = new AABB(eye, reachEnd).inflate(1.0D);
-        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(
-                player,
-                eye,
-                reachEnd,
-                box,
-                e -> e != player && e.isPickable() && !e.isSpectator(),
-                blockDistSq
-        );
+        AABB entitySearchBox = new AABB(eye, reachEnd).inflate(16.0D);
+        EntityHitResult entityHit = null;
+        double closestDistSq = blockDistSq;
+        for (Entity candidate : level.getEntities(player, entitySearchBox,
+                e -> e != player && !e.isSpectator())) {
+            AABB expanded = candidate.getBoundingBox().inflate(0.3F);
+            Optional<Vec3> optional = expanded.clip(eye, reachEnd);
+            if (optional.isPresent()) {
+                double distSq = eye.distanceToSqr(optional.get());
+                if (distSq < closestDistSq) {
+                    closestDistSq = distSq;
+                    entityHit = new EntityHitResult(candidate, optional.get());
+                }
+            }
+        }
 
         if (entityHit != null) {
             Vec3 ep = entityHit.getLocation();
