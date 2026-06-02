@@ -3,6 +3,7 @@ package com.example.agtmod.client.event;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.client.font.CustomDynamicFont;
 import com.example.agtmod.client.renderer.ToolTipRenderer;
+import com.example.agtmod.client.tooltip.ColdRainbowNamed;
 import com.example.agtmod.client.tooltip.IsolatedTooltipTarget;
 import com.example.agtmod.client.tooltip.TooltipPlainText;
 import com.mojang.datafixers.util.Either;
@@ -62,6 +63,9 @@ public final class IsolatedTooltipHandler {
         List<Either<net.minecraft.network.chat.FormattedText, TooltipComponent>> elements = event.getTooltipElements();
         CUSTOM_LINE_SPECS.clear();
 
+        boolean checkTitle = stack.getItem() instanceof ColdRainbowNamed;
+        String titlePlain = "";
+
         for (int i = 0; i < elements.size(); i++) {
             Either<net.minecraft.network.chat.FormattedText, TooltipComponent> entry = elements.get(i);
             if (entry.left().isEmpty()) {
@@ -70,6 +74,12 @@ public final class IsolatedTooltipHandler {
 
             FormattedText ft = entry.left().get();
             String plain = flattenFormattedText(ft);
+
+            if (i == 0 && checkTitle) {
+                titlePlain = plain;
+                continue;
+            }
+
             String translationKey = extractTranslationKey(ft);
             if (translationKey == null) {
                 continue;
@@ -85,6 +95,10 @@ public final class IsolatedTooltipHandler {
             }
 
             CUSTOM_LINE_SPECS.put(i, new ToolTipRenderer.CustomLineSpec(plain, effect));
+        }
+
+        if (checkTitle && !titlePlain.isEmpty()) {
+            CUSTOM_LINE_SPECS.put(0, new ToolTipRenderer.CustomLineSpec(titlePlain, ToolTipRenderer.CustomEffect.COLD_RAINBOW_ONLY));
         }
     }
 

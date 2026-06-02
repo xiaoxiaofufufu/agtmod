@@ -20,7 +20,8 @@ import java.util.List;
 public final class ToolTipRenderer {
     public enum CustomEffect {
         MATH_GLITCH,
-        COMMON_TYPEWRITER
+        COMMON_TYPEWRITER,
+        COLD_RAINBOW_ONLY
     }
 
     public record CustomLineSpec(String plainText, CustomEffect effect) {
@@ -155,13 +156,15 @@ public final class ToolTipRenderer {
                 drawColdRainbowString(graphics, font, text, drawX + 1, drawY, now + 45L, lineIndex, true);
                 drawColdRainbowString(graphics, font, text, drawX - 1, drawY + 1, now + 90L, lineIndex, true);
             }
-        } else {
+        } else if (spec.effect() == CustomEffect.COMMON_TYPEWRITER) {
             int visibleCodePoints = Math.min(
                     text.codePointCount(0, text.length()),
                     (int) (((now - tooltipStartMs) / 1000.0F) * 15.0F)
             );
             String visible = substringByCodePoint(text, visibleCodePoints);
             drawColdRainbowString(graphics, font, visible, baseX, baseY, now, lineIndex, false);
+        } else if (spec.effect() == CustomEffect.COLD_RAINBOW_ONLY) {
+            drawColdRainbowString(graphics, font, text, baseX, baseY, now, lineIndex, false);
         }
     }
 

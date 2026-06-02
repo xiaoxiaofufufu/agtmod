@@ -113,7 +113,9 @@ public class MathAbilityConfig {
                             double math_damage = player.getAttributeValue(ModAttributes.MATH_DAMAGE.get());
                             target.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE,player),(float) math_damage);
                             double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
-                            TrueDamageService.applyDirectFromAttacker(target, math_real_damage * 0.5D, serverPlayer);
+                            double primaryRealDamage = math_real_damage * 0.5D;
+                            TrueDamageService.applyDirectFromAttacker(target, primaryRealDamage, serverPlayer);
+                            fractalPropagation(serverPlayer, target, primaryRealDamage, primaryRealDamage, level);
                             double kx = serverPlayer.getX() - target.getX();
                             double kz = serverPlayer.getZ() - target.getZ();
                             while (kx * kx + kz * kz < 1.0E-4) {
@@ -196,6 +198,24 @@ public class MathAbilityConfig {
 //    @SubscribeEvent
 //    public static void sphereLivingProcess() {}
 
+
+    private static void fractalPropagation(ServerPlayer player, LivingEntity source, double currentDamage, double originalDamage, Level level) {
+        if (currentDamage < originalDamage * 0.01) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
+
+        List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class,
+                source.getBoundingBox().inflate(3),
+                e -> e != player && e != source && e.isAlive());
+
+        if (nearby.isEmpty()) return;
+
+        LivingEntity nextTarget = nearby.get(level.random.nextInt(nearby.size()));
+        double nextDamage = currentDamage * 0.5;
+        TrueDamageService.applyDirectFromAttacker(nextTarget, nextDamage, player);
+        modSendParticles(serverLevel, nextTarget);
+
+        fractalPropagation(player, nextTarget, nextDamage, originalDamage, level);
+    }
 
     public static void modSendParticles(ServerLevel level,LivingEntity living){
         for (int i = 0; i < 4; i++) {

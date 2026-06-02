@@ -102,6 +102,13 @@ public final class ModNetwork {
                 PedestalRayPacket::decode,
                 PedestalRayPacket::handle
         );
+        CHANNEL.registerMessage(
+                nextPacketId++,
+                GeometryLocketTogglePacket.class,
+                GeometryLocketTogglePacket::encode,
+                GeometryLocketTogglePacket::decode,
+                GeometryLocketTogglePacket::handle
+        );
     }
 
     public static void sendCyberGlitch(ServerPlayer player, float peakIntensity) {
