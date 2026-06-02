@@ -25,7 +25,6 @@ public class AgtModItems {
     public static RegistryObject<Item> MATHMETICAL;
     public static RegistryObject<Item> TESTITEM;
     public static RegistryObject<Item> PEN;
-    public static RegistryObject<Item> InfinitySwordItem;
     public static RegistryObject<Item> RULER;
     public static RegistryObject<Item> MATHNOTE;
     public static RegistryObject<Item> GEOMETRY_LOCKET;
@@ -80,7 +79,6 @@ public class AgtModItems {
                 return Ingredient.of(new ItemLike[]{Items.AIR});
             }
         }, new Item.Properties()));
-        InfinitySwordItem = MODITEMS.register("infinity_sword", com.example.agtmod.item.math.InfinitySwordItem::new);
         RULER = MODITEMS.register("ruler",() -> new com.example.agtmod.item.math.Ruler(new Item.Properties(),new AOMSkullProps()));
         MATHNOTE = MODITEMS.register("math_note",() -> new com.example.agtmod.item.math.MathNote(new Item.Properties(),new AOMSkullProps()));
         GEOMETRY_LOCKET = MODITEMS.register("geometry_locket", () -> new GeometryLocketItem(new Item.Properties().stacksTo(1)));

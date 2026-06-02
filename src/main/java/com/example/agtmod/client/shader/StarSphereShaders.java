@@ -112,13 +112,11 @@ public final class StarSphereShaders {
      * 与当前帧相机、投影一致地更新 inverse(Proj×View) 与相机位置（含偏航与俯仰）。
      */
     public static void setCameraState(Camera camera) {
-        var pos = camera.getPosition();
-        cameraPosScratch.set((float) pos.x, (float) pos.y, (float) pos.z);
+        cameraPosScratch.set(0, 0, 0);
 
         projScratch.set(RenderSystem.getProjectionMatrix());
         viewScratch.identity();
         viewScratch.rotate(camera.rotation().conjugate(new Quaternionf()));
-        viewScratch.translate(-cameraPosScratch.x, -cameraPosScratch.y, -cameraPosScratch.z);
 
         invViewProjScratch.set(projScratch).mul(viewScratch).invert();
     }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "agtmod:item/imaginary_core"
+    "layer0": "agtmod:item/i"
   }
 }

@@ -3,6 +3,8 @@ package com.example.agtmod.event.listener;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
+import com.example.agtmod.entity.MathematicianMob;
+import com.example.agtmod.entity.MathematicianTier;
 import com.example.agtmod.item.AgtModItems;
 import com.example.agtmod.world.dimension.ModDimensions;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,6 +31,9 @@ public final class StarFlatImaginaryCoreDrain {
             return;
         }
         if (!ModDimensions.isStarFlat(entity.level().dimension())) {
+            return;
+        }
+        if(entity instanceof MathematicianMob mathematicianMob && mathematicianMob.getMathematicianTier() == MathematicianTier.PARAGON){
             return;
         }
         if (!entity.isAlive()) {

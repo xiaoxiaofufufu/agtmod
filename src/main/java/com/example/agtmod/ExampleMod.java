@@ -48,8 +48,6 @@ public class ExampleMod {
                 output.accept(AgtModItems.DIFFERENTIAL_GEOMETRY.get());
                 output.accept(AgtModItems.FUNCTIONAL_ANALYSIS.get());
                 output.accept(AgtModItems.RULER.get());
-                output.accept(AgtModItems.PEN.get());
-                output.accept(AgtModItems.InfinitySwordItem.get());
                 output.accept(AgtModItems.MATHNOTE.get());
                 output.accept(AgtModItems.GEOMETRY_LOCKET.get());
                 output.accept(AgtModItems.MEMORY_TOAST.get());

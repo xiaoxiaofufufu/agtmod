@@ -33,7 +33,8 @@ public class ForgeEventListener {
 
     private static final UUID ARMOR_BONUS_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890ab");
     private static final UUID HEALTH_BONUS_UUID = UUID.fromString("87654321-4321-4321-4321-ba0987654321");
-    private static final UUID ATTACK_BONUS_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890ac");
+    private static final UUID ATTACK_BONUS_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890b1");
+    private static final UUID ATTACK_BONUS_UUID_MUL = UUID.fromString("12345678-1234-1234-1234-1234567890ac");
     private static final UUID MATH_REAL_DAMAGE_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890ad");
     private static final UUID MATH_DAMAGE_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890ae");
     private static final UUID MATH_DAMAGE_MULTIPLY_UUID = UUID.fromString("12345678-1234-1234-1234-1234567890af");
@@ -102,6 +103,7 @@ public class ForgeEventListener {
 
 
         AttributeModifier attack_damage_modifier = new AttributeModifier(ATTACK_BONUS_UUID,"attack_modifier",point * 2, AttributeModifier.Operation.ADDITION);
+        AttributeModifier attack_damage_modifier_mul = new AttributeModifier(ATTACK_BONUS_UUID_MUL,"attack_modifier_mul",(comprehension - 1) / 3.0D,AttributeModifier.Operation.MULTIPLY_BASE);
         AttributeModifier geometry_damage_modifier = new AttributeModifier(MATH_DAMAGE_UUID,"geometry_damage_modifier",point , AttributeModifier.Operation.ADDITION);
         AttributeModifier geometry_damage_modifier_multiply = new AttributeModifier(MATH_DAMAGE_MULTIPLY_UUID,"geometry_damage_multiply_modifier",comprehension - 1,AttributeModifier.Operation.MULTIPLY_TOTAL);
         AttributeModifier deduction_of_damage_modifier = new AttributeModifier(DEDUCTION_OF_DAMAGE_UUID,"deduction_of_damage_modifier",(comprehension - 1) / 3, AttributeModifier.Operation.ADDITION);
@@ -113,6 +115,8 @@ public class ForgeEventListener {
         if(attack_damage != null){
             attack_damage.removeModifier(attack_damage_modifier);
             attack_damage.addPermanentModifier(attack_damage_modifier);
+            attack_damage.removeModifier(attack_damage_modifier_mul);
+            attack_damage.addPermanentModifier(attack_damage_modifier_mul);
         }
         if(geometry_damage != null){
             geometry_damage.removeModifier(geometry_damage_modifier);
