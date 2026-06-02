@@ -81,18 +81,17 @@ public class GeometryLocketItem extends Item implements ICurioItem, IsolatedTool
                     AttributeModifier.Operation.ADDITION));
         }
 
+        AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
+        if (healthAttr != null) {
+            double bonus = currentMinutes * 5.0;
+            healthAttr.removeModifier(INFINITE_SERIES_HEALTH_UUID);
+            healthAttr.addPermanentModifier(new AttributeModifier(
+                    INFINITE_SERIES_HEALTH_UUID, "infinite_series_health", bonus,
+                    AttributeModifier.Operation.ADDITION));
+        }
+
         if (currentMinutes > lastAppliedMinutes) {
             tag.putLong("InfiniteSeriesLastAppliedMinutes", currentMinutes);
-            AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
-            if (healthAttr != null) {
-                double bonus = currentMinutes * 5.0;
-                healthAttr.removeModifier(INFINITE_SERIES_HEALTH_UUID);
-                healthAttr.addPermanentModifier(new AttributeModifier(
-                        INFINITE_SERIES_HEALTH_UUID, "infinite_series_health", bonus,
-                        AttributeModifier.Operation.ADDITION));
-                double oldHp = player.getHealth();
-                player.setHealth((float) Math.min(oldHp + 5.0, player.getMaxHealth()));
-            }
         }
 
         player.getAbilities().mayfly = true;

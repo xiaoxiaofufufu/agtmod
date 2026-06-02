@@ -166,8 +166,8 @@
   "agtmod.tooltip.math.desc.geometry_locket": "一根能折射光芒的项链",
   "agtmod.tooltip.geometry_locket0": "§7每佩戴一分钟增加五点生命值§r",
   "agtmod.tooltip.geometry_locket2": "§7你的§r§b几何射线§r§7能够随机折射伤害§r",
-  "agtmod.tooltip.geometry_locket4":"§7受伤时§r§670%§r§7概率免疫此次伤害，并且§r§4回复§r§7等量生命值，当伤害有实体来源时，对其造成等量的§r§d虚数伤害§r",
-  "agtmod.tooltip.geometry_locket3": "§7受伤时§r§670%§r§7概率§r§5传送§r§7到实体身后§r",
+  "agtmod.tooltip.geometry_locket4":"§7受伤时§r§680%§r§7概率免疫此次伤害，并且§r§4回复§r§7等量生命值，当伤害有实体来源时，对其造成等量的§r§d虚数伤害§r",
+  "agtmod.tooltip.geometry_locket3": "§7受伤时§r§680%§r§7概率§r§5传送§r§7到实体身后§r",
   "agtmod.tooltip.geometry_locket1": "§d虚数领域§r§7造成的百分比增加§r",
 
 

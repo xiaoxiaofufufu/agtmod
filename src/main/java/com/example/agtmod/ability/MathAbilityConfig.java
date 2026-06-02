@@ -6,6 +6,7 @@ import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.damage.damagesource.ModDamageSource;
 import com.example.agtmod.event.listener.ForgeEventListener;
+import com.example.agtmod.item.curio.GeometryLocketItem;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.pedestal.PedestalRayHandler;
 import com.example.agtmod.particle.ModParticles;
@@ -33,8 +34,10 @@ import top.theillusivec4.curios.common.CuriosConfig;
 import z1gned.goetyrevelation.event.LivingTickEvent;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = ExampleMod.MODID,bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MathAbilityConfig {
@@ -115,7 +118,9 @@ public class MathAbilityConfig {
                             double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
                             double primaryRealDamage = math_real_damage * 0.5D;
                             TrueDamageService.applyDirectFromAttacker(target, primaryRealDamage, serverPlayer);
-                            fractalPropagation(serverPlayer, target, primaryRealDamage, primaryRealDamage, level);
+                            HashSet<UUID> hitSet = new HashSet<>();
+                            hitSet.add(target.getUUID());
+                            fractalPropagation(serverPlayer, target, primaryRealDamage, primaryRealDamage, level, hitSet);
                             double kx = serverPlayer.getX() - target.getX();
                             double kz = serverPlayer.getZ() - target.getZ();
                             while (kx * kx + kz * kz < 1.0E-4) {
@@ -173,18 +178,19 @@ public class MathAbilityConfig {
                 for(Entity entity : listEntities) {
                     if (entity instanceof LivingEntity living) {
                         if(!living.isDeadOrDying() && living.isAlive()){
+                            int geometryBonus = GeometryLocketItem.isPlayerWearingLocket(player) ? 2 : 1;
                             float maxHealth = living.getMaxHealth();
                             if(maxHealth <= 20){
-                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0015,player);
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0015 * geometryBonus,player);
                                 modSendParticles(level,living);
                             }else if(maxHealth > 20 && maxHealth<= 1000){
-                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0020,player);
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0020 * geometryBonus,player);
                                 modSendParticles(level,living);
                             }else if(maxHealth > 1000 && maxHealth <= 10000){
-                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0025,player);
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0025 * geometryBonus,player);
                                 modSendParticles(level,living);
                             }else if(maxHealth > 10000){
-                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0035,player);
+                                TrueDamageService.applyDirectFromAttacker(living,maxHealth * 0.0035 * geometryBonus,player);
                                 modSendParticles(level,living);
                             }
                         }
@@ -199,22 +205,23 @@ public class MathAbilityConfig {
 //    public static void sphereLivingProcess() {}
 
 
-    private static void fractalPropagation(ServerPlayer player, LivingEntity source, double currentDamage, double originalDamage, Level level) {
+    private static void fractalPropagation(ServerPlayer player, LivingEntity source, double currentDamage, double originalDamage, Level level, HashSet<UUID> hitSet) {
         if (currentDamage < originalDamage * 0.01) return;
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class,
-                source.getBoundingBox().inflate(3),
-                e -> e != player && e != source && e.isAlive());
+                source.getBoundingBox().inflate(4),
+                e -> e != player && e != source && e.isAlive() && !hitSet.contains(e.getUUID()));
 
         if (nearby.isEmpty()) return;
 
         LivingEntity nextTarget = nearby.get(level.random.nextInt(nearby.size()));
+        hitSet.add(nextTarget.getUUID());
         double nextDamage = currentDamage * 0.5;
         TrueDamageService.applyDirectFromAttacker(nextTarget, nextDamage, player);
         modSendParticles(serverLevel, nextTarget);
 
-        fractalPropagation(player, nextTarget, nextDamage, originalDamage, level);
+        fractalPropagation(player, nextTarget, nextDamage, originalDamage, level, hitSet);
     }
 
     public static void modSendParticles(ServerLevel level,LivingEntity living){

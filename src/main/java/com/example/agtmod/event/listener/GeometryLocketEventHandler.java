@@ -37,7 +37,7 @@ public class GeometryLocketEventHandler {
             boolean quantumTriggered = false;
 
             if (player.getPersistentData().getBoolean("agtmod_quantum_toggle") && attacker != null) {
-                if (RANDOM.nextFloat() < 0.7f) {
+                if (RANDOM.nextFloat() < 0.8f) {
                     quantumTriggered = true;
                     Vec3 attackerLook = attacker.getLookAngle();
                     Vec3 behind = attacker.position().add(
@@ -48,7 +48,7 @@ public class GeometryLocketEventHandler {
                 }
             }
 
-            if (RANDOM.nextFloat() < 0.7f) {
+            if (RANDOM.nextFloat() < 0.8f) {
                 event.setAmount(0);
                 player.heal(originalDamage);
                 if (attacker != null) {
