@@ -198,8 +198,11 @@ public class MathematicianMob extends PathfinderMob {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        Entity attacker = source.getEntity();
-        if (!this.level().isClientSide() && attacker instanceof Player player) {
+        if (!this.level().isClientSide()) {
+            Entity attacker = source.getEntity();
+            if (!(attacker instanceof Player player)) {
+                return false;
+            }
             this.setTarget(player);
             this.setLastHurtByMob(player);
         }

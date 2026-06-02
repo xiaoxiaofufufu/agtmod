@@ -1,7 +1,111 @@
 {
-  "parent": "agtmod:block/math_metical",
-  "loader": "agtmod:cosmic",
-  "cosmic": {
-    "mask": "agtmod:item/math_metical_cover_mask"
-  }
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "texture_size": [32, 32],
+  "textures": {
+    "particle": "agtmod:item/math_metical"
+  },
+  "elements": [
+    {
+      "from": [6.25, 3.1, 5.25],
+      "to": [11.25, 4, 12.25],
+      "rotation": {"angle": 0, "axis": "y", "origin": [8.8, 3.575, 8.75]},
+      "faces": {
+        "north": {"uv": [8, 0.5, 10.5, 1], "texture": "#particle"},
+        "east": {"uv": [7, 7, 10.5, 7.5], "texture": "#particle"},
+        "south": {"uv": [8, 0, 10.5, 0.5], "texture": "#particle"},
+        "west": {"uv": [7, 7.5, 10.5, 8], "texture": "#particle"},
+        "up": {"uv": [3.5, 8.5, 0, 6], "rotation": 90, "texture": "#particle"},
+        "down": {"uv": [7, 6, 3.5, 8.5], "rotation": 270, "texture": "#particle"}
+      }
+    },
+    {
+      "from": [6.15, 4, 5],
+      "to": [11.5, 4.15, 12.5],
+      "rotation": {"angle": 0, "axis": "y", "origin": [8.8, 3.575, 8.75]},
+      "faces": {
+        "north": {"uv": [8, 4.5, 10.6875, 4.5625], "texture": "#particle"},
+        "east": {"uv": [8, 1, 11.75, 1.0625], "texture": "#particle"},
+        "south": {"uv": [8, 4, 10.6875, 4.0625], "texture": "#particle"},
+        "west": {"uv": [8, 1.5, 11.75, 1.5625], "texture": "#particle"},
+        "up": {"uv": [3.75, 2.6875, 0, 0], "rotation": 90, "texture": "#particle"},
+        "down": {"uv": [3.75, 3, 0, 5.6875], "rotation": 270, "texture": "#particle"}
+      }
+    },
+    {
+      "from": [6.15, 3, 5],
+      "to": [11.5, 3.15, 12.5],
+      "rotation": {"angle": 0, "axis": "y", "origin": [8.8, 3.575, 8.75]},
+      "faces": {
+        "north": {"uv": [8, 5.5, 10.6875, 5.5625], "texture": "#particle"},
+        "east": {"uv": [8, 2, 11.75, 2.0625], "texture": "#particle"},
+        "south": {"uv": [8, 5, 10.6875, 5.0625], "texture": "#particle"},
+        "west": {"uv": [8, 2.5, 11.75, 2.5625], "texture": "#particle"},
+        "up": {"uv": [7.75, 2.6875, 4, 0], "rotation": 90, "texture": "#particle"},
+        "down": {"uv": [7.75, 3, 4, 5.6875], "rotation": 270, "texture": "#particle"}
+      }
+    },
+    {
+      "from": [6.1, 3.05, 5.05],
+      "to": [6.25, 4.05, 12.45],
+      "rotation": {"angle": 0, "axis": "y", "origin": [8.8, 3.575, 8.75]},
+      "faces": {
+        "north": {"uv": [7.5, 8, 7.5625, 8.5], "texture": "#particle"},
+        "east": {"uv": [7, 6, 10.6875, 6.5], "texture": "#particle"},
+        "south": {"uv": [7, 8, 7.0625, 8.5], "texture": "#particle"},
+        "west": {"uv": [7, 6.5, 10.6875, 7], "texture": "#particle"},
+        "up": {"uv": [11.6875, 3.0625, 8, 3], "rotation": 90, "texture": "#particle"},
+        "down": {"uv": [11.6875, 3.5, 8, 3.5625], "rotation": 270, "texture": "#particle"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [-114, -180, -180],
+      "translation": [-0.5, 4.5, 3.75],
+      "scale": [0.69, 0.84, 0.89]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [-121, -1, -180],
+      "translation": [-0.5, 2.25, 4],
+      "scale": [0.65, 0.98, 0.92]
+    },
+    "firstperson_righthand": {
+      "rotation": [-100, -6, 153],
+      "translation": [2, 2.75, 2.25],
+      "scale": [1.41, 0.54, 1.48]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-95, -9, 111],
+      "translation": [-0.25, 2.75, 0.5],
+      "scale": [1.12, 0.81, 1.25]
+    },
+    "ground": {
+      "translation": [0, 4.75, 0]
+    },
+    "gui": {
+      "rotation": [105, 152, -6],
+      "translation": [0.5, -3.25, 1.25],
+      "scale": [2, 1.53, 1.59]
+    },
+    "fixed": {
+      "rotation": [-91, -44, -1],
+      "translation": [-0.25, -1.5, -6.25],
+      "scale": [2.02, 1.55, 1.93]
+    },
+    "on_shelf": {
+      "rotation": [90, 143, -2],
+      "translation": [0, 0.25, 1],
+      "scale": [1.19, 1, 1.16]
+    }
+  },
+  "groups": [
+    {
+      "name": "group",
+      "origin": [8, 8, 8],
+      "scope": 0,
+      "color": 0,
+      "children": [0, 1, 2, 3]
+    }
+  ]
 }

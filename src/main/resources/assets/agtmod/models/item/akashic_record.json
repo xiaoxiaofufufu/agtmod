@@ -42,10 +42,12 @@
 			"translation": [0.25, -11.75, 2]
 		},
 		"firstperson_righthand": {
-			"translation": [0.5, -9.25, 0]
+			"translation": [1.5, -30.5, 0.5],
+			"scale": [2.25, 2.64, 1.28]
 		},
 		"firstperson_lefthand": {
-			"translation": [0, -9.25, 0]
+			"translation": [2.25, -28, 0],
+			"scale": [2.39, 2.37, 1]
 		},
 		"ground": {
 			"translation": [0, -28, 0],

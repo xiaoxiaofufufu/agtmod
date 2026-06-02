@@ -77,7 +77,7 @@ public final class MathRayEffect {
                     dir.x * 0.012, dir.y * 0.012, dir.z * 0.012
             );
         }
-        if (!burstSpawned && age >= RAY_VISIBLE_TICKS) {
+        if (!burstSpawned) {
             burstSpawned = true;
             spawnRayMathParticles(level);
         }

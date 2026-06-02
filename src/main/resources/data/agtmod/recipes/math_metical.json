@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ITF",
+    "AGW",
+    "BPB"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:ice"
+    },
+    "T": {
+      "tag": "minecraft:saplings"
+    },
+    "F": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "G": {
+      "item": "minecraft:golden_apple"
+    },
+    "W": {
+      "item": "minecraft:snowball"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "P": {
+      "tag": "minecraft:pressure_plates"
+    }
+  },
+  "result": {
+    "item": "agtmod:math_metical",
+    "count": 1
+  }
+}

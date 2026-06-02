@@ -38,13 +38,12 @@ public final class StarFlatDimensionRendering {
         }
 
         Vec3 camPos = camera.getPosition();
-        Vec3 centerWorld = starSphereCenterWorld(level);
         StarSphereShaders.updateAnimationTime(level.getGameTime() + partialTick);
 
         PoseStack pose = new PoseStack();
         pose.translate(-camPos.x, -camPos.y, -camPos.z);
 
-        StarSphereSurfaceRenderer.renderSphereSurface(pose, buffer, centerWorld, SKY_RADIUS, partialTick, camera, level);
+        StarSphereSurfaceRenderer.renderSphereSurface(pose, buffer, camPos, SKY_RADIUS, partialTick, camera, level);
         buffer.endBatch(StarSphereShaders.STAR_SPHERE_RENDER_TYPE);
     }
 }

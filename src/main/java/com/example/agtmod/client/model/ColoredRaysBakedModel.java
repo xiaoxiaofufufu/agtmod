@@ -68,10 +68,10 @@ public class ColoredRaysBakedModel implements BakedModel {
             float innerR = 0.08f;
             float outerR = 1.0f;
             float innerHalfW = 0.06f;
-            float outerHalfW = 0.20f;
+            float outerHalfW = 0.21f;
             float z = 0.0f;
             int innerAlpha = 180;
-            int outerAlpha = 10;
+            int outerAlpha = 0;
 
             for (int i = 0; i < rayCount; i++) {
                 float beamAngle = angle + 360.0f / rayCount * i;

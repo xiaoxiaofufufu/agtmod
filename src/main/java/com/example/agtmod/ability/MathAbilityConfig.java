@@ -113,7 +113,15 @@ public class MathAbilityConfig {
                             double math_damage = player.getAttributeValue(ModAttributes.MATH_DAMAGE.get());
                             target.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE,player),(float) math_damage);
                             double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
-                            TrueDamageService.applyDirectFromAttacker(target, math_real_damage, serverPlayer);
+                            TrueDamageService.applyDirectFromAttacker(target, math_real_damage * 0.5D, serverPlayer);
+                            double kx = serverPlayer.getX() - target.getX();
+                            double kz = serverPlayer.getZ() - target.getZ();
+                            while (kx * kx + kz * kz < 1.0E-4) {
+                                kx = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
+                                kz = (target.getRandom().nextDouble() - target.getRandom().nextDouble()) * 0.01;
+                            }
+                            target.knockback(0.4D, kx, kz);
+                            target.hurtMarked = true;
                         }
                         if (result.hitBlock() != null && result.hitEntity() == null) {
                             PedestalRayHandler.onRayHitBlock(serverPlayer, result.hitBlock());

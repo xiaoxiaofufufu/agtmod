@@ -125,7 +125,7 @@ public final class PedestalRecipes {
                         new ItemStack(Items.BOOK),
                         new ItemStack(AgtModItems.NINE_CHAPTERS.get()),
                         new ItemStack(Items.BOOK),
-                        new ItemStack(Items.BOOK),
+                        new ItemStack(Items.HEART_OF_THE_SEA),
                         new ItemStack(AgtModItems.ELEMENTARY_MATHEMATICS.get()),
                         new ItemStack(Items.BOOK),
                         new ItemStack(Items.BOOK),
