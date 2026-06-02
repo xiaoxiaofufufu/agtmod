@@ -1,6 +1,7 @@
 package com.example.agtmod.event.listener;
 
 import com.example.agtmod.ExampleMod;
+import com.example.agtmod.entity.MathematicianMob;
 import com.example.agtmod.world.dimension.ModDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,7 @@ public final class StarFlatSpawnBan {
         if (event.getEntity() instanceof Player) {
             return;
         }
-        if (event.getEntity() instanceof LivingEntity) {
+        if (event.getEntity() instanceof LivingEntity && !(event.getEntity() instanceof MathematicianMob)) {
             event.setCanceled(true);
         }
     }
