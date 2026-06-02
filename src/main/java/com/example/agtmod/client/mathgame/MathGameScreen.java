@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
@@ -53,6 +54,8 @@ public final class MathGameScreen extends Screen {
 
     @Nullable
     private byte[] nonoFill;
+    private int[][] nonoRows;
+    private int[][] nonoCols;
 
     private int threshN;
     @Nullable
@@ -102,6 +105,8 @@ public final class MathGameScreen extends Screen {
                 gridW = spec.getInt("W");
                 gridH = spec.getInt("H");
                 nonoFill = new byte[gridW * gridH];
+                nonoRows = parseHintList(spec.getList("rows", 9), gridH);
+                nonoCols = parseHintList(spec.getList("cols", 9), gridW);
             }
             case "threshold" -> {
                 threshN = spec.getInt("N");
@@ -118,6 +123,18 @@ public final class MathGameScreen extends Screen {
         }
     }
 
+    private static int[][] parseHintList(ListTag list, int expected) {
+        int[][] result = new int[expected][];
+        for (int i = 0; i < Math.min(expected, list.size()); i++) {
+            ListTag inner = (ListTag) list.get(i);
+            result[i] = new int[inner.size()];
+            for (int j = 0; j < inner.size(); j++) {
+                result[i][j] = inner.getInt(j);
+            }
+        }
+        return result;
+    }
+
     @Override
     protected void init() {
         int cx = this.width / 2;
@@ -132,6 +149,28 @@ public final class MathGameScreen extends Screen {
         } else {
             originX = cx - (gridW * cell) / 2;
             originY = 60;
+        }
+        if (gameType == MathGameType.NONOGRAM) {
+            int maxRowW = 0;
+            for (int y = 0; y < gridH; y++) {
+                int[] h = nonoRows[y];
+                if (h == null || h.length == 0) continue;
+                int w = 0;
+                for (int v : h) w += this.font.width(String.valueOf(v));
+                w += (h.length - 1) * 3;
+                if (w > maxRowW) maxRowW = w;
+            }
+            int maxColH = 0;
+            for (int x = 0; x < gridW; x++) {
+                int[] h = nonoCols[x];
+                if (h == null) continue;
+                int hh = h.length * this.font.lineHeight + Math.max(0, h.length - 1) * 2;
+                if (hh > maxColH) maxColH = hh;
+            }
+            int leftPad = maxRowW + 8;
+            int topPad = maxColH + 6;
+            originX += leftPad;
+            originY += topPad;
         }
 
         this.addRenderableWidget(Button.builder(Component.translatable("agtmod.mathgame.submit"), b -> submit(MathGameResultPacket.REASON_SUBMIT))
@@ -293,6 +332,37 @@ public final class MathGameScreen extends Screen {
     }
 
     private void renderNono(GuiGraphics g) {
+        int gridRight = originX + gridW * cell;
+        int gridBottom = originY + gridH * cell;
+
+        for (int y = 0; y < gridH; y++) {
+            int[] hints = nonoRows[y];
+            if (hints != null && hints.length > 0) {
+                StringBuilder sb = new StringBuilder();
+                for (int v : hints) {
+                    if (sb.length() > 0) sb.append(' ');
+                    sb.append(v);
+                }
+                String text = sb.toString();
+                int tw = this.font.width(text);
+                int tx = originX - 4 - tw;
+                int ty = originY + y * cell + (cell - this.font.lineHeight) / 2 + this.font.lineHeight;
+                g.drawString(this.font, text, tx, ty, 0xFF404040, false);
+            }
+        }
+
+        for (int x = 0; x < gridW; x++) {
+            int[] hints = nonoCols[x];
+            if (hints == null || hints.length == 0) continue;
+            int cx = originX + x * cell + cell / 2;
+            for (int hi = hints.length - 1; hi >= 0; hi--) {
+                String s = String.valueOf(hints[hi]);
+                int tw = this.font.width(s);
+                int ty = originY - 6 - (hints.length - hi) * (this.font.lineHeight + 1);
+                g.drawString(this.font, s, cx - tw / 2, ty, 0xFF404040, false);
+            }
+        }
+
         for (int y = 0; y < gridH; y++) {
             for (int x = 0; x < gridW; x++) {
                 int i = y * gridW + x;
@@ -301,6 +371,15 @@ public final class MathGameScreen extends Screen {
                 int inner = nonoFill[i] != 0 ? 0xFF202020 : 0xFFF8F8F8;
                 g.fill(px, py, px + cell - 1, py + cell - 1, inner);
             }
+        }
+
+        for (int y = 0; y <= gridH; y++) {
+            int ly = originY + y * cell;
+            g.fill(originX, ly, gridRight, ly + 1, 0xFF808080);
+        }
+        for (int x = 0; x <= gridW; x++) {
+            int lx = originX + x * cell;
+            g.fill(lx, originY, lx + 1, gridBottom, 0xFF808080);
         }
     }
 
