@@ -84,12 +84,6 @@ public final class ToolTipRenderer {
         int y = origin.y();
         updateTooltipSession(stack, components, width, height);
 
-//        if (stack.getItem() instanceof Mathmetical) {
-//
-//        } else {
-//            graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xFF100010);
-//            graphics.fill(x, y, x + width, y + height, 0xF0100010);
-//        }
         renderBackGround(graphics, x, y, width, height);
         graphics.pose().pushPose();
         graphics.pose().translate(0.0F, 0.0F, 400.0F);

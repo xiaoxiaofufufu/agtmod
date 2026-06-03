@@ -115,6 +115,9 @@ public class MathAbilityConfig {
                         if (result.hitEntity() instanceof LivingEntity target && target.isAlive()) {
                             double math_damage = player.getAttributeValue(ModAttributes.MATH_DAMAGE.get());
                             target.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE,player),(float) math_damage);
+                            HashSet<UUID> mathHitSet = new HashSet<>();
+                            mathHitSet.add(target.getUUID());
+                            fractalPropagationHurt(serverPlayer, target, math_damage, math_damage, level, mathHitSet);
                             double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
                             double primaryRealDamage = math_real_damage * 0.5D;
                             TrueDamageService.applyDirectFromAttacker(target, primaryRealDamage, serverPlayer);
@@ -222,6 +225,26 @@ public class MathAbilityConfig {
         modSendParticles(serverLevel, nextTarget);
 
         fractalPropagation(player, nextTarget, nextDamage, originalDamage, level, hitSet);
+    }
+
+    /** 普通数学伤害（MATH_DAMAGE）的分形传播，用 hurt() 保持一致 */
+    private static void fractalPropagationHurt(ServerPlayer player, LivingEntity source, double currentDamage, double originalDamage, Level level, HashSet<UUID> hitSet) {
+        if (currentDamage < originalDamage * 0.01) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
+
+        List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class,
+                source.getBoundingBox().inflate(4),
+                e -> e != player && e != source && e.isAlive() && !hitSet.contains(e.getUUID()));
+
+        if (nearby.isEmpty()) return;
+
+        LivingEntity nextTarget = nearby.get(level.random.nextInt(nearby.size()));
+        hitSet.add(nextTarget.getUUID());
+        double nextDamage = currentDamage * 0.5;
+        nextTarget.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE, player), (float) nextDamage);
+        modSendParticles(serverLevel, nextTarget);
+
+        fractalPropagationHurt(player, nextTarget, nextDamage, originalDamage, level, hitSet);
     }
 
     public static void modSendParticles(ServerLevel level,LivingEntity living){

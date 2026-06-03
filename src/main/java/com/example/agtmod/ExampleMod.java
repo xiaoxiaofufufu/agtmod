@@ -19,8 +19,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.world.dimension.StarFlatDimensionEntry;
-import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -93,7 +91,6 @@ public class ExampleMod {
         event.enqueueWork(() -> {
             ModNetwork.register();
             StarFlatDimensionEntry.bootstrap();
-            CuriosApi.registerCurio(AgtModItems.GEOMETRY_LOCKET.get(), (ICurioItem) AgtModItems.GEOMETRY_LOCKET.get());
             AgentAttacher.attach();
         });
     }
