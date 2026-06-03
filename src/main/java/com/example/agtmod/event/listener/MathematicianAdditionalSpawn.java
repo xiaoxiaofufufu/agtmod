@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 高级数学家生成：
  * <ul>
- *   <li>1 级（STUDENT）：暮色森林 · 终焉城堡</li>
+ *   <li>1 级（STUDENT）：暮色森林 · 终焉高原地表最高处（无结构）</li>
  *   <li>2 级（SCHOLAR）：末地 · 末地城结构</li>
  *   <li>3 级（LAUREATE）：腐烂大教堂 · 腐烂岛屿群系 · 教堂结构</li>
  *   <li>4 级（PARAGON）：星空平坦维度，x/z 为 3141 整数倍（不含 0,0）</li>
@@ -49,8 +49,8 @@ public final class MathematicianAdditionalSpawn {
 
     private static final ResourceLocation TWILIGHT_FOREST_DIM =
             ResourceLocation.parse("twilightforest:twilight_forest");
-    private static final ResourceLocation TF_FINAL_CASTLE_ID =
-            ResourceLocation.parse("twilightforest:final_castle");
+    private static final ResourceKey<Biome> TF_FINAL_PLATEAU_BIOME =
+            ResourceKey.create(Registries.BIOME, ResourceLocation.parse("twilightforest:final_plateau"));
 
     private static final ResourceLocation PUTRID_CATHEDRAL_DIM =
             ResourceLocation.parse("ageofmythology:putrid_cathedral");
@@ -61,6 +61,7 @@ public final class MathematicianAdditionalSpawn {
 
     private static final Set<StructureKey> PROCESSED_STRUCTURES = ConcurrentHashMap.newKeySet();
     private static final Set<Long> SPAWNED_GRID = ConcurrentHashMap.newKeySet();
+    private static boolean hasSpawnedStudent = false;
 
     private static final int GRID = 3141;
     private static final int CHUNK_RADIUS = 4;
@@ -87,6 +88,7 @@ public final class MathematicianAdditionalSpawn {
     public static void onServerStopping(ServerStoppingEvent event) {
         PROCESSED_STRUCTURES.clear();
         SPAWNED_GRID.clear();
+        hasSpawnedStudent = false;
     }
 
     /* ==================================================================
@@ -131,7 +133,7 @@ public final class MathematicianAdditionalSpawn {
         if (dimId.equals(END_DIM)) {
             scanStructures(level, player, END_CITY_ID, "end_city", MathematicianTier.SCHOLAR, null);
         } else if (dimId.equals(TWILIGHT_FOREST_DIM)) {
-            scanStructures(level, player, TF_FINAL_CASTLE_ID, "final_castle", MathematicianTier.STUDENT, null);
+            scanBiomeSurface(level, player, TF_FINAL_PLATEAU_BIOME, MathematicianTier.STUDENT);
         } else if (dimId.equals(PUTRID_CATHEDRAL_DIM)) {
             scanStructures(level, player, CHURCH_STRUCTURE_ID, "putrid_church", MathematicianTier.LAUREATE, PUTRID_ISLAND_BIOME);
         } else if (ModDimensions.isStarFlat(level.dimension())) {
@@ -197,6 +199,35 @@ public final class MathematicianAdditionalSpawn {
                 (box.minX() + box.maxX()) / 2,
                 box.maxY(),
                 (box.minZ() + box.maxZ()) / 2);
+    }
+
+    /* ==================================================================
+     * 1 级（暮色）：终焉高原 · 无结构 · 地表最高处
+     * ================================================================== */
+    private static void scanBiomeSurface(ServerLevel level, ServerPlayer player,
+                                          ResourceKey<Biome> targetBiome,
+                                          MathematicianTier tier) {
+        if (hasSpawnedStudent) return;
+
+        int cx = player.chunkPosition().x;
+        int cz = player.chunkPosition().z;
+
+        for (int dx = -CHUNK_RADIUS; dx <= CHUNK_RADIUS; dx++) {
+            for (int dz = -CHUNK_RADIUS; dz <= CHUNK_RADIUS; dz++) {
+                int bx = (cx + dx) * 16 + 8;
+                int bz = (cz + dz) * 16 + 8;
+
+                // 检查最高处是否为目标群系
+                int topY = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz);
+                BlockPos pos = new BlockPos(bx, topY - 1, bz);
+                if (!level.getBiome(pos).is(targetBiome)) continue;
+
+                // 整个终焉高原全域只生成一只一级数学家
+                hasSpawnedStudent = true;
+                spawn(level, bx + 0.5, topY + 1.0, bz + 0.5, tier);
+                return;
+            }
+        }
     }
 
     /* ==================================================================

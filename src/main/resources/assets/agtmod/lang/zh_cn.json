@@ -28,6 +28,8 @@
   "agtmod.skill.geometric_ray_desc": "造成数理和虚数伤害",
   "agtmod.skill.expanding_star_sphere": "虚数领域",
   "agtmod.skill.expanding_star_sphere_desc": "展露虚数世界的一角，空间内除施放者所有生物受到百分比真伤",
+  "agtmod.skill.active_brain_spell": "越限",
+  "agtmod.skill.active_brain_spell_desc": "过度使用大脑，将数理伤害等量转化为虚数伤害",
   "dimension.agtmod.star_flat": "星空平原",
   "item.agtmod.imaginary_core": "虚数原核",
   "item.agtmod.imaginary_core.desc": "长按右键撕裂维度，进入星空平原",
@@ -178,5 +180,8 @@
   "jei.agtmod.trader.paragon": "数学巨匠 - 交易",
   "jei.agtmod.pedestal.3": "反射基座合成",
   "jei.agtmod.pedestal.7": "反射基座合成",
-  "jei.agtmod.pedestal.9": "反射基座合成"
+  "jei.agtmod.pedestal.9": "反射基座合成",
+
+  "advancements.agtmod.elementary_mathematics.title": "那年夏天",
+  "advancements.agtmod.elementary_mathematics.description": "人生若只如初见"
 }

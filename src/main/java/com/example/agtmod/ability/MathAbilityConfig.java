@@ -6,6 +6,7 @@ import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.damage.damagesource.ModDamageSource;
 import com.example.agtmod.event.listener.ForgeEventListener;
+import com.example.agtmod.item.AgtModItems;
 import com.example.agtmod.item.curio.GeometryLocketItem;
 import com.example.agtmod.network.ModNetwork;
 import com.example.agtmod.pedestal.PedestalRayHandler;
@@ -90,7 +91,7 @@ public class MathAbilityConfig {
     public static Map<String,SphereAbility> SphereAbilities = new HashMap<>();
 
     public static Ability activeBrainSpell(){
-        return new Ability(new MorphData(Component.translatable("agtmod.skill.active_brain_spell"),Component.translatable("agtmod.skill.active_brain_spell_desc"), Items.APPLE),(Level level, LivingEntity livingEntity, Player player) ->{
+        return new Ability(new MorphData(Component.translatable("agtmod.skill.active_brain_spell"),Component.translatable("agtmod.skill.active_brain_spell_desc"), AgtModItems.MATHNOTE.get()),(Level level, LivingEntity livingEntity, Player player) ->{
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 ModNetwork.sendCyberGlitch(serverPlayer, 1.0F);
                 ForgeEventListener.startActiveBrainSkillBoost(serverPlayer);
@@ -104,7 +105,7 @@ public class MathAbilityConfig {
                 new MorphData(
                         Component.translatable("agtmod.skill.geometric_ray"),
                         Component.translatable("agtmod.skill.geometric_ray_desc"),
-                        Items.END_ROD
+                        AgtModItems.MATHEMATICAL_LOGIC.get()
                 ),
                 (Level level, LivingEntity livingEntity, Player player) -> {
                     if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
@@ -146,7 +147,7 @@ public class MathAbilityConfig {
         return new Ability(new MorphData(
                 Component.translatable("agtmod.skill.expanding_star_sphere"),
                 Component.translatable("agtmod.skill.expanding_star_sphere_desc"),
-                Items.ENDER_PEARL
+                AgtModItems.DIFFERENTIAL_GEOMETRY.get()
         ), (Level level, LivingEntity livingEntity, Player player) -> {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 if(!SphereAbilities.containsKey(player.getUUID().toString())) {

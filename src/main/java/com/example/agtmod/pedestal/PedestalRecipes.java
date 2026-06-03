@@ -25,27 +25,6 @@ public final class PedestalRecipes {
     private static List<PedestalRecipe> buildRecipes() {
         List<PedestalRecipe> list = new ArrayList<>();
 
-        list.add(new PedestalRecipe(
-                List.of(new ItemStack(Items.DIAMOND), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.GOLD_INGOT)),
-                new ItemStack(Items.EMERALD, 1),
-                3
-        ));
-        list.add(new PedestalRecipe(
-                List.of(new ItemStack(Items.REDSTONE), new ItemStack(Items.GLOWSTONE_DUST), new ItemStack(Items.LAPIS_LAZULI)),
-                new ItemStack(Items.DIAMOND, 1),
-                3
-        ));
-        list.add(new PedestalRecipe(
-                List.of(new ItemStack(Items.ENDER_PEARL), new ItemStack(Items.BLAZE_POWDER), new ItemStack(Items.GHAST_TEAR)),
-                new ItemStack(Items.NETHER_STAR, 1),
-                3
-        ));
-        list.add(new PedestalRecipe(
-                List.of(new ItemStack(Items.OAK_LOG), new ItemStack(Items.STONE), new ItemStack(Items.COAL)),
-                new ItemStack(Items.IRON_INGOT, 2),
-                3
-        ));
-
         // 几何原本：锋利V武器阵
         addElementsOfGeometryRecipe(list);
         // 解析几何原理：维度Boss遗物阵
@@ -56,6 +35,8 @@ public final class PedestalRecipes {
         addNumberTheoryRecipe(list);
         // 泛函分析通论：九宫阵
         addFunctionalAnalysisRecipe(list);
+        // 虚数原核：维度奇点阵
+        addImaginaryCoreRecipe(list);
 
         return list;
     }
@@ -67,7 +48,7 @@ public final class PedestalRecipes {
         ItemStack sharpGlassSword = modStack("twilightforest:glass_sword");
         sharpGlassSword.enchant(Enchantments.SHARPNESS, 5);
 
-        ItemStack ruinedBook = modStack("iron_spellbooks:ruined_book");
+        ItemStack ruinedBook = modStack("irons_spellbooks:ruined_book");
 
         ItemStack sharpBook = new ItemStack(Items.ENCHANTED_BOOK);
         sharpBook.enchant(Enchantments.SHARPNESS, 5);
@@ -92,8 +73,8 @@ public final class PedestalRecipes {
                 List.of(
                         modStack("goety_revelation:broken_halo"),
                         modStack("goety:corruption_focus"),
-                        modStack("iron_spellbooks:netherite_spell_book"),
-                        modStack("iron_spellbooks:dragonskin_spell_book"),
+                        modStack("irons_spellbooks:netherite_spell_book"),
+                        modStack("irons_spellbooks:dragonskin_spell_book"),
                         modStack("ageofmythology:minecraft_ender_dragon_item"),
                         modStack("ageofmythology:cataclysm_the_leviathan_item"),
                         modStack("ageofmythology:bosses_of_mass_destruction_gauntlet_item")
@@ -145,12 +126,30 @@ public final class PedestalRecipes {
                         new ItemStack(Items.GLOWSTONE),
                         new ItemStack(Items.ENDER_EYE),
                         new ItemStack(Items.DIAMOND),
-                        modStack("deepdarker:heart_of_the_deep"),
+                        modStack("deeperdarker:heart_of_the_deep"),
                         new ItemStack(AgtModItems.TOPOLOGY_FUNDAMENTALS.get()),
                         modStack("ageofmythology:nature_shard"),
                         modStack("ageofmythology:dead_shard")
                 ),
                 new ItemStack(AgtModItems.FUNCTIONAL_ANALYSIS.get()),
+                9
+        ));
+    }
+
+    private static void addImaginaryCoreRecipe(List<PedestalRecipe> list) {
+        list.add(new PedestalRecipe(
+                List.of(
+                        modStack("alexsmobs:dimensional_carver"),
+                        modStack("alexsmobs:shattered_dimensional_carver"),
+                        modStack("goety_revelation:dimensional_will"),
+                        modStack("rsinfinitybooster:dimensional_card"),
+                        modStack("alexsmobs:farseer_arm"),
+                        modStack("traveloptics:pocket_black_hole"),
+                        modStack("l2complements:void_eye"),
+                        new ItemStack(Items.RECOVERY_COMPASS),
+                        modStack("traveloptics:eye_of_nothingness")
+                ),
+                new ItemStack(AgtModItems.IMAGINARY_CORE.get()),
                 9
         ));
     }

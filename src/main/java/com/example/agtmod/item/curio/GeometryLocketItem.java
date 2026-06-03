@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -72,6 +73,11 @@ public class GeometryLocketItem extends Item implements IsolatedTooltipTarget, C
             @Override
             public void onUnequip(SlotContext slotContext, ItemStack newStack) {
                 performUnequip(slotContext, newStack, stack);
+            }
+
+            @Override
+            public DropRule getDropRule(SlotContext slotContext, DamageSource source, int lootingLevel, boolean recentlyHit) {
+                return DropRule.ALWAYS_KEEP;
             }
         });
     }
