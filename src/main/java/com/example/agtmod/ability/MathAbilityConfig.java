@@ -120,13 +120,15 @@ public class MathAbilityConfig {
                             target.hurt(new ModDamageSource(MathDamageSources.MATH_DAMAGE,player),(float) math_damage);
                             HashSet<UUID> mathHitSet = new HashSet<>();
                             mathHitSet.add(target.getUUID());
-                            fractalPropagationHurt(serverPlayer, target, math_damage, math_damage, level, mathHitSet);
                             double math_real_damage = player.getAttributeValue(ModAttributes.MATH_REAL_DAMAGE.get());
                             double primaryRealDamage = math_real_damage * 0.5D;
                             TrueDamageService.applyDirectFromAttacker(target, primaryRealDamage, serverPlayer);
                             HashSet<UUID> hitSet = new HashSet<>();
                             hitSet.add(target.getUUID());
-                            fractalPropagation(serverPlayer, target, primaryRealDamage, primaryRealDamage, level, hitSet);
+                            if(GeometryLocketItem.isPlayerWearingLocket(player)) {
+                                fractalPropagationHurt(serverPlayer, target, math_damage, math_damage, level, mathHitSet);
+                                fractalPropagation(serverPlayer, target, primaryRealDamage, primaryRealDamage, level, hitSet);
+                            }
                             double kx = serverPlayer.getX() - target.getX();
                             double kz = serverPlayer.getZ() - target.getZ();
                             while (kx * kx + kz * kz < 1.0E-4) {
