@@ -27,7 +27,6 @@ public abstract class PlayerMixin extends LivingEntity {
     public void attackMixin(Entity pTarget, CallbackInfo ci) {
         if (pTarget instanceof LivingEntity living) {
             MinecraftForge.EVENT_BUS.post(new MathAttackEvent((Player) (Object) this, living));
-            ((Player) (Object) this).sendSystemMessage(Component.literal("触发袭击事件"));
         }
     }
 

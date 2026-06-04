@@ -9,7 +9,6 @@ public class MathRealHurt {
     public static void mathrealattack(LivingEntity attack, Entity hurt, double damage) {
         if (hurt instanceof LivingEntity living) {
             TrueDamageService.applyDirectFromAttacker(living, damage, attack);
-            attack.sendSystemMessage(Component.literal("真实伤害" + damage));
         }
     }
 

@@ -86,7 +86,6 @@ public class ForgeEventListener {
         if (b != 0.0D) {
             TrueDamageService.applyDirectFromAttacker(hurtEntity, b, attacker);
         }
-        attacker.sendSystemMessage(Component.literal("伤害实体"));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

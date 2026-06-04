@@ -61,7 +61,7 @@ public final class MathematicianAdditionalSpawn {
 
     private static final Set<StructureKey> PROCESSED_STRUCTURES = ConcurrentHashMap.newKeySet();
     private static final Set<Long> SPAWNED_GRID = ConcurrentHashMap.newKeySet();
-    private static boolean hasSpawnedStudent = false;
+    private static final Set<Long> SPAWNED_BIOME_GRID = ConcurrentHashMap.newKeySet();
 
     private static final int GRID = 3141;
     private static final int CHUNK_RADIUS = 4;
@@ -88,7 +88,7 @@ public final class MathematicianAdditionalSpawn {
     public static void onServerStopping(ServerStoppingEvent event) {
         PROCESSED_STRUCTURES.clear();
         SPAWNED_GRID.clear();
-        hasSpawnedStudent = false;
+        SPAWNED_BIOME_GRID.clear();
     }
 
     /* ==================================================================
@@ -207,8 +207,6 @@ public final class MathematicianAdditionalSpawn {
     private static void scanBiomeSurface(ServerLevel level, ServerPlayer player,
                                           ResourceKey<Biome> targetBiome,
                                           MathematicianTier tier) {
-        if (hasSpawnedStudent) return;
-
         int cx = player.chunkPosition().x;
         int cz = player.chunkPosition().z;
 
@@ -222,8 +220,10 @@ public final class MathematicianAdditionalSpawn {
                 BlockPos pos = new BlockPos(bx, topY + 99, bz);
                 if (!level.getBiome(pos).is(targetBiome)) continue;
 
-                // 整个终焉高原群系只生成一只一级数学家
-                hasSpawnedStudent = true;
+                // 1024 格（64 区块）间距去重，每个网格至多一只
+                long gridKey = ((long) ((cx + dx) / 64) << 32) | ((long) ((cz + dz) / 64) & 0xFFFFFFFFL);
+                if (!SPAWNED_BIOME_GRID.add(gridKey)) continue;
+
                 spawn(level, bx + 0.5, topY + 1.0, bz + 0.5, tier);
                 return;
             }
