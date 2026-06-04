@@ -217,14 +217,14 @@ public final class MathematicianAdditionalSpawn {
 
                 // 检查最高处是否为目标群系
                 int topY = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz);
-                BlockPos pos = new BlockPos(bx, topY + 99, bz);
+                BlockPos pos = new BlockPos(bx, topY + 150, bz);
                 if (!level.getBiome(pos).is(targetBiome)) continue;
 
                 // 1024 格（64 区块）间距去重，每个网格至多一只
                 long gridKey = ((long) ((cx + dx) / 64) << 32) | ((long) ((cz + dz) / 64) & 0xFFFFFFFFL);
                 if (!SPAWNED_BIOME_GRID.add(gridKey)) continue;
 
-                spawn(level, bx + 0.5, topY + 1.0, bz + 0.5, tier);
+                spawn(level, bx + 0.5, topY + 150, bz + 0.5, tier);
                 return;
             }
         }
