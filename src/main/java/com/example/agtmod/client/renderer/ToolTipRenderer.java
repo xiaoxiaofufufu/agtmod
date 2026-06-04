@@ -84,10 +84,6 @@ public final class ToolTipRenderer {
         int x = origin.x();
         int y = origin.y();
         updateTooltipSession(stack, components, width, height);
-        boolean isGeometryLocket = false;
-        if(stack.getItem() instanceof GeometryLocketItem) {
-            isGeometryLocket = true;
-        }
 
         renderBackGround(graphics, x, y, width, height);
         graphics.pose().pushPose();
@@ -109,6 +105,14 @@ public final class ToolTipRenderer {
             }
             lineY += component.getHeight();
         }
+        lineY = y;
+        for (int i = 0; i < components.size(); ++i) {
+            ClientTooltipComponent component = components.get(i);
+            component.renderImage(font, x, lineY, graphics);
+            lineY += component.getHeight() + (i == 0 ? 2 : 0);
+        }
+
+
         graphics.pose().popPose();
         graphics.bufferSource().endBatch();
     }

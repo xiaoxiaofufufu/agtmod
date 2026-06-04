@@ -18,6 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -95,6 +96,7 @@ public class MathAbilityConfig {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 ModNetwork.sendCyberGlitch(serverPlayer, 1.0F);
                 ForgeEventListener.startActiveBrainSkillBoost(serverPlayer);
+                level.playSound((Player)null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         });
     }

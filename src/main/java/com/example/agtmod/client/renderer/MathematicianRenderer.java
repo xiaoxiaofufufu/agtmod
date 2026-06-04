@@ -20,7 +20,6 @@ public class MathematicianRenderer extends MobRenderer<MathematicianMob, PlayerM
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull MathematicianMob entity) {
-        if(entity.getMathematicianTier().getIndex() != 0)return DefaultPlayerSkin.getDefaultSkin(entity.getUUID());
         return MathematicianSkins.textureFor(entity.getMathematicianTier());
     }
 
