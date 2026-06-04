@@ -203,8 +203,9 @@ public class GeometryLocketItem extends Item implements IsolatedTooltipTarget, C
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket4"));
             pTooltipComponents.add(Component.literal(""));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("314点")}));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("314%")}));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("314%")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("314%")}));
+
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.geometry_locket"));
         } else {

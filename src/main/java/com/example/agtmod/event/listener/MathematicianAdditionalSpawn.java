@@ -219,10 +219,10 @@ public final class MathematicianAdditionalSpawn {
 
                 // 检查最高处是否为目标群系
                 int topY = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz);
-                BlockPos pos = new BlockPos(bx, topY - 1, bz);
+                BlockPos pos = new BlockPos(bx, topY + 99, bz);
                 if (!level.getBiome(pos).is(targetBiome)) continue;
 
-                // 整个终焉高原全域只生成一只一级数学家
+                // 整个终焉高原群系只生成一只一级数学家
                 hasSpawnedStudent = true;
                 spawn(level, bx + 0.5, topY + 1.0, bz + 0.5, tier);
                 return;

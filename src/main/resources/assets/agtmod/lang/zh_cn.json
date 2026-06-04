@@ -24,6 +24,8 @@
   "agtmod.tooltip.math.knowledgecomprehension": "数理理解: 增加知识点",
   "agtmod.tooltip.math.constructofgeometry": "几何构想: 增加几何伤害",
   "agtmod.tooltip.math.mathonte.ability": "§7获得§r§4越限§r§7技能§r",
+  "agtmod.tooltip.math.mathematical_logic.ability": "§7获得§r§b几何射线§r§7技能§r",
+  "agtmod.tooltip.math.differential_geometry.ability": "§7获得§r§d虚数领域§r§7技能§r",
   "agtmod.skill.geometric_ray": "几何射线",
   "agtmod.skill.geometric_ray_desc": "造成数理和虚数伤害",
   "agtmod.skill.expanding_star_sphere": "虚数领域",

@@ -38,6 +38,8 @@ public class MathematicalLogic extends AOMRelicItem implements IsolatedTooltipTa
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+        pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.mathematical_logic.ability"));
+        pTooltipComponents.add(Component.literal(""));
         if (Screen.hasShiftDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("60%")}));
         } else if (Screen.hasControlDown()) {

@@ -142,7 +142,7 @@ public final class PedestalRecipes {
                         modStack("alexsmobs:dimensional_carver"),
                         modStack("alexsmobs:shattered_dimensional_carver"),
                         modStack("goety_revelation:dimensional_will"),
-                        modStack("rsinfinitybooster:dimensional_card"),
+                        modStack("rsinfinitybooster:dimension_card"),
                         modStack("alexsmobs:farseer_arm"),
                         modStack("traveloptics:pocket_black_hole"),
                         modStack("l2complements:void_eye"),
