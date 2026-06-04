@@ -186,5 +186,14 @@
   "jei.agtmod.pedestal.9": "反射基座合成",
 
   "advancements.agtmod.elementary_mathematics.title": "那年夏天",
-  "advancements.agtmod.elementary_mathematics.description": "人生若只如初见"
+  "advancements.agtmod.elementary_mathematics.description": "人生若只如初见",
+
+  "advancements.agtmod.transcend_limits.title": "超越极限",
+  "advancements.agtmod.transcend_limits.description": "拥有对数学超越常人的理解",
+
+  "advancements.agtmod.imaginary_core.title": "跨越虚无",
+  "advancements.agtmod.imaginary_core.description": "完成不可能之事",
+
+  "advancements.agtmod.geometry_locket.title": "折光",
+  "advancements.agtmod.geometry_locket.description": "偏折三相光芒——所视、所受、所往"
 }

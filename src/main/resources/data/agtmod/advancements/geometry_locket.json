@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "agtmod:geometry_locket"
+    },
+    "title": {
+      "translate": "advancements.agtmod.geometry_locket.title"
+    },
+    "description": {
+      "translate": "advancements.agtmod.geometry_locket.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "agtmod:elementary_mathematics",
+  "criteria": {
+    "has_geometry_locket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "agtmod:geometry_locket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_geometry_locket"
+    ]
+  ]
+}

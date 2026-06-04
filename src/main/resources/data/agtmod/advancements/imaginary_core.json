@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "agtmod:imaginary_core"
+    },
+    "title": {
+      "translate": "advancements.agtmod.imaginary_core.title"
+    },
+    "description": {
+      "translate": "advancements.agtmod.imaginary_core.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "agtmod:transcend_limits",
+  "criteria": {
+    "has_imaginary_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "agtmod:imaginary_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_imaginary_core"
+    ]
+  ]
+}
