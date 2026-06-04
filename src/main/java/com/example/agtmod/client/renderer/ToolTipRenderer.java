@@ -3,6 +3,7 @@ package com.example.agtmod.client.renderer;
 import com.example.agtmod.ExampleMod;
 import com.example.agtmod.client.font.CustomDynamicFont;
 import com.example.agtmod.client.tooltip.IsolatedTooltipTarget;
+import com.example.agtmod.item.curio.GeometryLocketItem;
 import com.example.agtmod.item.math.Mathmetical;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
@@ -83,6 +84,10 @@ public final class ToolTipRenderer {
         int x = origin.x();
         int y = origin.y();
         updateTooltipSession(stack, components, width, height);
+        boolean isGeometryLocket = false;
+        if(stack.getItem() instanceof GeometryLocketItem) {
+            isGeometryLocket = true;
+        }
 
         renderBackGround(graphics, x, y, width, height);
         graphics.pose().pushPose();
@@ -96,19 +101,13 @@ public final class ToolTipRenderer {
             if (spec != null) {
                 renderCustomLine(graphics, font, drawX, lineY, i, spec, now);
             } else {
-                int drawY = lineY;
-                int finalDrawX = drawX;
-                CustomDynamicFont.runWithExplicitColors(() ->
-                        component.renderText(font, finalDrawX, drawY, graphics.pose().last().pose(), graphics.bufferSource())
-                );
+                    int drawY = lineY;
+                    int finalDrawX = drawX;
+                    CustomDynamicFont.runWithExplicitColors(() ->
+                            component.renderText(font, finalDrawX, drawY, graphics.pose().last().pose(), graphics.bufferSource())
+                    );
             }
             lineY += component.getHeight();
-        }
-        lineY = y;
-        for (int i = 0; i < components.size(); ++i) {
-            ClientTooltipComponent component = components.get(i);
-            component.renderImage(font, x, lineY, graphics);
-            lineY += component.getHeight() + (i == 0 ? 2 : 0);
         }
         graphics.pose().popPose();
         graphics.bufferSource().endBatch();

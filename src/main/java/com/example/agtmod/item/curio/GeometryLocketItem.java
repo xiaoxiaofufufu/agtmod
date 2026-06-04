@@ -196,14 +196,16 @@ public class GeometryLocketItem extends Item implements IsolatedTooltipTarget, C
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         if (Screen.hasShiftDown()) {
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("314点")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("314%")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("314%")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.enter"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket0"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket1"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket2"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket3"));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.geometry_locket4"));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("314点")}));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler",new Object[]{Component.translatable("314%")}));
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("314%")}));
+
 
         } else if (Screen.hasControlDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.desc.geometry_locket"));

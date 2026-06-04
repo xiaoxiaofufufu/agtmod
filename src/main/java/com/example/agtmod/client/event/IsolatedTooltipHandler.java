@@ -69,6 +69,9 @@ public final class IsolatedTooltipHandler {
         for (int i = 0; i < elements.size(); i++) {
             Either<net.minecraft.network.chat.FormattedText, TooltipComponent> entry = elements.get(i);
             if (entry.left().isEmpty()) {
+                // 右值组件（如 Curios 注入的 TooltipComponent）不需要文本渲染，
+                // 加 sentinel 防止文本轮走默认 renderText() 产生重复白色文本。
+                CUSTOM_LINE_SPECS.put(i, new ToolTipRenderer.CustomLineSpec(null, ToolTipRenderer.CustomEffect.COLD_RAINBOW_ONLY));
                 continue;
             }
 
