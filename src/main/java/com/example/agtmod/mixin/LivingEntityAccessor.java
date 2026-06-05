@@ -19,6 +19,19 @@ public interface LivingEntityAccessor {
     @Accessor("dead")
     boolean agtmod$getDead();
 
+    @Accessor("dead")
+    @Mutable
+    void agtmod$setDead(boolean dead);
+
+    @Accessor("deathScore")
+    int agtmod$getDeathScore();
+
+    @Invoker("dropAllDeathLoot")
+    void agtmod$dropAllDeathLoot(DamageSource source);
+
+    @Invoker("createWitherRose")
+    void agtmod$createWitherRose(LivingEntity livingEntity);
+
     @Accessor("lastDamageSource")
     DamageSource agtmod$getLastDamageSource();
 
