@@ -6,6 +6,7 @@ import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.damage.damagesource.ModDamageSource;
 import com.example.agtmod.event.MathAttackEvent;
+import com.example.agtmod.mathgame.MathGameSessionManager;
 import com.example.agtmod.particle.ModParticles;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -167,6 +169,14 @@ public class ForgeEventListener {
         if(entity instanceof Player player){
             float deduction = (float)player.getAttributeValue(ModAttributes.DEDUCTION_OF_DAMAGE.get());
             event.setAmount(event.getAmount() * (1 - deduction));
+        }
+    }
+
+    /** 玩家在答题中死亡时强制清理 MathGame 会话，释放被冻结的数学家。 */
+    @SubscribeEvent
+    public static void onPlayerDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            MathGameSessionManager.clearSessionsForPlayer(player);
         }
     }
 

@@ -209,6 +209,19 @@ public final class MathGameSessionManager {
         sendTradeFeedback(player, msg);
     }
 
+    /** 玩家死亡时强制释放其所有答题会话（关闭界面不发送网络包，服务器残留）。 */
+    public static void clearSessionsForPlayer(ServerPlayer player) {
+        UUID pid = player.getUUID();
+        UUID sessionId = PLAYER_ACTIVE_SESSION.remove(pid);
+        if (sessionId == null) {
+            return;
+        }
+        MathGameSession session = BY_SESSION.remove(sessionId);
+        if (session != null) {
+            popMobTradeFreeze(player.level(), session.mathematicianId);
+        }
+    }
+
     public static void clearSessionsForMob(ServerLevel level, java.util.UUID mathematicianId) {
         BY_SESSION.entrySet().removeIf(e -> {
             if (e.getValue().mathematicianId.equals(mathematicianId)) {
