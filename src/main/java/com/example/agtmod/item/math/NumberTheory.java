@@ -33,6 +33,8 @@ public class NumberTheory extends AOMRelicItem implements IsolatedTooltipTarget 
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+        pTooltipComponents.add(Component.translatable("agtmod.item.effect.immune",new Object[]{Component.translatable("ageofmythology.damagetype.in_wall")}));
+        pTooltipComponents.add(Component.translatable("agtmod.tooltip.enter"));
         if (Screen.hasShiftDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("80点")}));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("20%")}));

@@ -26,14 +26,14 @@ public class Ruler extends AOMRelicItem implements IsolatedTooltipTarget {
 
 
     public Ruler(Properties properties, AOMSkullProps props) {
-        super(properties.rarity(Rarity.COMMON), props.clearAll().add(AgtModItemsConfig.getConstructOfGeometryModifier(MobVariant.RULER.getSkullType(), 0.15, AttributeModifier.Operation.ADDITION)));
+        super(properties.rarity(Rarity.COMMON), props.clearAll().add(AgtModItemsConfig.getKnowledgeComprehensionModifier(MobVariant.RULER.getSkullType(), 0.15, AttributeModifier.Operation.ADDITION)));
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         if (Screen.hasShiftDown()) {
-            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry.ruler", new Object[]{Component.translatable("15%")}));
+            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("15%")}));
 //            pTooltipComponents.add(Component.literal(""));
 //            pTooltipComponents.add(Component.literal(""));
 //            pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.constructofgeometry"));

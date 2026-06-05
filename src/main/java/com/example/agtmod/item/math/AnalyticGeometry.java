@@ -35,6 +35,9 @@ public class AnalyticGeometry extends AOMRelicItem implements IsolatedTooltipTar
     @Override
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+        pTooltipComponents.add(Component.translatable("agtmod.item.effect.immune",new Object[]{Component.translatable("effect.minecraft.blindness")}));
+        pTooltipComponents.add(Component.translatable("agtmod.item.effect.immune",new Object[]{Component.translatable("effect.minecraft.darkness")}));
+        pTooltipComponents.add(Component.translatable("agtmod.tooltip.enter"));
         if (Screen.hasShiftDown()) {
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgepoint.mathmetical", new Object[]{Component.translatable("40点")}));
             pTooltipComponents.add(Component.translatable("agtmod.tooltip.math.knowledgecomprehension.mathmetical", new Object[]{Component.translatable("10%")}));
