@@ -4,9 +4,6 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "agtmod.refmap.json",
   "mixins": [
-    "FontAccessor",
-    "MinecraftAccessor",
-    "GuiGraphicsAccessor",
     "DamageResourcesAccessor",
     "LivingEntityAccessor",
     "LivingEntityMixin",
@@ -16,6 +13,9 @@
     "MerchantMenuMixin"
   ],
   "client": [
+    "FontAccessor",
+    "MinecraftAccessor",
+    "GuiGraphicsAccessor",
     "ItemRendererMixin",
     "PlayerModelMixin",
     "GameRendererMixin",

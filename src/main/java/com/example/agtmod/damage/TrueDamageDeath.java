@@ -34,6 +34,7 @@ public final class TrueDamageDeath {
             return;
         }
         DamageSource source = TrueDamageKillCredit.resolveDeathSource(entity, preferredSource);
+        accessor.agtmod$setDead(true);  // Mark dead before third-party callbacks can re-enter setHealth().
 
         Entity entitySource = source.getEntity();
         LivingEntity killCredit = entity.getKillCredit();

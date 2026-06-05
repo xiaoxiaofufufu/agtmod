@@ -104,17 +104,9 @@ public final class ReflectiveSyncedHealthMirror {
 
     private static boolean shouldIncludeCandidate(
             Field field, EntityDataAccessor<?> accessor, LivingEntity entity, SynchedDataReflection refl) {
-        if (isMaxHealthName(field)) {
-            return false;
-        }
-        if (isHealthName(field)) {
-            return true;
-        }
-        if (isFloatOrDoubleSerializer(accessor)) {
-            return true;
-        }
-        Object cur = refl.readDataItemValue(entity.getEntityData(), accessor);
-        return cur instanceof Float || cur instanceof Double;
+        // Only mirror fields that are explicitly named like health. Many mobs store
+        // size, growth, animation, or scale values in float/double synced data too.
+        return isHealthName(field) && isFloatOrDoubleSerializer(accessor);
     }
 
     /**
