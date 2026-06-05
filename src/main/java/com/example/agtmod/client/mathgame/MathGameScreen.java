@@ -272,7 +272,7 @@ public final class MathGameScreen extends Screen {
                 int px = originX + x * cell;
                 int py = originY + y * cell;
                 boolean blk = akariBlack[i] != 0;
-                int col = blk ? 0xFF303030 : 0xFFFFFFFF;
+                int col = blk ? 0xFF000000 : 0xFFFFFFFF;
                 g.fill(px, py, px + cell - 1, py + cell - 1, col);
                 if (blk) {
                     int c = akariClue[i];
@@ -280,7 +280,7 @@ public final class MathGameScreen extends Screen {
                         g.drawString(this.font, String.valueOf(c), px + 6, py + 8, 0xFFFFAA, false);
                     }
                 } else if (akariLamp[i] != 0) {
-                    g.drawString(this.font, "*", px + 8, py + 6, 0xFFFF00, false);
+                    g.drawString(this.font, "*", px + 8, py + 6, 0x000000FF, false);
                 }
             }
         }
@@ -293,7 +293,7 @@ public final class MathGameScreen extends Screen {
             for (int x = 0; x <= w; x++) {
                 int px = originX + x * cell;
                 int py = originY + y * cell;
-                g.fill(px - 1, py - 1, px + 2, py + 2, 0xFF000000);
+                g.fill(px - 1, py - 1, px + 2, py + 2, 0xFFFFFFFF);
             }
         }
         for (int y = 0; y <= h; y++) {
@@ -302,7 +302,7 @@ public final class MathGameScreen extends Screen {
                 if (slitherHorizEdges != null && idx < slitherHorizEdges.length && slitherHorizEdges[idx] != 0) {
                     int x0 = originX + x * cell;
                     int y0 = originY + y * cell;
-                    g.fill(x0 + 2, y0 - 1, x0 + cell - 2, y0 + 3, 0xFF000000);
+                    g.fill(x0 + 2, y0 - 1, x0 + cell - 2, y0 + 3, 0xFFFFFFFF);
                 }
             }
         }
@@ -312,7 +312,7 @@ public final class MathGameScreen extends Screen {
                 if (slitherVertEdges != null && idx < slitherVertEdges.length && slitherVertEdges[idx] != 0) {
                     int x0 = originX + x * cell;
                     int y0 = originY + y * cell;
-                    g.fill(x0 - 1, y0 + 2, x0 + 3, y0 + cell - 2, 0xFF000000);
+                    g.fill(x0 - 1, y0 + 2, x0 + 3, y0 + cell - 2, 0xFFFFFFFF);
                 }
             }
         }
@@ -324,7 +324,7 @@ public final class MathGameScreen extends Screen {
                 if (cl != null && y * w + x < cl.length) {
                     int clue = cl[y * w + x];
                     if (clue >= 0) {
-                        g.drawString(this.font, String.valueOf(clue), px, py, 0x303030, false);
+                        g.drawString(this.font, String.valueOf(clue), px, py, 0xFFFFFFFF, false);
                     }
                 }
             }
@@ -346,8 +346,8 @@ public final class MathGameScreen extends Screen {
                 String text = sb.toString();
                 int tw = this.font.width(text);
                 int tx = originX - 4 - tw;
-                int ty = originY + y * cell + (cell - this.font.lineHeight) / 2 + this.font.lineHeight;
-                g.drawString(this.font, text, tx, ty, 0xFF404040, false);
+                int ty = originY + y * cell + (cell - this.font.lineHeight) / 2;
+                g.drawString(this.font, text, tx, ty, 0xFFFFFFFF, false);
             }
         }
 
@@ -359,7 +359,7 @@ public final class MathGameScreen extends Screen {
                 String s = String.valueOf(hints[hi]);
                 int tw = this.font.width(s);
                 int ty = originY - 6 - (hints.length - hi) * (this.font.lineHeight + 1);
-                g.drawString(this.font, s, cx - tw / 2, ty, 0xFF404040, false);
+                g.drawString(this.font, s, cx - tw / 2, ty, 0xFFFFFFFF, false);
             }
         }
 

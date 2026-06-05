@@ -1,10 +1,12 @@
 package com.example.agtmod.mixin;
 
+import com.eeeab.eeeabsmobs.sever.entity.test.EntityTester;
 import com.example.agtmod.damage.MathDamageSources;
 import com.example.agtmod.damage.TrueDamageDeath;
 import com.example.agtmod.damage.TrueDamageService;
 import com.example.agtmod.damage.TrueHealthManager;
 import com.example.agtmod.entity.MathematicianMob;
+import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -39,16 +41,18 @@ public abstract class LivingEntityMixin extends Entity {
 
     @Inject(method = "setHealth", at = @At("HEAD"), cancellable = true)
     public void setHealthMixin(float health, CallbackInfo ci) {
-        ci.cancel();
         LivingEntity entity = (LivingEntity) (Object) this;
-        float cur = TrueHealthManager.getEffectiveHealth(entity);
-        float delta = health - cur;
-        if (delta < 0.0F && entity instanceof MathematicianMob mob) {
-            float dmg = -delta;
-            dmg = mob.applyNonRealDamageCap(dmg, null);
-            health = cur - dmg;
+        if(!entity.getType().getDescriptionId().startsWith("entity.dummmmmmy") && !entity.getType().getDescriptionId().startsWith("entity.tester")) {
+            ci.cancel();
+            float cur = TrueHealthManager.getEffectiveHealth(entity);
+            float delta = health - cur;
+            if (delta < 0.0F && entity instanceof MathematicianMob mob) {
+                float dmg = -delta;
+                dmg = mob.applyNonRealDamageCap(dmg, null);
+                health = cur - dmg;
+            }
+            TrueHealthManager.setTrueHealth(entity, health, null);
         }
-        TrueHealthManager.setTrueHealth(entity, health, null);
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))

@@ -59,6 +59,9 @@ public final class TrueDamageDeath {
             entity.level().broadcastEntityEvent(entity, (byte) 3);
         }
         entity.setPose(Pose.DYING);
+        if(entity.getType().getDescriptionId().startsWith("entity.dummmmmmy")){
+            entity.remove(Entity.RemovalReason.DISCARDED);
+        }
         // === 内联结束 ===
     }
 }
