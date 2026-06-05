@@ -28,7 +28,7 @@
       "item": "minecraft:book"
     },
     "P": {
-      "tag": "minecraft:pressure_plates"
+      "item": "minecraft:oak_pressure_plate"
     }
   },
   "result": {

@@ -8,6 +8,7 @@ import com.example.agtmod.entity.ModEntities;
 import com.example.agtmod.item.AgtModItems;
 import com.example.agtmod.particle.ModParticles;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.CreativeModeTab;
@@ -53,7 +54,7 @@ public class ExampleMod {
                 output.accept(AgtModItems.THEOREM_PROVER.get());
                 output.accept(AgtModItems.THEOREM_PEDESTAL_ITEM.get());
                 output.accept(AgtModItems.IMAGINARY_CORE.get());
-            })
+            }).title(Component.translatable("title.agtmod_tab.text"))
             .build());
 
     public ExampleMod(FMLJavaModLoadingContext context) {

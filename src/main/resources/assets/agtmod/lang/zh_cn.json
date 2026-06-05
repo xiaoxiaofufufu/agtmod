@@ -1,4 +1,5 @@
 {
+  "title.agtmod_tab.text": "数理",
   "agtmod.tooltip.math.knowledgepoint.mathmetical": "知识点: %s",
   "agtmod.tooltip.math.knowledgecomprehension.mathmetical": "数理理解: %s",
   "item.agtmod.math_metical": "自然哲学的数学原理",
@@ -201,6 +202,16 @@
   "agtmod.item.effect.immune": "§7免疫%s§r",
   "agtmod.item.effect.get": "§7获得%s§r",
   "agtmod.effect.fire": "§6火焰§r",
-  "agtmod.geometry_locket.quantum.enabled": "闪避启动",
-  "agtmod.geometry_locket.quantum.disabled": "闪避禁用"
+  "agtmod.effect.blindness": "§7失明§r",
+  "agtmod.effect.darkness": "§0黑暗§r",
+  "agtmod.effect.lava": "§c熔岩§r",
+  "agtmod.effect.weakness": "§7虚弱§r",
+  "agtmod.effect.wither": "§0凋零§r",
+  "agtmod.damagetype.fall": "§7掉落伤害§r",
+  "agtmod.damagetype.in_wall": "§7窒息伤害§r",
+  "agtmod.effect.slowness": "§8缓慢§r",
+  "agtmod.geometry_locket.quantum.enabled": "闪避启用",
+  "agtmod.geometry_locket.quantum.disabled": "闪避禁用",
+  "key.categories.agtmod.geometry_locket": "折光项链",
+  "key.agtmod.quantum_toggle": "开启闪避功能"
 }
