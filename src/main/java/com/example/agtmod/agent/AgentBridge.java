@@ -18,6 +18,11 @@ public final class AgentBridge {
     public static void setLivingEntityHealth(Object entity, float health) {
         if (!(entity instanceof LivingEntity livingEntity)) return;
 
+        if (livingEntity.getType().getDescriptionId().startsWith("entity.dummmmmmy")
+                || livingEntity.getType().getDescriptionId().startsWith("entity.tester")) {
+            return;
+        }
+
         float cur = TrueHealthManager.getEffectiveHealth(livingEntity);
         float delta = health - cur;
 

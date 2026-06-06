@@ -43,7 +43,6 @@ public abstract class LivingEntityMixin extends Entity {
 
         if (entity.getType().getDescriptionId().startsWith("entity.dummmmmmy")
                 || entity.getType().getDescriptionId().startsWith("entity.tester")) {
-            ci.cancel();
             return;
         }
 
