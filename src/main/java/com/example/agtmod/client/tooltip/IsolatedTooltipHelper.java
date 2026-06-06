@@ -12,13 +12,11 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 默认收集：标题行 + {@link net.minecraft.world.item.Item#appendHoverText} 产生的文案（转为纯文本）。
- */
+
 public final class IsolatedTooltipHelper {
-    /** 标题行默认颜色（白） */
+
     public static final int DEFAULT_TITLE_COLOR = 0xFFFFFFFF;
-    /** 正文默认颜色（灰） */
+
     public static final int DEFAULT_BODY_COLOR = 0xFFAAAAAA;
 
     private IsolatedTooltipHelper() {

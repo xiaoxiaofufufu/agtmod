@@ -10,9 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * 星空平坦维度：拦截爆炸等导致的 destroyBlock（BreakEvent 未必覆盖全部路径）。
- */
+
 @Mixin(Level.class)
 public abstract class LevelMixin {
 

@@ -9,7 +9,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** 右键数学家后的枢纽：进入思维挑战或草稿纸商店 */
 public final class MathematicianHubScreen extends Screen {
 
     private final OpenMathematicianHubPacket packet;

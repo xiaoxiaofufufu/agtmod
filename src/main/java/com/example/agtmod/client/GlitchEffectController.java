@@ -3,9 +3,7 @@ package com.example.agtmod.client;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-/**
- * 客户端花屏：名义强度的三分之一撑满第 1 秒；第二段从<strong>第一段强度的一半</strong>（名义 × 1/6）起线性衰减至 0，铺满余下 14 秒。
- */
+
 @OnlyIn(Dist.CLIENT)
 public final class GlitchEffectController {
     public static final GlitchEffectController INSTANCE = new GlitchEffectController();
@@ -13,7 +11,7 @@ public final class GlitchEffectController {
     /** 单次触发的总持续时间（秒）。 */
     private static final float TOTAL_DURATION_SEC = 15.0F;
 
-    /** 第一段（名义强度的 1/3）持续的秒数。 */
+    /** 第一段持续的秒数。 */
     private static final float FIRST_PHASE_SEC = 1.0F;
 
     private boolean active;

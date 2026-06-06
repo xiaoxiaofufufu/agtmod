@@ -9,10 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * 星穹延后绘制仍挂在 {@link GameRenderer#renderLevel}；花屏 PostChain 挂在 {@link GameRenderer#render} 末尾，
- * 以便采样已含 HUD、背包、暂停菜单等全部 GUI 的 {@code minecraft:main} 画面。
- */
+
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
 

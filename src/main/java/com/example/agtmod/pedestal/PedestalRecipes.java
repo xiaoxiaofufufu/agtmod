@@ -25,17 +25,17 @@ public final class PedestalRecipes {
     private static List<PedestalRecipe> buildRecipes() {
         List<PedestalRecipe> list = new ArrayList<>();
 
-        // 几何原本：锋利V武器阵
+
         addElementsOfGeometryRecipe(list);
-        // 解析几何原理：维度Boss遗物阵
+
         addAnalyticGeometryRecipe(list);
-        // 拓扑学基础：六星阵
+
         addTopologyFundamentalsRecipe(list);
-        // 数论概论：书库阵
+
         addNumberTheoryRecipe(list);
-        // 泛函分析通论：九宫阵
+
         addFunctionalAnalysisRecipe(list);
-        // 虚数原核：维度奇点阵
+
         addImaginaryCoreRecipe(list);
 
         return list;

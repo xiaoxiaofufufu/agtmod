@@ -13,7 +13,7 @@ public final class StarSphereWorldRenderer {
 
     private StarSphereWorldRenderer() {}
 
-    /** 是否有当前维度下半径大于 0 的可视星穹（用于光影延后绘制判定）。 */
+
     public static boolean hasVisibleStarSphere(ClientLevel level, float partialTick) {
         for (StarSphereEffect effect : StarSphereEffectManager.INSTANCE.getEffects()) {
             if (!level.dimension().location().equals(effect.dimension())) {

@@ -16,7 +16,6 @@ float easeInCubic(float t) {
     return t * t * t;
 }
 
-/** 慢→骤快→在峰值维持穿梭感（末段不坍缩回原位） */
 float riftEnvelope(float p) {
     if (p < 0.10) {
         return easeInCubic(p / 0.10) * 0.28;

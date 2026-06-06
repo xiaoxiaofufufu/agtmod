@@ -16,7 +16,6 @@ public abstract class MerchantMenuMixin {
     @Shadow
     private Merchant trader;
 
-    /** 非实体商人：原版仍用距离与村民存活判断，此处改为数学家存活与距离 */
     @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
     private void agtmod_stillValid(Player player, CallbackInfoReturnable<Boolean> cir) {
         if (this.trader instanceof DraftPaperMerchant dm) {

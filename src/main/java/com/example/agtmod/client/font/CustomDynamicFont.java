@@ -16,9 +16,7 @@ import java.util.function.Function;
 // 仅客户端
 @net.minecraftforge.api.distmarker.OnlyIn(net.minecraftforge.api.distmarker.Dist.CLIENT)
 public class CustomDynamicFont extends Font{
-    /**
-     * 为 true 时，tooltip 自绘等场景按传入颜色渲染，不套用彩虹覆盖逻辑。
-     */
+
     private static final ThreadLocal<Boolean> USE_EXPLICIT_COLORS = ThreadLocal.withInitial(() -> false);
 
     public static void runWithExplicitColors(Runnable runnable) {

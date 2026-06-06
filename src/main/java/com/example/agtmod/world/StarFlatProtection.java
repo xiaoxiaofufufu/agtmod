@@ -8,9 +8,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import com.example.agtmod.ExampleMod;
 
-/**
- * 星空平坦维度：阻止方块被破坏（创造模式可绕过以便调试）。
- */
+
 @Mod.EventBusSubscriber(modid = ExampleMod.MODID)
 public final class StarFlatProtection {
     private StarFlatProtection() {}

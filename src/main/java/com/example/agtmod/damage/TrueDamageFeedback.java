@@ -8,10 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * 真实伤害绕过 {@link LivingEntity#hurt} 时补上服务端一侧的原版受击反馈：
- * 红闪与击退朝向同步（{@link ServerLevel#broadcastDamageEvent}）、受击音效（{@link LivingEntity#playHurtSound}）。
- */
+
 public final class TrueDamageFeedback {
 
     private TrueDamageFeedback() {}

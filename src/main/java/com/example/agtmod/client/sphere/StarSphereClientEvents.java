@@ -28,9 +28,9 @@ public final class StarSphereClientEvents {
         }
         ClientLevel level = (ClientLevel) mc.level;
         var buffer = mc.renderBuffers().bufferSource();
-        // 光影包启用时：星穹等延后到 GameRenderer#renderLevel 末尾（见 StarSphereDeferredPass）；足部饰品几何体每帧在此绘制
+        // 光影包启用时：星穹等延后到 GameRenderer#renderLevel 末尾（见 StarSphereDeferredPass）；几何体每帧在此绘制
         if (!StarSphereDeferredPass.captureForDeferredEnd(event)) {
-            // 自建模型矩阵（仅 -camera）；每个星穹单独 endBatch 并设置球心 uniform（见 StarSphereWorldRenderer）
+
             StarSphereWorldRenderer.renderLevelEffects(buffer, event.getPartialTick(), event.getCamera(), level);
             StarFlatDimensionRendering.render(buffer, event.getPartialTick(), event.getCamera(), level);
             GeometricRayRenderer.render(buffer, event.getPartialTick(), event.getCamera(), level);

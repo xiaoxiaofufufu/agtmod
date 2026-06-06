@@ -21,13 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * 扫描 {@link EntityDataAccessor} 静态字段后，经反射取 {@link SynchedEntityData.DataItem} 并直接写入数值，
- * 再触发与原版 {@link SynchedEntityData#set} 等价的脏标记与实体回调（尽量不走可被模组拦截的公开 set）。
- *
- * <p>候选字段：① 名称含 HEALTH 且不含 MAXHEALTH；② 序列化为 FLOAT 或 DOUBLE；③ 当前实体上该槽 {@link DataItem} 存的是
- * {@link Float} 或 {@link Double}。</p>
- */
+
 //灵感来源于梦幻终焉
 public final class ReflectiveSyncedHealthMirror {
 
@@ -35,7 +29,6 @@ public final class ReflectiveSyncedHealthMirror {
 
     private ReflectiveSyncedHealthMirror() {}
 
-    /** 1.20.1 未必存在 DOUBLE 常量，启动时反射缓存。 */
     @Nullable
     private static final EntityDataSerializer<?> SERIALIZER_DOUBLE = resolveDoubleSerializer();
 
@@ -109,9 +102,7 @@ public final class ReflectiveSyncedHealthMirror {
         return isHealthName(field) && isFloatOrDoubleSerializer(accessor);
     }
 
-    /**
-     * 子类优先遍历；同一 id 只保留一次。
-     */
+
     private static List<EntityDataAccessor<?>> discoverMirroredAccessors(
             Class<? extends LivingEntity> klass, LivingEntity entity) {
         SynchedDataReflection refl = sync();
@@ -151,9 +142,7 @@ public final class ReflectiveSyncedHealthMirror {
         return CACHE.computeIfAbsent(klass.getName(), k -> discoverMirroredAccessors(klass, entity));
     }
 
-    /**
-     * 将权威血量写入除原版 DATA_HEALTH / 本 mod 数学池以外的、扫描到的同步槽。
-     */
+
     public static void applyMirrors(
             LivingEntity entity,
             float clampedHealth,
@@ -185,7 +174,6 @@ public final class ReflectiveSyncedHealthMirror {
         }
     }
 
-    /** 反射不可用时退回公开 API（可能更易被其它模组看见）。 */
     @SuppressWarnings("unchecked")
     private static void fallbackSet(
             LivingEntity entity,
@@ -216,9 +204,7 @@ public final class ReflectiveSyncedHealthMirror {
         applyMirrors(entity, clampedHealth, vanilla, TrueHealthManager.MATH_REAL_HEALTH_DATA);
     }
 
-    /**
-     * 反射 {@link SynchedEntityData} / {@code DataItem} / {@link Entity} 同步回调（名称按运行时解析，兼容映射）。
-     */
+
     private static final class SynchedDataReflection {
         @Nullable
         private final MethodHandle getItemHandle;

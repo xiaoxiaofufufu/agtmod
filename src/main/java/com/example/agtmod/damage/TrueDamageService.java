@@ -6,9 +6,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * 统一入口：所有「绝对真实伤害」扣血、死亡与 {@link LivingEntity#hurt} / {@link LivingEntity#actuallyHurt} 短路逻辑。
- */
+
 public final class TrueDamageService {
 
     private TrueDamageService() {}
@@ -21,10 +19,7 @@ public final class TrueDamageService {
         }
     }
 
-    /**
-     * {@link LivingEntity#hurt} 与 {@link LivingEntity#actuallyHurt} 共用：扣权威血池，绕过护甲/抗性/后续 ModifyArg；
-     * 成功后补齐原版受击红闪/广播/音效。
-     */
+
     public static boolean applyMathRealDamagePipeline(LivingEntity victim, float amount, DamageSource source) {
         if (victim == null || ((LivingEntityAccessor) victim).agtmod$getDead()) {
             return false;
@@ -50,7 +45,6 @@ public final class TrueDamageService {
         return victim.damageSources().generic();
     }
 
-    /** 攻击链：使用注册的伤害类型构造来源。 */
     public static void applyDirectFromAttacker(LivingEntity victim, double damage, LivingEntity attacker) {
         if (!(damage > 0) || victim == null || attacker == null) {
             return;

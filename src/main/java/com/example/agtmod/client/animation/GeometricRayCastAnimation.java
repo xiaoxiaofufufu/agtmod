@@ -10,9 +10,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * 几何射线施法：双手朝视线方向前推（由 {@link com.example.agtmod.mixin.PlayerModelMixin} 写入姿态）。
- */
+
 public final class GeometricRayCastAnimation {
 
     private static final Map<UUID, CastState> ACTIVE = new HashMap<>();

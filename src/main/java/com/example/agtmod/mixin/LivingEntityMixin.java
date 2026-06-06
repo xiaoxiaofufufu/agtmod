@@ -83,7 +83,6 @@ public abstract class LivingEntityMixin extends Entity {
         cir.cancel();
     }
 
-    /** 双保险：仅走 {@link LivingEntity#actuallyHurt} 时仍在此短路真实伤害，避免后续对伤害量的改写。 */
     @Inject(method = "actuallyHurt", at = @At("HEAD"), cancellable = true)
     private void agtmod$shortCircuitActuallyHurtMathReal(DamageSource source, float damageAmount, CallbackInfo ci) {
         if (!source.is(MathDamageSources.MATH_REAL_DAMAGE)) {
@@ -98,15 +97,7 @@ public abstract class LivingEntityMixin extends Entity {
         ci.cancel();
     }
 
-    /** 权威池已为 0 但仍存活时的兜底（防止第三方改写 health 导致不同步）。 */
-//    @Inject(method = "tick", at = @At("TAIL"))
-//    private void agtmod$authorityDeathGate(CallbackInfo ci) {
-//        LivingEntity self = (LivingEntity) (Object) this;
-//        if (self.level().isClientSide()) {
-//            return;
-//        }
-//        TrueDamageDeath.tryFinish(self, null);
-//    }
+
 
     @Inject(method = {"addAdditionalSaveData"}, at = @At("TAIL"))
     private void addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {

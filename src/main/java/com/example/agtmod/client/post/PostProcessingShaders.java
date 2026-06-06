@@ -13,9 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import org.slf4j.Logger;
 
-/**
- * 使用原版 {@link PostChain} 跑注册的后处理（参考第三方 PostProcessingShaders）。
- */
+
 public final class PostProcessingShaders implements ResourceManagerReloadListener {
     public static final PostProcessingShaders INSTANCE = new PostProcessingShaders();
 
@@ -30,7 +28,6 @@ public final class PostProcessingShaders implements ResourceManagerReloadListene
     private int prevWidth;
     private int prevHeight;
 
-    /** 每帧客户端 RenderTick START 清零；同一帧多次派发只跑第一次 PostChain。 */
     private boolean postDispatchedThisFrame;
 
     private boolean warnedChainMissing;
@@ -38,14 +35,11 @@ public final class PostProcessingShaders implements ResourceManagerReloadListene
 
     private PostProcessingShaders() {}
 
-    /** 由客户端 {@link net.minecraftforge.event.TickEvent.RenderTickEvent} Phase.START 调用。 */
     public void beginPostFrame() {
         postDispatchedThisFrame = false;
     }
 
-    /**
-     * 由 {@link GameRendererMixin} 在 {@code GameRenderer#render} 返回时调用（世界 + HUD + 当前 Screen 均已画入主帧缓冲）。
-     */
+
     public void dispatchPostEffects(float partialTicks) {
         if (postDispatchedThisFrame) {
             return;

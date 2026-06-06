@@ -7,11 +7,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/**
- * 虚数原核完成蓄力后的维度传送。
- */
+
 public final class StarFlatDimensionTravel {
-    /** 传送落点：站在地表顶面之上，实体 Y 至少为该值（草顶 Y=64 → 站立 Y=65） */
+
     private static final double MIN_TELEPORT_ENTITY_Y = 65.0;
 
     private StarFlatDimensionTravel() {}

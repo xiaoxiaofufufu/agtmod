@@ -22,13 +22,7 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 
 
-/**
 
- * 光影（Iris/Oculus）开启时，关卡阶段绘制会被管线改写；在 {@link net.minecraft.client.renderer.GameRenderer#renderLevel}
-
- * 末尾再绘制星穹，与 {@link com.example.agtmod.mixin.GameRendererMixin} 配合。
-
- */
 
 public final class StarSphereDeferredPass {
 
@@ -48,7 +42,7 @@ public final class StarSphereDeferredPass {
 
 
 
-    /** 每帧 {@code GameRenderer#renderLevel} 开头调用，丢弃未完成的一帧延后绘制，避免状态泄漏。 */
+
 
     public static void onRenderLevelHead() {
 
@@ -66,11 +60,7 @@ public final class StarSphereDeferredPass {
 
 
 
-    /**
 
-     * 在 {@link RenderLevelStageEvent.Stage#AFTER_PARTICLES} 调用：若应延后则写入上下文并返回 true（调用方勿再即时绘制）。
-
-     */
 
     public static boolean captureForDeferredEnd(RenderLevelStageEvent event) {
 

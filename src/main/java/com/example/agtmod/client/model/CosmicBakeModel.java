@@ -43,12 +43,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Name: Avaritia-forge / CosmicbakeModel
- * Author: cnlimiter
- * CreateTime: 2023/9/24 4:41
- * Description:
- */
+
 
 public final class CosmicBakeModel implements BakedModel {
     private static final ItemModelGenerator ITEM_MODEL_GENERATOR = new ItemModelGenerator();

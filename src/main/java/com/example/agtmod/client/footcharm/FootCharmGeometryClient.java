@@ -20,13 +20,10 @@ import java.util.HashSet;
 import java.util.List;
 import top.theillusivec4.curios.api.CuriosApi;
 
-/**
- * 装备几何足饰时：玩家周身漂浮的线框小几何体。
- * <p>棱边用 {@link com.mojang.blaze3d.vertex.VertexFormat.Mode#QUADS} 绘制窄条带；闭合折线在顶点做斜接，使相邻段宽边共线贴紧。</p>
- */
+
 public final class FootCharmGeometryClient {
 
-    /** 空间棱边条带半宽 */
+
     private static final float RIBBON_HALF_WIDTH_3D = 0.0024F;
 
     private static final int LIFE_TICKS = 34;

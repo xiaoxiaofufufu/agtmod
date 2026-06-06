@@ -7,9 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
-/**
- * 将 {@link Component} 转为纯文本（遍历文案片段），避免沿用可被拦截的 {@link net.minecraft.network.chat.Style} 着色语义。
- */
+
 public final class TooltipPlainText {
     private TooltipPlainText() {
     }

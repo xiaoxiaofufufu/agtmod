@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
 
 import java.util.List;
 
-/** 做题前的准备界面；点击开始后才打开 {@link MathGameScreen} 并开始计时 */
+
 public final class MathGameIntroScreen extends Screen {
 
     private static final int FOOTER = 36;

@@ -9,10 +9,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 
-/**
- * 主射线圆柱：勿用 {@link RenderType#lightning()}（闪电管线带加法混合，黑色也会显得发灰）。
- * 使用 {@link GameRenderer#getPositionColorShader} + 半透明混合，顶点 alpha 由 {@link GeometricRayRenderer} 控制。
- */
+
 public final class MathRayRenderTypes {
 
     public static final RenderType MATH_RAY_BEAM_SOLID = RenderType.create(
@@ -30,9 +27,7 @@ public final class MathRayRenderTypes {
                     .createCompositeState(false)
     );
 
-    /**
-     * {@link CosmicBeamShader}：顶点不着色光照图，避免 Iris 延后绘制末尾 Sampler2 失效导致全黑。
-     */
+
     public static final RenderType MATH_RAY_COSMIC = RenderType.create(
             ExampleMod.MODID + ":math_ray_cosmic",
             DefaultVertexFormat.BLOCK,

@@ -11,7 +11,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class TrueHealthManager {
 
-    /** 与同步字段同用；表示尚未从原版 DATA_HEALTH_ID 引导。 */
     public static final float UNINITIALIZED = -1.0F;
 
     public static EntityDataAccessor<Float> MATH_REAL_HEALTH_DATA;
@@ -20,7 +19,6 @@ public class TrueHealthManager {
         return entity.getEntityData().get(MATH_REAL_HEALTH_DATA) == UNINITIALIZED;
     }
 
-    /** 用于显示/逻辑：未初始化时回退到原版同步血条。 */
     public static float getEffectiveHealth(LivingEntity entity) {
         if (isUninitialized(entity)) {
             return rawVanillaHealth(entity);
@@ -91,7 +89,6 @@ public class TrueHealthManager {
         return true;
     }
 
-    /** 存档加载后同步真血池；不触发 {@link LivingEntity#die}，与原版 Health NBT 行为一致。 */
     public static void applyLoadedNbt(LivingEntity living, CompoundTag tag) {
         float max = living.getMaxHealth();
         EntityDataAccessor<Float> healthKey = ((LivingEntityAccessor) living).getHealthKey();

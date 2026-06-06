@@ -7,12 +7,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * 真实伤害绕过 {@link LivingEntity#hurt} 时，补齐击杀归因（战利品表、经验球、统计与凋灵玫瑰等依赖的字段）。
- */
+
 public final class TrueDamageKillCredit {
 
-    /** 与原版 {@link LivingEntity} 在玩家造成伤害时写入的窗口一致。 */
+
     private static final int LAST_HURT_BY_PLAYER_WINDOW = 100;
 
     private TrueDamageKillCredit() {}
@@ -34,7 +32,7 @@ public final class TrueDamageKillCredit {
         }
     }
 
-    /** 死亡兜底：优先用最后一次伤害来源，否则 generic。 */
+
     public static DamageSource resolveDeathSource(LivingEntity victim, @Nullable DamageSource preferred) {
         if (preferred != null) {
             return preferred;

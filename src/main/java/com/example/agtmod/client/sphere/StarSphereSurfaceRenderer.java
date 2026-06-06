@@ -9,9 +9,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-/**
- * 星穹球面网格：片段用 inverse(Proj×View) 世界视线采样（左右/上下均钉在世界）；几何仅提供深度与雾。
- */
+
 public final class StarSphereSurfaceRenderer {
     private static final int STACKS = 28;
     private static final int SLICES = 56;
@@ -87,7 +85,7 @@ public final class StarSphereSurfaceRenderer {
         return Math.sin(phi) * Math.sin(theta);
     }
 
-    /** 外侧可见：四边形顶点顺序为 CCW（从球外看向球心时的逆时针）。 */
+
     private static void quad(
             VertexConsumer c,
             Matrix4f mat,

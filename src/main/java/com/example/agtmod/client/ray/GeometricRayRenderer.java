@@ -15,9 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-/**
- * 几何射线：先画可见的黑色半透明圆柱，再在相同几何上叠 {@link CosmicBeamShader} 星空（无光照图，兼容光影延后绘制）。
- */
+
 public final class GeometricRayRenderer {
 
     private static final double CYL_RADIUS = 0.024D * 4;

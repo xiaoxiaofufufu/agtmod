@@ -8,9 +8,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 
-/**
- * 足部饰品几何：{@link VertexFormat.Mode#QUADS} 直接绘制窄条带四边形，闭合折线在顶点斜接。
- */
+
 public final class FootCharmRenderTypes {
 
     public static final RenderType FOOT_CHARM_GEOMETRY =

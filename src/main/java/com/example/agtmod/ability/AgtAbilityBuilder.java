@@ -9,19 +9,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * 用 {@link SkillCastPresentation} 组装 AoM {@link Ability}，对齐动画与效果触发时机。
- */
+
 public final class AgtAbilityBuilder {
 
     public static final TriConsumer<Level, LivingEntity, Player> NOOP = (level, living, player) -> {};
 
     private AgtAbilityBuilder() {}
 
-    /**
-     * @param onEffect   {@code abilityConsumer}：在 {@link SkillCastPresentation#effectDelayTicks()} 后于服务端执行
-     * @param onAnimate  {@code animationConsumer}：在 {@link SkillCastPresentation#animationDelayTicks()} 后执行；默认仅发包播动画
-     */
+
     public static Ability create(
             MorphData morphData,
             SkillCastPresentation presentation,

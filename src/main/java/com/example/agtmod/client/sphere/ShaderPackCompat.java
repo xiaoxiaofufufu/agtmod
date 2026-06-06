@@ -2,9 +2,7 @@ package com.example.agtmod.client.sphere;
 
 import java.lang.reflect.Method;
 
-/**
- * Iris / Oculus（Forge）光影包检测，仅用反射，编译期不依赖 Iris。
- */
+
 public final class ShaderPackCompat {
     private static boolean irisApiAbsent;
     private static Method irisGetInstance;
@@ -12,7 +10,6 @@ public final class ShaderPackCompat {
 
     private ShaderPackCompat() {}
 
-    /** 玩家已启用光影包时返回 true；未安装 Iris API 或未加载光影时为 false。 */
     public static boolean isShaderPackInUse() {
         if (irisApiAbsent) {
             return false;
