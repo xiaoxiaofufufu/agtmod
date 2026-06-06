@@ -33,6 +33,6 @@ public final class AgentBridge {
             finalHealth = cur - capped;
         }
 
-        TrueHealthManager.setTrueHealth(livingEntity, finalHealth, null);
+        TrueHealthManager.agtmod$setHealth(livingEntity, finalHealth, null);
     }
 }

@@ -34,32 +34,34 @@ public final class TrueDamageDeath {
             return;
         }
         DamageSource source = TrueDamageKillCredit.resolveDeathSource(entity, preferredSource);
-        accessor.agtmod$setDead(true);  // Mark dead before third-party callbacks can re-enter setHealth().
+//        accessor.agtmod$setDead(true);  // Mark dead before third-party callbacks can re-enter setHealth().
+        entity.die(source);
 
-        Entity entitySource = source.getEntity();
-        LivingEntity killCredit = entity.getKillCredit();
 
-        if (accessor.agtmod$getDeathScore() >= 0 && killCredit != null) {
-            killCredit.awardKillScore(entity, accessor.agtmod$getDeathScore(), source);
-        }
-        if (entity.isSleeping()) {
-            entity.stopSleeping();
-        }
-        if (!entity.level().isClientSide && entity.hasCustomName()) {
-            LOGGER.info("Named entity died: {}", entity.getCombatTracker().getDeathMessage().getString());
-        }
-        accessor.agtmod$setDead(true);  // 先设 dead，防止后续 setHealth(0) 递归
-        entity.getCombatTracker().recheckStatus();
-        Level level = entity.level();
-        if (level instanceof ServerLevel serverLevel) {
-            if (entitySource == null || entitySource.killedEntity(serverLevel, entity)) {
-                entity.gameEvent(GameEvent.ENTITY_DIE);
-                accessor.agtmod$dropAllDeathLoot(source);
-                accessor.agtmod$createWitherRose(killCredit);
-            }
-            entity.level().broadcastEntityEvent(entity, (byte) 3);
-        }
-        entity.setPose(Pose.DYING);
+//        Entity entitySource = source.getEntity();
+//        LivingEntity killCredit = entity.getKillCredit();
+//
+//        if (accessor.agtmod$getDeathScore() >= 0 && killCredit != null) {
+//            killCredit.awardKillScore(entity, accessor.agtmod$getDeathScore(), source);
+//        }
+//        if (entity.isSleeping()) {
+//            entity.stopSleeping();
+//        }
+//        if (!entity.level().isClientSide && entity.hasCustomName()) {
+//            LOGGER.info("Named entity died: {}", entity.getCombatTracker().getDeathMessage().getString());
+//        }
+//        accessor.agtmod$setDead(true);  // 先设 dead，防止后续 setHealth(0) 递归
+//        entity.getCombatTracker().recheckStatus();
+//        Level level = entity.level();
+//        if (level instanceof ServerLevel serverLevel) {
+//            if (entitySource == null || entitySource.killedEntity(serverLevel, entity)) {
+//                entity.gameEvent(GameEvent.ENTITY_DIE);
+//                accessor.agtmod$dropAllDeathLoot(source);
+//                accessor.agtmod$createWitherRose(killCredit);
+//            }
+//            entity.level().broadcastEntityEvent(entity, (byte) 3);
+//        }
+//        entity.setPose(Pose.DYING);
         if(entity.getType().getDescriptionId().startsWith("entity.dummmmmmy")){
             entity.remove(Entity.RemovalReason.DISCARDED);
         }

@@ -54,7 +54,7 @@ public abstract class LivingEntityMixin extends Entity {
             dmg = mob.applyNonRealDamageCap(dmg, null);
             health = cur - dmg;
         }
-        TrueHealthManager.setTrueHealth(entity, health, null);
+        TrueHealthManager.agtmod$setHealth(entity, health, null);
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))

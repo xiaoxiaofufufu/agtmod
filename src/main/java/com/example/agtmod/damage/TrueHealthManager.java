@@ -61,6 +61,17 @@ public class TrueHealthManager {
         }
     }
 
+    public static void agtmod$setHealth(LivingEntity entity, float health, @Nullable DamageSource deathSource) {
+        ensureInitialized(entity);
+        float max = entity.getMaxHealth();
+        float clamped = Mth.clamp(health, 0.0F, max);
+        EntityDataAccessor<Float> healthKey = ((LivingEntityAccessor) entity).getHealthKey();
+        entity.getEntityData().set(MATH_REAL_HEALTH_DATA, clamped);
+        entity.getEntityData().set(healthKey, clamped);
+        ReflectiveSyncedHealthMirror.applyMirrors(entity, clamped, healthKey, MATH_REAL_HEALTH_DATA);
+
+    }
+
     /** @return 是否实际扣除了生命值（用于触发受击动画/音效） */
     public static boolean applyTrueDamage(LivingEntity entity, float damage, @Nullable DamageSource damageSource) {
         if (damage <= 0.0F || entity == null || ((LivingEntityAccessor) entity).agtmod$getDead()) {
